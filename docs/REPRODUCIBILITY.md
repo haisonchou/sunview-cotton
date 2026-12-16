@@ -59,7 +59,7 @@ nevertheless in `results/` with the full per-row data and settings:
 - crown-width calibration (`results/calib/width.json`);
 - scan summaries (`results/scans/*.json`);
 - 512-pixel sensitivity checks (`results/v2/*.json`);
-- human-readable English reports for each experiment (`results/reports/`);
+- English experiment reports for each experiment (`results/reports/`);
 - all paper figures (`docs/figs/`) and the day-arc video (`media/supplementary.mp4`).
 
 Each result JSON records the settings actually used: the config path and hash, the beam raster

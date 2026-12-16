@@ -4,7 +4,7 @@
 *Supplement:* Table S3.  
 *Data:* [`results/e9/e9.json`](../e9/e9.json).
 
-> Human-readable report for the review copy. Tables are rounded from the JSON file above; the JSON is
+> Review-copy report. Tables are rounded from the JSON file above; the JSON is
 > authoritative. The internal batch drivers are not included; see
 > [`docs/REPRODUCIBILITY.md`](../../docs/REPRODUCIBILITY.md).
 

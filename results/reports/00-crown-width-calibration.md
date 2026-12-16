@@ -3,7 +3,7 @@
 *Paper:* §3.1.  
 *Data:* [`results/calib/width.json`](../calib/width.json).
 
-> Human-readable report for the review copy. Tables are rounded from the JSON file above; the JSON is
+> Review-copy report. Tables are rounded from the JSON file above; the JSON is
 > authoritative. The internal batch drivers are not included; see
 > [`docs/REPRODUCIBILITY.md`](../../docs/REPRODUCIBILITY.md).
 

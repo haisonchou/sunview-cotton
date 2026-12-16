@@ -1,6 +1,6 @@
 # Experiment reports
 
-Human-readable English reports for the experiments in the paper. Each report summarizes the
+English experiment reports for the paper. Each report summarizes the
 corresponding JSON files under `results/`; the JSON files remain authoritative. The internal batch
 drivers and the internal report generator are not included. E1–E3 can be rerun with the `clb` package;
 the other results are provided as artifacts (see [`docs/REPRODUCIBILITY.md`](../../docs/REPRODUCIBILITY.md)).

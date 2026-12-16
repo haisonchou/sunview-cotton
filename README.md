@@ -79,12 +79,12 @@ All eight paper figures, including the pipeline (Fig. 2) and the seasonal summar
 | Which paper item comes from which file? | [`docs/RESULTS_GUIDE.md`](docs/RESULTS_GUIDE.md) |
 | What can I rerun in this copy? | [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md) |
 | Where does third-party data come from? | [`docs/DATA_SOURCES.md`](docs/DATA_SOURCES.md) |
-| What does each experiment find, in plain English? | [`results/reports/README.md`](results/reports/README.md) (also the Experiment index below) |
+| Where is the report for each experiment? | [`results/reports/README.md`](results/reports/README.md) (also the Experiment index below) |
 | The paper's single supplementary PDF | [`supplement/ICME2027_supplement.pdf`](supplement/ICME2027_supplement.pdf) |
 
 ## Experiment index
 
-Each experiment has a human-readable report in [`results/reports/`](results/reports/) and
+Each experiment has a report in [`results/reports/`](results/reports/) and
 machine-readable result files under [`results/`](results/). The reports summarize the JSON files; the
 JSON files remain authoritative. E1–E3 can be rerun with the included `clb` package; the other
 experiments are provided as artifacts (see [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md)).
@@ -115,7 +115,7 @@ E6 is the scan-and-image geometry check; its two reports are R1 and R2.
 ├── blender/                  Blender 5.3 scenes: ID renders, dose renders, real-vs-twin
 ├── tests/                    pytest suite
 ├── results/                  JSON results: E1–E9, calibration, scan summaries, v2 sensitivity
-│   └── reports/              human-readable English experiment reports and index
+│   └── reports/              English experiment reports and index
 ├── docs/
 │   ├── figs/                 paper figures (PDF + PNG)
 │   ├── RESULTS_GUIDE.md      paper item → result file → fields
@@ -129,7 +129,7 @@ E6 is the scan-and-image geometry check; its two reports are R1 and R2.
 ```
 
 This review copy includes the core Python package, the result/figure artifacts, and the
-human-readable English experiment reports in [`results/reports/`](results/reports/). The internal
+English experiment reports in [`results/reports/`](results/reports/). The internal
 experiment-driver and figure-generation scripts (`tools/`) are not included, so E1–E3 can be rerun
 with the provided CLI while E4–E9 and the rendered figures are provided as result artifacts.
 
@@ -221,5 +221,5 @@ files. Citation information will be added after acceptance.
 3. `pip install -e ".[dev]"`, then `python -m clb selftest` and `python -m pytest -q`.
 4. `docs/RESULTS_GUIDE.md` to jump from any paper figure or table to its source result file and
    fields.
-5. `results/reports/README.md` for a one-page-per-experiment human-readable summary, or the
+5. `results/reports/README.md` for a one-page-per-experiment summary, or the
    Experiment index above.

@@ -4,7 +4,7 @@
 *Data:* [`results/scans/image_scale.json`](../scans/image_scale.json),
 [`results/scans/blobs.json`](../scans/blobs.json).
 
-> Human-readable report for the review copy. Tables are rounded from the JSON files above; the JSON is
+> Review-copy report. Tables are rounded from the JSON files above; the JSON is
 > authoritative. The internal batch drivers are not included; see
 > [`docs/REPRODUCIBILITY.md`](../../docs/REPRODUCIBILITY.md).
 

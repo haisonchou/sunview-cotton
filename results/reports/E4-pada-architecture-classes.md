@@ -3,7 +3,7 @@
 *Paper:* §4.6, Fig. 8.  
 *Data:* [`results/e4/e4.json`](../e4/e4.json), [`results/e4/spread.json`](../e4/spread.json).
 
-> Human-readable report for the review copy. Tables are rounded from the JSON files above; the JSON is
+> Review-copy report. Tables are rounded from the JSON files above; the JSON is
 > authoritative. The internal batch drivers are not included; see
 > [`docs/REPRODUCIBILITY.md`](../../docs/REPRODUCIBILITY.md).
 

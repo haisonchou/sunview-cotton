@@ -1,7 +1,7 @@
 # Result files and experiment reports
 
 This directory contains the machine-readable result files for the paper and, under
-[`reports/`](reports/README.md), the human-readable English reports for the experiments.
+[`reports/`](reports/README.md), the English experiment reports.
 
 - The JSON files are the authoritative records; they contain the full per-row data and settings.
 - The report tables are rounded summaries. See [`reports/README.md`](reports/README.md) for the
