@@ -1,0 +1,20 @@
+// 参数文件：文件名 = 类名（parameters），路径不参与编译。
+// 在 Model.rgg 里用 "import parameters.*;" 引入，写 parameters.XXX。
+// 改完 Ctrl+S（重编译 + reset）即生效。
+
+// ---- 架构 ----
+static int   N_NODES      = 18;      // 主茎最多几节
+static int   TOPPING_NODE = 15;      // 打顶节位（化学打顶 == 去顶）
+static int   FIRST_FRUIT  = 6;       // 第一个果枝节位
+static int   FRUIT_EVERY  = 2;       // 每几节一个果枝
+static int   SYMPOD_NODES = 3;       // 每个果枝的果节数
+
+static float INTERNODE    = 0.045f;  // 主茎节间长 (m)
+static float BRANCH_LEN   = 0.055f;  // 果枝节间长 (m)
+static float LEAF_LEN     = 0.120f;  // 叶长 (m)
+static float BOLL_R       = 0.022f;  // 成铃半径 (m)
+
+// ---- 物候（积温 ℃·d）----
+static float PHYLLOCHRON  = 50.0f;   // 一个叶原基间隔期所需积温
+static float OPEN_TT      = 900.0f;  // 现蕾 -> 吐絮所需积温
+static float DROP_AGE     = 700.0f;  // 叶片从展开到脱落所需积温（脱叶催熟代理）

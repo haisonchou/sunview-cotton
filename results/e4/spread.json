@@ -1,0 +1,15 @@
+{
+ "experiment": "pada_spread",
+ "source": "results/e4/e4.json + results/scans/pada.json",
+ "summary": {
+  "grid_alpha_span": 82.4,
+  "grid_beta_span": 49.0,
+  "real_alpha_span90": 34.7,
+  "real_beta_span90": 33.7,
+  "ratio_alpha": 2.4,
+  "ratio_beta": 1.5,
+  "n_grid": 27,
+  "n_real": 166,
+  "real_inside_grid": 0.952
+ }
+}

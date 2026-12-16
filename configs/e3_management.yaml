@@ -1,0 +1,37 @@
+# E3 -- management grid: defoliation x topping, one boll-filling day.
+#
+# Density is deliberately *not* an axis yet: `build_canopy` only changes the
+# in-row spacing while the plant count stays fixed, so a "density" sweep is
+# really a "spacing" sweep (known flaw, tracked as issue #4).  Defoliation and
+# topping are clean: both change organ counts, not the plot layout.
+site: site.yaml
+
+canopy:
+  tt: 1250
+  density: 18
+  # calibrated in issue #1: branch_len sets the crown width (r_cross = 0.334 m,
+  # rows 88% closed), internode_len restores the measured 0.79 m plant height
+  branch_len: 0.085
+  internode_len: 0.0425
+
+beam:
+  # topping18 extends farther in projection than topping15; 1.8 m covers all
+  # 9 cases at every 30 July sun position (max |u|/|v| = 0.839 m).  288 px keeps
+  # the 6.25 mm pixel pitch of the other snapshot experiments.
+  res: 288
+  extent_m: 1.8
+
+date: "2024-07-30"
+step_min: 15
+weighting: clearsky
+
+cases:
+  - {id: d0_t12,  defoliation: 0.0, topping_node: 12}
+  - {id: d0_t15,  defoliation: 0.0, topping_node: 15}
+  - {id: d0_t18,  defoliation: 0.0, topping_node: 18}
+  - {id: d30_t12, defoliation: 0.3, topping_node: 12}
+  - {id: d30_t15, defoliation: 0.3, topping_node: 15}
+  - {id: d30_t18, defoliation: 0.3, topping_node: 18}
+  - {id: d60_t12, defoliation: 0.6, topping_node: 12}
+  - {id: d60_t15, defoliation: 0.6, topping_node: 15}
+  - {id: d60_t18, defoliation: 0.6, topping_node: 18}

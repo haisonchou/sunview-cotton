@@ -1,0 +1,85 @@
+{
+ "experiment": "calib_width",
+ "tt": 1250.0,
+ "target_radius": [
+  0.3,
+  0.37
+ ],
+ "rows": [
+  {
+   "case": "b055",
+   "branch_len": 0.055,
+   "radius_cross_row": 0.2567,
+   "radius_in_row": 0.251,
+   "closure_ratio": 0.676,
+   "lai": 3.85,
+   "height_m": 0.775,
+   "leaf_area_m2": 2.994,
+   "n_organs": 1050,
+   "top_frac_69": 0.4221,
+   "bottom_frac_69": 0.0316,
+   "ratio_69": 13.36,
+   "ratio_15": 1.29
+  },
+  {
+   "case": "b070",
+   "branch_len": 0.07,
+   "radius_cross_row": 0.2953,
+   "radius_in_row": 0.29,
+   "closure_ratio": 0.777,
+   "lai": 3.85,
+   "height_m": 0.794,
+   "leaf_area_m2": 2.994,
+   "n_organs": 1050,
+   "top_frac_69": 0.4162,
+   "bottom_frac_69": 0.0331,
+   "ratio_69": 12.57,
+   "ratio_15": 1.11
+  },
+  {
+   "case": "b085",
+   "branch_len": 0.085,
+   "radius_cross_row": 0.3338,
+   "radius_in_row": 0.3291,
+   "closure_ratio": 0.878,
+   "lai": 3.85,
+   "height_m": 0.818,
+   "leaf_area_m2": 2.994,
+   "n_organs": 1050,
+   "top_frac_69": 0.4315,
+   "bottom_frac_69": 0.0345,
+   "ratio_69": 12.51,
+   "ratio_15": 0.96
+  },
+  {
+   "case": "b100",
+   "branch_len": 0.1,
+   "radius_cross_row": 0.3723,
+   "radius_in_row": 0.3682,
+   "closure_ratio": 0.98,
+   "lai": 3.85,
+   "height_m": 0.843,
+   "leaf_area_m2": 2.994,
+   "n_organs": 1050,
+   "top_frac_69": 0.9167,
+   "bottom_frac_69": 0.0388,
+   "ratio_69": 23.63,
+   "ratio_15": 1.48
+  },
+  {
+   "case": "b115",
+   "branch_len": 0.115,
+   "radius_cross_row": 0.4109,
+   "radius_in_row": 0.4073,
+   "closure_ratio": 1.081,
+   "lai": 3.85,
+   "height_m": 0.867,
+   "leaf_area_m2": 2.994,
+   "n_organs": 1050,
+   "top_frac_69": 0.8647,
+   "bottom_frac_69": 0.0446,
+   "ratio_69": 19.39,
+   "ratio_15": 1.46
+  }
+ ]
+}

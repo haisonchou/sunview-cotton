@@ -1,0 +1,26 @@
+# E5 -- cross-check the rasteriser against Cycles, organ by organ.
+#
+# Four sun elevations bracket the day; three canopies bracket the management
+# space.  512 px / 1.6 m gives 3.1 mm pixels, about a quarter of a leaf, so the
+# discretisation floor is well below the 15% acceptance threshold of issue #2.
+site: site.yaml
+
+canopy:
+  tt: 1250
+  density: 18
+  topping_node: 15
+  branch_len: 0.085
+  internode_len: 0.0425
+
+beam:
+  res: 512
+  extent_m: 1.6
+
+date: "2024-06-30"
+suns: [69, 45, 29, 15]
+az: 135
+
+cases:
+  - {id: base}
+  - {id: defol60, defoliation: 0.6}
+  - {id: topping12, topping_node: 12}

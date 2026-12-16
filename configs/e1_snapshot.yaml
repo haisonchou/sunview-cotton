@@ -1,0 +1,30 @@
+# E1 -- does the vertical light order flip with sun elevation?
+#
+# One canopy, one azimuth (row-facing), seven elevations from solar noon of
+# 2024-06-30 (69 deg) down to 15 deg.  No time integration here: this is the
+# snapshot experiment, and it is the one that decides whether the paper's first
+# claim is true.
+site: site.yaml
+
+canopy:
+  tt: 1250
+  density: 18
+  # calibrated in issue #1: branch_len sets the crown width (r_cross = 0.334 m,
+  # rows 88% closed), internode_len restores the measured 0.79 m plant height
+  branch_len: 0.085
+  internode_len: 0.0425
+  topping_node: 15
+
+beam:
+  res: 256
+  extent_m: 1.6
+
+suns: [69, 55, 45, 35, 29, 22, 15]
+az: 135
+
+cases:
+  - id: base
+  - id: defol60
+    defoliation: 0.6
+  - id: topping12
+    topping_node: 12

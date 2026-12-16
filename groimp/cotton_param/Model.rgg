@@ -1,0 +1,98 @@
+/* =====================================================================
+   cotton Model.rgg  v2  —  与 cotton_icme/cotton/model.py 一一对应的 RGG 实现
+   ---------------------------------------------------------------------
+   对应关系（改参数只改 param/parameters.rgg）：
+     Apical(n,k)   顶芽，n = 节位，k = 距下一个果枝还差几节
+     Sympod(n,p)   果枝顶端，p = 果节序号
+     现蕾 Square -> 花 Flower -> 青铃 GreenBoll -> 吐絮 OpenBoll（按积温替换）
+     Leaf 按 DROP_AGE 脱叶（脱叶催熟的代理）
+
+   运行方式：init() 建初始结构；每次点 day() 推进一个叶原基间隔期（PHYLLOCHRON）。
+   "Run run" 会一直调用 day() 直到没有规则可匹配（顶芽到 TOPPING_NODE 后停止）。
+   ===================================================================== */
+
+// import other compiled files (.rgg, .java, .xl) without subdirectory path.
+import parameters.*;
+
+// 全局积温（init 里必须重置；reset 才会执行 init）
+double tt = 0;
+
+// ---------------- 模块定义 ----------------
+module Apical(int n, int k) extends Sphere(0.006)
+{
+	{setShader(RED);}
+}
+
+module Sympod(int n, int pos) extends Sphere(0.005)
+{
+	{setShader(BLUE);}
+}
+
+module Leaf(int n, double t0) ==>
+	Parallelogram(parameters.LEAF_LEN, parameters.LEAF_LEN * 0.8f).(setColor(0x3E7A27));
+
+module Square(double t0) ==>
+	Sphere(parameters.BOLL_R * 0.5f).(setColor(0xB9C46A));
+
+module Flower(double t0) ==>
+	Sphere(parameters.BOLL_R * 0.7f).(setColor(0xE8D24A));
+
+module GreenBoll(double t0) ==>
+	Sphere(parameters.BOLL_R).(setColor(0x9CB86A));
+
+module OpenBoll(double t0) ==>
+	Sphere(parameters.BOLL_R * 1.1f).(setColor(0xF2EFE4));
+
+// 脱落的叶片：无几何，只占一个图节点（比 "==> ;" 更保险，任何版本都能编译）
+module Ghost;
+
+// ---------------- 起始结构 ----------------
+protected void init ()
+[
+	{tt = 0;}
+	Axiom ==> Apical(1, parameters.FIRST_FRUIT - 1);
+]
+
+// ---------------- 一个积温步 ----------------
+public void day ()
+[
+	{tt = tt + parameters.PHYLLOCHRON;}
+
+	// (1) 到了果枝节位：节间 + 叶 + 果枝 + 新顶芽
+	Apical(n, k), (n < parameters.TOPPING_NODE && n >= parameters.FIRST_FRUIT && k == 0) ==>
+		F(parameters.INTERNODE, 0.010f, 7)
+		RH(137.5f)
+		[RL(55) Leaf(n, tt)]
+		[RU(60) Sympod(n, 0)]
+		Apical(n + 1, parameters.FRUIT_EVERY - 1);
+
+	// (2) 果枝之间的营养节位
+	Apical(n, k), (n < parameters.TOPPING_NODE && k > 0) ==>
+		F(parameters.INTERNODE, 0.010f, 7)
+		RH(137.5f)
+		[RL(55) Leaf(n, tt)]
+		Apical(n + 1, k - 1);
+
+	// (3) 果枝以下的基部节位
+	Apical(n, 0), (n < parameters.TOPPING_NODE && n < parameters.FIRST_FRUIT) ==>
+		F(parameters.INTERNODE, 0.010f, 7)
+		RH(137.5f)
+		[RL(55) Leaf(n, tt)]
+		Apical(n + 1, 0);
+
+	// (4) 果枝：节间 + 叶 + 蕾，假轴式延伸
+	Sympod(n, pos), (pos < parameters.SYMPOD_NODES) ==>
+		F(parameters.BRANCH_LEN, 0.006f, 7)
+		RH(90)
+		[RL(60) Leaf(n, tt)]
+		[RU(45) Square(tt)]
+		Sympod(n, pos + 1);
+
+	// (5) 蕾 -> 花 -> 青铃 -> 吐絮（按积温）
+	Square(t0), (tt - t0 > 0.15f * parameters.OPEN_TT) ==> Flower(t0);
+	Flower(t0), (tt - t0 > 0.30f * parameters.OPEN_TT) ==> GreenBoll(t0);
+	GreenBoll(t0), (tt - t0 > 0.72f * parameters.OPEN_TT) ==> OpenBoll(t0);
+
+	// (6) 脱叶（脱叶催熟代理：老叶先落）
+	Leaf(n, t0), (tt - t0 > parameters.DROP_AGE) ==> Ghost;
+]

@@ -1,0 +1,2315 @@
+{
+ "experiment": "v2_sensitivity",
+ "raster_res": 512,
+ "bounds": {
+  "E1": {
+   "extent_half_m": 0.8,
+   "max_abs_projection_m": 0.7381,
+   "fits": true
+  },
+  "E3": {
+   "extent_half_m": 0.9,
+   "max_abs_projection_m": 0.8391,
+   "fits": true,
+   "n_sun_positions": 55,
+   "n_over": 0,
+   "worst_case": "d0_t18"
+  },
+  "E8": {
+   "extent_half_m": 0.8,
+   "max_abs_projection_m": 0.7707,
+   "fits": true,
+   "days_checked": 36
+  }
+ },
+ "legacy_e3_1p6": {
+  "extent_half_m": 0.8,
+  "max_abs_projection_m": 0.8391,
+  "fits": false,
+  "n_sun_positions": 55,
+  "n_over": 8,
+  "worst_case": "d0_t18"
+ },
+ "e1_base_15_old": {
+  "elev": 15.0,
+  "peak_band": [
+   0.1,
+   0.2
+  ],
+  "peak_frac": 0.3629,
+  "top_frac": 0.3269,
+  "bottom_frac": 0.2182
+ },
+ "e1_base_15_new": {
+  "elev": 15.0,
+  "peak_band": [
+   0.1,
+   0.2
+  ],
+  "peak_frac": 0.3605,
+  "top_frac": 0.3259,
+  "bottom_frac": 0.2162
+ },
+ "e3_old": {
+  "d0_t12": {
+   "case": "d0_t12",
+   "defoliation": 0.0,
+   "topping_node": 12,
+   "density": 18,
+   "leaf_area_m2": 2.402,
+   "lai": 3.088,
+   "leaf_dose_per_m2": 1.0375,
+   "boll_dose_per_m2": 0.7906,
+   "total_dose": 4.309,
+   "low_sun_share": 0.1864,
+   "top_bottom_ratio": 4.82
+  },
+  "d0_t15": {
+   "case": "d0_t15",
+   "defoliation": 0.0,
+   "topping_node": 15,
+   "density": 18,
+   "leaf_area_m2": 2.994,
+   "lai": 3.85,
+   "leaf_dose_per_m2": 1.0258,
+   "boll_dose_per_m2": 0.6913,
+   "total_dose": 4.844,
+   "low_sun_share": 0.2085,
+   "top_bottom_ratio": 6.28
+  },
+  "d0_t18": {
+   "case": "d0_t18",
+   "defoliation": 0.0,
+   "topping_node": 18,
+   "density": 18,
+   "leaf_area_m2": 3.878,
+   "lai": 4.986,
+   "leaf_dose_per_m2": 1.0591,
+   "boll_dose_per_m2": 0.6146,
+   "total_dose": 6.025,
+   "low_sun_share": 0.1979,
+   "top_bottom_ratio": 5.29
+  },
+  "d30_t12": {
+   "case": "d30_t12",
+   "defoliation": 0.3,
+   "topping_node": 12,
+   "density": 18,
+   "leaf_area_m2": 1.697,
+   "lai": 2.182,
+   "leaf_dose_per_m2": 1.2452,
+   "boll_dose_per_m2": 0.8131,
+   "total_dose": 4.044,
+   "low_sun_share": 0.1606,
+   "top_bottom_ratio": 2.04
+  },
+  "d30_t15": {
+   "case": "d30_t15",
+   "defoliation": 0.3,
+   "topping_node": 15,
+   "density": 18,
+   "leaf_area_m2": 2.077,
+   "lai": 2.67,
+   "leaf_dose_per_m2": 1.2706,
+   "boll_dose_per_m2": 0.7247,
+   "total_dose": 4.572,
+   "low_sun_share": 0.1816,
+   "top_bottom_ratio": 2.15
+  },
+  "d30_t18": {
+   "case": "d30_t18",
+   "defoliation": 0.3,
+   "topping_node": 18,
+   "density": 18,
+   "leaf_area_m2": 2.673,
+   "lai": 3.437,
+   "leaf_dose_per_m2": 1.2447,
+   "boll_dose_per_m2": 0.6549,
+   "total_dose": 5.461,
+   "low_sun_share": 0.1818,
+   "top_bottom_ratio": 9.37
+  },
+  "d60_t12": {
+   "case": "d60_t12",
+   "defoliation": 0.6,
+   "topping_node": 12,
+   "density": 18,
+   "leaf_area_m2": 0.99,
+   "lai": 1.273,
+   "leaf_dose_per_m2": 1.4231,
+   "boll_dose_per_m2": 0.8711,
+   "total_dose": 3.529,
+   "low_sun_share": 0.1714,
+   "top_bottom_ratio": 3.71
+  },
+  "d60_t15": {
+   "case": "d60_t15",
+   "defoliation": 0.6,
+   "topping_node": 15,
+   "density": 18,
+   "leaf_area_m2": 1.191,
+   "lai": 1.531,
+   "leaf_dose_per_m2": 1.612,
+   "boll_dose_per_m2": 0.7886,
+   "total_dose": 4.042,
+   "low_sun_share": 0.1864,
+   "top_bottom_ratio": 5.46
+  },
+  "d60_t18": {
+   "case": "d60_t18",
+   "defoliation": 0.6,
+   "topping_node": 18,
+   "density": 18,
+   "leaf_area_m2": 1.573,
+   "lai": 2.022,
+   "leaf_dose_per_m2": 1.7675,
+   "boll_dose_per_m2": 0.7183,
+   "total_dose": 5.134,
+   "low_sun_share": 0.1523,
+   "top_bottom_ratio": 2.99
+  }
+ },
+ "e3_new": {
+  "d0_t12": {
+   "case": "d0_t12",
+   "defoliation": 0.0,
+   "topping_node": 12,
+   "density": 18,
+   "leaf_area_m2": 2.402,
+   "lai": 3.088,
+   "leaf_dose_per_m2": 1.0371,
+   "boll_dose_per_m2": 0.7913,
+   "total_dose": 4.31,
+   "low_sun_share": 0.1865,
+   "top_bottom_ratio": 4.81
+  },
+  "d0_t15": {
+   "case": "d0_t15",
+   "defoliation": 0.0,
+   "topping_node": 15,
+   "density": 18,
+   "leaf_area_m2": 2.994,
+   "lai": 3.85,
+   "leaf_dose_per_m2": 1.0254,
+   "boll_dose_per_m2": 0.6919,
+   "total_dose": 4.844,
+   "low_sun_share": 0.2085,
+   "top_bottom_ratio": 6.26
+  },
+  "d0_t18": {
+   "case": "d0_t18",
+   "defoliation": 0.0,
+   "topping_node": 18,
+   "density": 18,
+   "leaf_area_m2": 3.878,
+   "lai": 4.986,
+   "leaf_dose_per_m2": 1.0581,
+   "boll_dose_per_m2": 0.6164,
+   "total_dose": 6.026,
+   "low_sun_share": 0.1979,
+   "top_bottom_ratio": 5.29
+  },
+  "d30_t12": {
+   "case": "d30_t12",
+   "defoliation": 0.3,
+   "topping_node": 12,
+   "density": 18,
+   "leaf_area_m2": 1.697,
+   "lai": 2.182,
+   "leaf_dose_per_m2": 1.2445,
+   "boll_dose_per_m2": 0.8137,
+   "total_dose": 4.042,
+   "low_sun_share": 0.1607,
+   "top_bottom_ratio": 2.04
+  },
+  "d30_t15": {
+   "case": "d30_t15",
+   "defoliation": 0.3,
+   "topping_node": 15,
+   "density": 18,
+   "leaf_area_m2": 2.077,
+   "lai": 2.67,
+   "leaf_dose_per_m2": 1.2696,
+   "boll_dose_per_m2": 0.7255,
+   "total_dose": 4.569,
+   "low_sun_share": 0.1816,
+   "top_bottom_ratio": 2.15
+  },
+  "d30_t18": {
+   "case": "d30_t18",
+   "defoliation": 0.3,
+   "topping_node": 18,
+   "density": 18,
+   "leaf_area_m2": 2.673,
+   "lai": 3.437,
+   "leaf_dose_per_m2": 1.2434,
+   "boll_dose_per_m2": 0.6565,
+   "total_dose": 5.46,
+   "low_sun_share": 0.1819,
+   "top_bottom_ratio": 9.37
+  },
+  "d60_t12": {
+   "case": "d60_t12",
+   "defoliation": 0.6,
+   "topping_node": 12,
+   "density": 18,
+   "leaf_area_m2": 0.99,
+   "lai": 1.273,
+   "leaf_dose_per_m2": 1.422,
+   "boll_dose_per_m2": 0.8716,
+   "total_dose": 3.526,
+   "low_sun_share": 0.1716,
+   "top_bottom_ratio": 3.69
+  },
+  "d60_t15": {
+   "case": "d60_t15",
+   "defoliation": 0.6,
+   "topping_node": 15,
+   "density": 18,
+   "leaf_area_m2": 1.191,
+   "lai": 1.531,
+   "leaf_dose_per_m2": 1.6103,
+   "boll_dose_per_m2": 0.7895,
+   "total_dose": 4.039,
+   "low_sun_share": 0.1865,
+   "top_bottom_ratio": 5.44
+  },
+  "d60_t18": {
+   "case": "d60_t18",
+   "defoliation": 0.6,
+   "topping_node": 18,
+   "density": 18,
+   "leaf_area_m2": 1.573,
+   "lai": 2.022,
+   "leaf_dose_per_m2": 1.7656,
+   "boll_dose_per_m2": 0.72,
+   "total_dose": 5.132,
+   "low_sun_share": 0.1524,
+   "top_bottom_ratio": 2.99
+  }
+ },
+ "e8_old": {
+  "base": {
+   "id": "base",
+   "rows": [
+    {
+     "date": "2024-06-15",
+     "tt": 600.0,
+     "defoliation": 0.0,
+     "leaf": 1.601,
+     "boll": 0.8212,
+     "total": 4.24,
+     "low_sun_share": 0.1547
+    },
+    {
+     "date": "2024-06-18",
+     "tt": 626.1,
+     "defoliation": 0.0,
+     "leaf": 1.6002,
+     "boll": 0.8217,
+     "total": 4.242,
+     "low_sun_share": 0.1548
+    },
+    {
+     "date": "2024-06-21",
+     "tt": 643.2,
+     "defoliation": 0.0,
+     "leaf": 1.6022,
+     "boll": 0.8183,
+     "total": 4.242,
+     "low_sun_share": 0.1547
+    },
+    {
+     "date": "2024-06-24",
+     "tt": 669.7,
+     "defoliation": 0.0,
+     "leaf": 1.4739,
+     "boll": 0.8551,
+     "total": 4.331,
+     "low_sun_share": 0.1641
+    },
+    {
+     "date": "2024-06-27",
+     "tt": 697.2,
+     "defoliation": 0.0,
+     "leaf": 1.4721,
+     "boll": 0.8565,
+     "total": 4.32,
+     "low_sun_share": 0.1629
+    },
+    {
+     "date": "2024-06-30",
+     "tt": 724.9,
+     "defoliation": 0.0,
+     "leaf": 1.374,
+     "boll": 0.7915,
+     "total": 4.575,
+     "low_sun_share": 0.1631
+    },
+    {
+     "date": "2024-07-03",
+     "tt": 743.0,
+     "defoliation": 0.0,
+     "leaf": 1.3697,
+     "boll": 0.7856,
+     "total": 4.561,
+     "low_sun_share": 0.1613
+    },
+    {
+     "date": "2024-07-06",
+     "tt": 762.2,
+     "defoliation": 0.0,
+     "leaf": 1.3566,
+     "boll": 0.7561,
+     "total": 4.801,
+     "low_sun_share": 0.1753
+    },
+    {
+     "date": "2024-07-09",
+     "tt": 782.1,
+     "defoliation": 0.0,
+     "leaf": 1.3441,
+     "boll": 0.7594,
+     "total": 4.776,
+     "low_sun_share": 0.173
+    },
+    {
+     "date": "2024-07-12",
+     "tt": 803.1,
+     "defoliation": 0.0,
+     "leaf": 1.3464,
+     "boll": 0.752,
+     "total": 4.982,
+     "low_sun_share": 0.1654
+    },
+    {
+     "date": "2024-07-15",
+     "tt": 829.8,
+     "defoliation": 0.0,
+     "leaf": 1.3315,
+     "boll": 0.7573,
+     "total": 4.947,
+     "low_sun_share": 0.1623
+    },
+    {
+     "date": "2024-07-18",
+     "tt": 852.1,
+     "defoliation": 0.0,
+     "leaf": 1.3156,
+     "boll": 0.7586,
+     "total": 4.905,
+     "low_sun_share": 0.1577
+    },
+    {
+     "date": "2024-07-21",
+     "tt": 872.5,
+     "defoliation": 0.0,
+     "leaf": 1.3046,
+     "boll": 0.7531,
+     "total": 4.851,
+     "low_sun_share": 0.1528
+    },
+    {
+     "date": "2024-07-24",
+     "tt": 896.4,
+     "defoliation": 0.0,
+     "leaf": 1.287,
+     "boll": 0.7549,
+     "total": 4.802,
+     "low_sun_share": 0.1481
+    },
+    {
+     "date": "2024-07-27",
+     "tt": 922.1,
+     "defoliation": 0.0,
+     "leaf": 1.2717,
+     "boll": 0.7449,
+     "total": 4.746,
+     "low_sun_share": 0.143
+    },
+    {
+     "date": "2024-07-30",
+     "tt": 950.5,
+     "defoliation": 0.0,
+     "leaf": 1.2356,
+     "boll": 0.7152,
+     "total": 4.699,
+     "low_sun_share": 0.1381
+    },
+    {
+     "date": "2024-08-02",
+     "tt": 974.5,
+     "defoliation": 0.0,
+     "leaf": 1.215,
+     "boll": 0.7072,
+     "total": 4.624,
+     "low_sun_share": 0.1311
+    },
+    {
+     "date": "2024-08-05",
+     "tt": 1002.5,
+     "defoliation": 0.0,
+     "leaf": 1.17,
+     "boll": 0.7091,
+     "total": 4.582,
+     "low_sun_share": 0.1248
+    },
+    {
+     "date": "2024-08-08",
+     "tt": 1024.0,
+     "defoliation": 0.0,
+     "leaf": 1.1479,
+     "boll": 0.7013,
+     "total": 4.504,
+     "low_sun_share": 0.2816
+    },
+    {
+     "date": "2024-08-11",
+     "tt": 1049.6,
+     "defoliation": 0.0,
+     "leaf": 1.0589,
+     "boll": 0.6608,
+     "total": 4.346,
+     "low_sun_share": 0.2573
+    },
+    {
+     "date": "2024-08-14",
+     "tt": 1070.6,
+     "defoliation": 0.0,
+     "leaf": 1.0423,
+     "boll": 0.6606,
+     "total": 4.3,
+     "low_sun_share": 0.2535
+    },
+    {
+     "date": "2024-08-17",
+     "tt": 1096.8,
+     "defoliation": 0.0,
+     "leaf": 1.0295,
+     "boll": 0.6518,
+     "total": 4.241,
+     "low_sun_share": 0.2506
+    },
+    {
+     "date": "2024-08-20",
+     "tt": 1111.8,
+     "defoliation": 0.0,
+     "leaf": 1.0026,
+     "boll": 0.6201,
+     "total": 4.181,
+     "low_sun_share": 0.2447
+    },
+    {
+     "date": "2024-08-23",
+     "tt": 1131.7,
+     "defoliation": 0.0,
+     "leaf": 0.9868,
+     "boll": 0.6034,
+     "total": 4.115,
+     "low_sun_share": 0.2393
+    },
+    {
+     "date": "2024-08-26",
+     "tt": 1152.3,
+     "defoliation": 0.0,
+     "leaf": 0.9515,
+     "boll": 0.5536,
+     "total": 4.065,
+     "low_sun_share": 0.2319
+    },
+    {
+     "date": "2024-08-29",
+     "tt": 1168.9,
+     "defoliation": 0.0,
+     "leaf": 0.936,
+     "boll": 0.539,
+     "total": 3.993,
+     "low_sun_share": 0.2266
+    },
+    {
+     "date": "2024-09-01",
+     "tt": 1181.7,
+     "defoliation": 0.0,
+     "leaf": 0.9258,
+     "boll": 0.5227,
+     "total": 3.928,
+     "low_sun_share": 0.2193
+    },
+    {
+     "date": "2024-09-04",
+     "tt": 1189.4,
+     "defoliation": 0.0,
+     "leaf": 0.9123,
+     "boll": 0.5031,
+     "total": 3.857,
+     "low_sun_share": 0.2131
+    },
+    {
+     "date": "2024-09-07",
+     "tt": 1201.6,
+     "defoliation": 0.0,
+     "leaf": 0.8873,
+     "boll": 0.4979,
+     "total": 3.83,
+     "low_sun_share": 0.2033
+    },
+    {
+     "date": "2024-09-10",
+     "tt": 1207.4,
+     "defoliation": 0.0,
+     "leaf": 0.8731,
+     "boll": 0.4798,
+     "total": 3.754,
+     "low_sun_share": 0.1977
+    },
+    {
+     "date": "2024-09-13",
+     "tt": 1216.3,
+     "defoliation": 0.0,
+     "leaf": 0.8583,
+     "boll": 0.4591,
+     "total": 3.688,
+     "low_sun_share": 0.4143
+    },
+    {
+     "date": "2024-09-16",
+     "tt": 1220.3,
+     "defoliation": 0.0,
+     "leaf": 0.8404,
+     "boll": 0.4327,
+     "total": 3.553,
+     "low_sun_share": 0.3937
+    },
+    {
+     "date": "2024-09-19",
+     "tt": 1224.5,
+     "defoliation": 0.0,
+     "leaf": 0.8371,
+     "boll": 0.421,
+     "total": 3.524,
+     "low_sun_share": 0.3894
+    },
+    {
+     "date": "2024-09-22",
+     "tt": 1235.9,
+     "defoliation": 0.0,
+     "leaf": 0.8284,
+     "boll": 0.4106,
+     "total": 3.489,
+     "low_sun_share": 0.3879
+    },
+    {
+     "date": "2024-09-25",
+     "tt": 1249.0,
+     "defoliation": 0.0,
+     "leaf": 0.7903,
+     "boll": 0.4318,
+     "total": 3.518,
+     "low_sun_share": 0.3872
+    },
+    {
+     "date": "2024-09-28",
+     "tt": 1250.0,
+     "defoliation": 0.0,
+     "leaf": 0.7829,
+     "boll": 0.4236,
+     "total": 3.48,
+     "low_sun_share": 0.3867
+    }
+   ],
+   "season_boll": 70.472,
+   "season_leaf": 124.088,
+   "boll_share_below30": 0.2272,
+   "boll_peak_date": "2024-06-27",
+   "leaf_peak_date": "2024-06-21",
+   "boll_last30_share": 0.1951,
+   "boll_vs_base": 0.0
+  },
+  "defol_aug15": {
+   "id": "defol_aug15",
+   "rows": [
+    {
+     "date": "2024-06-15",
+     "tt": 600.0,
+     "defoliation": 0.0,
+     "leaf": 1.601,
+     "boll": 0.8212,
+     "total": 4.24,
+     "low_sun_share": 0.1547
+    },
+    {
+     "date": "2024-06-18",
+     "tt": 626.1,
+     "defoliation": 0.0,
+     "leaf": 1.6002,
+     "boll": 0.8217,
+     "total": 4.242,
+     "low_sun_share": 0.1548
+    },
+    {
+     "date": "2024-06-21",
+     "tt": 643.2,
+     "defoliation": 0.0,
+     "leaf": 1.6022,
+     "boll": 0.8183,
+     "total": 4.242,
+     "low_sun_share": 0.1547
+    },
+    {
+     "date": "2024-06-24",
+     "tt": 669.7,
+     "defoliation": 0.0,
+     "leaf": 1.4739,
+     "boll": 0.8551,
+     "total": 4.331,
+     "low_sun_share": 0.1641
+    },
+    {
+     "date": "2024-06-27",
+     "tt": 697.2,
+     "defoliation": 0.0,
+     "leaf": 1.4721,
+     "boll": 0.8565,
+     "total": 4.32,
+     "low_sun_share": 0.1629
+    },
+    {
+     "date": "2024-06-30",
+     "tt": 724.9,
+     "defoliation": 0.0,
+     "leaf": 1.374,
+     "boll": 0.7915,
+     "total": 4.575,
+     "low_sun_share": 0.1631
+    },
+    {
+     "date": "2024-07-03",
+     "tt": 743.0,
+     "defoliation": 0.0,
+     "leaf": 1.3697,
+     "boll": 0.7856,
+     "total": 4.561,
+     "low_sun_share": 0.1613
+    },
+    {
+     "date": "2024-07-06",
+     "tt": 762.2,
+     "defoliation": 0.0,
+     "leaf": 1.3566,
+     "boll": 0.7561,
+     "total": 4.801,
+     "low_sun_share": 0.1753
+    },
+    {
+     "date": "2024-07-09",
+     "tt": 782.1,
+     "defoliation": 0.0,
+     "leaf": 1.3441,
+     "boll": 0.7594,
+     "total": 4.776,
+     "low_sun_share": 0.173
+    },
+    {
+     "date": "2024-07-12",
+     "tt": 803.1,
+     "defoliation": 0.0,
+     "leaf": 1.3464,
+     "boll": 0.752,
+     "total": 4.982,
+     "low_sun_share": 0.1654
+    },
+    {
+     "date": "2024-07-15",
+     "tt": 829.8,
+     "defoliation": 0.0,
+     "leaf": 1.3315,
+     "boll": 0.7573,
+     "total": 4.947,
+     "low_sun_share": 0.1623
+    },
+    {
+     "date": "2024-07-18",
+     "tt": 852.1,
+     "defoliation": 0.0,
+     "leaf": 1.3156,
+     "boll": 0.7586,
+     "total": 4.905,
+     "low_sun_share": 0.1577
+    },
+    {
+     "date": "2024-07-21",
+     "tt": 872.5,
+     "defoliation": 0.0,
+     "leaf": 1.3046,
+     "boll": 0.7531,
+     "total": 4.851,
+     "low_sun_share": 0.1528
+    },
+    {
+     "date": "2024-07-24",
+     "tt": 896.4,
+     "defoliation": 0.0,
+     "leaf": 1.287,
+     "boll": 0.7549,
+     "total": 4.802,
+     "low_sun_share": 0.1481
+    },
+    {
+     "date": "2024-07-27",
+     "tt": 922.1,
+     "defoliation": 0.0,
+     "leaf": 1.2717,
+     "boll": 0.7449,
+     "total": 4.746,
+     "low_sun_share": 0.143
+    },
+    {
+     "date": "2024-07-30",
+     "tt": 950.5,
+     "defoliation": 0.0,
+     "leaf": 1.2356,
+     "boll": 0.7152,
+     "total": 4.699,
+     "low_sun_share": 0.1381
+    },
+    {
+     "date": "2024-08-02",
+     "tt": 974.5,
+     "defoliation": 0.0,
+     "leaf": 1.215,
+     "boll": 0.7072,
+     "total": 4.624,
+     "low_sun_share": 0.1311
+    },
+    {
+     "date": "2024-08-05",
+     "tt": 1002.5,
+     "defoliation": 0.0,
+     "leaf": 1.17,
+     "boll": 0.7091,
+     "total": 4.582,
+     "low_sun_share": 0.1248
+    },
+    {
+     "date": "2024-08-08",
+     "tt": 1024.0,
+     "defoliation": 0.0,
+     "leaf": 1.1479,
+     "boll": 0.7013,
+     "total": 4.504,
+     "low_sun_share": 0.2816
+    },
+    {
+     "date": "2024-08-11",
+     "tt": 1049.6,
+     "defoliation": 0.0,
+     "leaf": 1.0589,
+     "boll": 0.6608,
+     "total": 4.346,
+     "low_sun_share": 0.2573
+    },
+    {
+     "date": "2024-08-14",
+     "tt": 1070.6,
+     "defoliation": 0.0,
+     "leaf": 1.0423,
+     "boll": 0.6606,
+     "total": 4.3,
+     "low_sun_share": 0.2535
+    },
+    {
+     "date": "2024-08-17",
+     "tt": 1096.8,
+     "defoliation": 0.6,
+     "leaf": 1.514,
+     "boll": 0.7778,
+     "total": 3.298,
+     "low_sun_share": 0.2169
+    },
+    {
+     "date": "2024-08-20",
+     "tt": 1111.8,
+     "defoliation": 0.6,
+     "leaf": 1.4729,
+     "boll": 0.7307,
+     "total": 3.245,
+     "low_sun_share": 0.2111
+    },
+    {
+     "date": "2024-08-23",
+     "tt": 1131.7,
+     "defoliation": 0.6,
+     "leaf": 1.4366,
+     "boll": 0.7152,
+     "total": 3.193,
+     "low_sun_share": 0.2066
+    },
+    {
+     "date": "2024-08-26",
+     "tt": 1152.3,
+     "defoliation": 0.6,
+     "leaf": 1.4013,
+     "boll": 0.6511,
+     "total": 3.208,
+     "low_sun_share": 0.2011
+    },
+    {
+     "date": "2024-08-29",
+     "tt": 1168.9,
+     "defoliation": 0.6,
+     "leaf": 1.3633,
+     "boll": 0.6363,
+     "total": 3.133,
+     "low_sun_share": 0.196
+    },
+    {
+     "date": "2024-09-01",
+     "tt": 1181.7,
+     "defoliation": 0.6,
+     "leaf": 1.3325,
+     "boll": 0.6174,
+     "total": 3.053,
+     "low_sun_share": 0.1898
+    },
+    {
+     "date": "2024-09-04",
+     "tt": 1189.4,
+     "defoliation": 0.6,
+     "leaf": 1.2882,
+     "boll": 0.6006,
+     "total": 2.978,
+     "low_sun_share": 0.1841
+    },
+    {
+     "date": "2024-09-07",
+     "tt": 1201.6,
+     "defoliation": 0.6,
+     "leaf": 1.2495,
+     "boll": 0.592,
+     "total": 2.978,
+     "low_sun_share": 0.1775
+    },
+    {
+     "date": "2024-09-10",
+     "tt": 1207.4,
+     "defoliation": 0.6,
+     "leaf": 1.2096,
+     "boll": 0.572,
+     "total": 2.884,
+     "low_sun_share": 0.1727
+    },
+    {
+     "date": "2024-09-13",
+     "tt": 1216.3,
+     "defoliation": 0.6,
+     "leaf": 1.1598,
+     "boll": 0.5552,
+     "total": 2.822,
+     "low_sun_share": 0.3722
+    },
+    {
+     "date": "2024-09-16",
+     "tt": 1220.3,
+     "defoliation": 0.6,
+     "leaf": 1.108,
+     "boll": 0.5299,
+     "total": 2.667,
+     "low_sun_share": 0.3546
+    },
+    {
+     "date": "2024-09-19",
+     "tt": 1224.5,
+     "defoliation": 0.6,
+     "leaf": 1.0801,
+     "boll": 0.5231,
+     "total": 2.625,
+     "low_sun_share": 0.3529
+    },
+    {
+     "date": "2024-09-22",
+     "tt": 1235.9,
+     "defoliation": 0.6,
+     "leaf": 1.0423,
+     "boll": 0.5178,
+     "total": 2.592,
+     "low_sun_share": 0.3538
+    },
+    {
+     "date": "2024-09-25",
+     "tt": 1249.0,
+     "defoliation": 0.6,
+     "leaf": 0.927,
+     "boll": 0.5382,
+     "total": 2.611,
+     "low_sun_share": 0.357
+    },
+    {
+     "date": "2024-09-28",
+     "tt": 1250.0,
+     "defoliation": 0.6,
+     "leaf": 0.9042,
+     "boll": 0.5359,
+     "total": 2.582,
+     "low_sun_share": 0.3552
+    }
+   ],
+   "season_boll": 75.101,
+   "season_leaf": 139.229,
+   "boll_share_below30": 0.2366,
+   "boll_peak_date": "2024-06-27",
+   "leaf_peak_date": "2024-06-21",
+   "boll_vs_base": 0.06568566239073692,
+   "leaf_vs_base": 0.122,
+   "boll_last30_share": 0.223
+  },
+  "defol_sep01": {
+   "id": "defol_sep01",
+   "rows": [
+    {
+     "date": "2024-06-15",
+     "tt": 600.0,
+     "defoliation": 0.0,
+     "leaf": 1.601,
+     "boll": 0.8212,
+     "total": 4.24,
+     "low_sun_share": 0.1547
+    },
+    {
+     "date": "2024-06-18",
+     "tt": 626.1,
+     "defoliation": 0.0,
+     "leaf": 1.6002,
+     "boll": 0.8217,
+     "total": 4.242,
+     "low_sun_share": 0.1548
+    },
+    {
+     "date": "2024-06-21",
+     "tt": 643.2,
+     "defoliation": 0.0,
+     "leaf": 1.6022,
+     "boll": 0.8183,
+     "total": 4.242,
+     "low_sun_share": 0.1547
+    },
+    {
+     "date": "2024-06-24",
+     "tt": 669.7,
+     "defoliation": 0.0,
+     "leaf": 1.4739,
+     "boll": 0.8551,
+     "total": 4.331,
+     "low_sun_share": 0.1641
+    },
+    {
+     "date": "2024-06-27",
+     "tt": 697.2,
+     "defoliation": 0.0,
+     "leaf": 1.4721,
+     "boll": 0.8565,
+     "total": 4.32,
+     "low_sun_share": 0.1629
+    },
+    {
+     "date": "2024-06-30",
+     "tt": 724.9,
+     "defoliation": 0.0,
+     "leaf": 1.374,
+     "boll": 0.7915,
+     "total": 4.575,
+     "low_sun_share": 0.1631
+    },
+    {
+     "date": "2024-07-03",
+     "tt": 743.0,
+     "defoliation": 0.0,
+     "leaf": 1.3697,
+     "boll": 0.7856,
+     "total": 4.561,
+     "low_sun_share": 0.1613
+    },
+    {
+     "date": "2024-07-06",
+     "tt": 762.2,
+     "defoliation": 0.0,
+     "leaf": 1.3566,
+     "boll": 0.7561,
+     "total": 4.801,
+     "low_sun_share": 0.1753
+    },
+    {
+     "date": "2024-07-09",
+     "tt": 782.1,
+     "defoliation": 0.0,
+     "leaf": 1.3441,
+     "boll": 0.7594,
+     "total": 4.776,
+     "low_sun_share": 0.173
+    },
+    {
+     "date": "2024-07-12",
+     "tt": 803.1,
+     "defoliation": 0.0,
+     "leaf": 1.3464,
+     "boll": 0.752,
+     "total": 4.982,
+     "low_sun_share": 0.1654
+    },
+    {
+     "date": "2024-07-15",
+     "tt": 829.8,
+     "defoliation": 0.0,
+     "leaf": 1.3315,
+     "boll": 0.7573,
+     "total": 4.947,
+     "low_sun_share": 0.1623
+    },
+    {
+     "date": "2024-07-18",
+     "tt": 852.1,
+     "defoliation": 0.0,
+     "leaf": 1.3156,
+     "boll": 0.7586,
+     "total": 4.905,
+     "low_sun_share": 0.1577
+    },
+    {
+     "date": "2024-07-21",
+     "tt": 872.5,
+     "defoliation": 0.0,
+     "leaf": 1.3046,
+     "boll": 0.7531,
+     "total": 4.851,
+     "low_sun_share": 0.1528
+    },
+    {
+     "date": "2024-07-24",
+     "tt": 896.4,
+     "defoliation": 0.0,
+     "leaf": 1.287,
+     "boll": 0.7549,
+     "total": 4.802,
+     "low_sun_share": 0.1481
+    },
+    {
+     "date": "2024-07-27",
+     "tt": 922.1,
+     "defoliation": 0.0,
+     "leaf": 1.2717,
+     "boll": 0.7449,
+     "total": 4.746,
+     "low_sun_share": 0.143
+    },
+    {
+     "date": "2024-07-30",
+     "tt": 950.5,
+     "defoliation": 0.0,
+     "leaf": 1.2356,
+     "boll": 0.7152,
+     "total": 4.699,
+     "low_sun_share": 0.1381
+    },
+    {
+     "date": "2024-08-02",
+     "tt": 974.5,
+     "defoliation": 0.0,
+     "leaf": 1.215,
+     "boll": 0.7072,
+     "total": 4.624,
+     "low_sun_share": 0.1311
+    },
+    {
+     "date": "2024-08-05",
+     "tt": 1002.5,
+     "defoliation": 0.0,
+     "leaf": 1.17,
+     "boll": 0.7091,
+     "total": 4.582,
+     "low_sun_share": 0.1248
+    },
+    {
+     "date": "2024-08-08",
+     "tt": 1024.0,
+     "defoliation": 0.0,
+     "leaf": 1.1479,
+     "boll": 0.7013,
+     "total": 4.504,
+     "low_sun_share": 0.2816
+    },
+    {
+     "date": "2024-08-11",
+     "tt": 1049.6,
+     "defoliation": 0.0,
+     "leaf": 1.0589,
+     "boll": 0.6608,
+     "total": 4.346,
+     "low_sun_share": 0.2573
+    },
+    {
+     "date": "2024-08-14",
+     "tt": 1070.6,
+     "defoliation": 0.0,
+     "leaf": 1.0423,
+     "boll": 0.6606,
+     "total": 4.3,
+     "low_sun_share": 0.2535
+    },
+    {
+     "date": "2024-08-17",
+     "tt": 1096.8,
+     "defoliation": 0.0,
+     "leaf": 1.0295,
+     "boll": 0.6518,
+     "total": 4.241,
+     "low_sun_share": 0.2506
+    },
+    {
+     "date": "2024-08-20",
+     "tt": 1111.8,
+     "defoliation": 0.0,
+     "leaf": 1.0026,
+     "boll": 0.6201,
+     "total": 4.181,
+     "low_sun_share": 0.2447
+    },
+    {
+     "date": "2024-08-23",
+     "tt": 1131.7,
+     "defoliation": 0.0,
+     "leaf": 0.9868,
+     "boll": 0.6034,
+     "total": 4.115,
+     "low_sun_share": 0.2393
+    },
+    {
+     "date": "2024-08-26",
+     "tt": 1152.3,
+     "defoliation": 0.0,
+     "leaf": 0.9515,
+     "boll": 0.5536,
+     "total": 4.065,
+     "low_sun_share": 0.2319
+    },
+    {
+     "date": "2024-08-29",
+     "tt": 1168.9,
+     "defoliation": 0.0,
+     "leaf": 0.936,
+     "boll": 0.539,
+     "total": 3.993,
+     "low_sun_share": 0.2266
+    },
+    {
+     "date": "2024-09-01",
+     "tt": 1181.7,
+     "defoliation": 0.6,
+     "leaf": 1.3325,
+     "boll": 0.6174,
+     "total": 3.053,
+     "low_sun_share": 0.1898
+    },
+    {
+     "date": "2024-09-04",
+     "tt": 1189.4,
+     "defoliation": 0.6,
+     "leaf": 1.2882,
+     "boll": 0.6006,
+     "total": 2.978,
+     "low_sun_share": 0.1841
+    },
+    {
+     "date": "2024-09-07",
+     "tt": 1201.6,
+     "defoliation": 0.6,
+     "leaf": 1.2495,
+     "boll": 0.592,
+     "total": 2.978,
+     "low_sun_share": 0.1775
+    },
+    {
+     "date": "2024-09-10",
+     "tt": 1207.4,
+     "defoliation": 0.6,
+     "leaf": 1.2096,
+     "boll": 0.572,
+     "total": 2.884,
+     "low_sun_share": 0.1727
+    },
+    {
+     "date": "2024-09-13",
+     "tt": 1216.3,
+     "defoliation": 0.6,
+     "leaf": 1.1598,
+     "boll": 0.5552,
+     "total": 2.822,
+     "low_sun_share": 0.3722
+    },
+    {
+     "date": "2024-09-16",
+     "tt": 1220.3,
+     "defoliation": 0.6,
+     "leaf": 1.108,
+     "boll": 0.5299,
+     "total": 2.667,
+     "low_sun_share": 0.3546
+    },
+    {
+     "date": "2024-09-19",
+     "tt": 1224.5,
+     "defoliation": 0.6,
+     "leaf": 1.0801,
+     "boll": 0.5231,
+     "total": 2.625,
+     "low_sun_share": 0.3529
+    },
+    {
+     "date": "2024-09-22",
+     "tt": 1235.9,
+     "defoliation": 0.6,
+     "leaf": 1.0423,
+     "boll": 0.5178,
+     "total": 2.592,
+     "low_sun_share": 0.3538
+    },
+    {
+     "date": "2024-09-25",
+     "tt": 1249.0,
+     "defoliation": 0.6,
+     "leaf": 0.927,
+     "boll": 0.5382,
+     "total": 2.611,
+     "low_sun_share": 0.357
+    },
+    {
+     "date": "2024-09-28",
+     "tt": 1250.0,
+     "defoliation": 0.6,
+     "leaf": 0.9042,
+     "boll": 0.5359,
+     "total": 2.582,
+     "low_sun_share": 0.3552
+    }
+   ],
+   "season_boll": 73.471,
+   "season_leaf": 132.383,
+   "boll_share_below30": 0.234,
+   "boll_peak_date": "2024-06-27",
+   "leaf_peak_date": "2024-06-21",
+   "boll_vs_base": 0.04255590872970849,
+   "leaf_vs_base": 0.0668,
+   "boll_last30_share": 0.2279
+  }
+ },
+ "e8_new": {
+  "base": {
+   "id": "base",
+   "rows": [
+    {
+     "date": "2024-06-15",
+     "tt": 600.0,
+     "defoliation": 0.0,
+     "leaf": 1.5726,
+     "boll": 0.8909,
+     "total": 4.256,
+     "low_sun_share": 0.1568
+    },
+    {
+     "date": "2024-06-18",
+     "tt": 626.1,
+     "defoliation": 0.0,
+     "leaf": 1.5734,
+     "boll": 0.8929,
+     "total": 4.262,
+     "low_sun_share": 0.1571
+    },
+    {
+     "date": "2024-06-21",
+     "tt": 643.2,
+     "defoliation": 0.0,
+     "leaf": 1.574,
+     "boll": 0.8936,
+     "total": 4.261,
+     "low_sun_share": 0.1571
+    },
+    {
+     "date": "2024-06-24",
+     "tt": 669.7,
+     "defoliation": 0.0,
+     "leaf": 1.4423,
+     "boll": 0.9342,
+     "total": 4.346,
+     "low_sun_share": 0.1663
+    },
+    {
+     "date": "2024-06-27",
+     "tt": 697.2,
+     "defoliation": 0.0,
+     "leaf": 1.4401,
+     "boll": 0.9319,
+     "total": 4.338,
+     "low_sun_share": 0.1654
+    },
+    {
+     "date": "2024-06-30",
+     "tt": 724.9,
+     "defoliation": 0.0,
+     "leaf": 1.3472,
+     "boll": 0.8569,
+     "total": 4.597,
+     "low_sun_share": 0.165
+    },
+    {
+     "date": "2024-07-03",
+     "tt": 743.0,
+     "defoliation": 0.0,
+     "leaf": 1.342,
+     "boll": 0.8527,
+     "total": 4.579,
+     "low_sun_share": 0.1632
+    },
+    {
+     "date": "2024-07-06",
+     "tt": 762.2,
+     "defoliation": 0.0,
+     "leaf": 1.3281,
+     "boll": 0.8226,
+     "total": 4.821,
+     "low_sun_share": 0.1779
+    },
+    {
+     "date": "2024-07-09",
+     "tt": 782.1,
+     "defoliation": 0.0,
+     "leaf": 1.3207,
+     "boll": 0.8188,
+     "total": 4.794,
+     "low_sun_share": 0.1749
+    },
+    {
+     "date": "2024-07-12",
+     "tt": 803.1,
+     "defoliation": 0.0,
+     "leaf": 1.3209,
+     "boll": 0.816,
+     "total": 5.003,
+     "low_sun_share": 0.1673
+    },
+    {
+     "date": "2024-07-15",
+     "tt": 829.8,
+     "defoliation": 0.0,
+     "leaf": 1.3098,
+     "boll": 0.8131,
+     "total": 4.964,
+     "low_sun_share": 0.1638
+    },
+    {
+     "date": "2024-07-18",
+     "tt": 852.1,
+     "defoliation": 0.0,
+     "leaf": 1.2963,
+     "boll": 0.8104,
+     "total": 4.92,
+     "low_sun_share": 0.1598
+    },
+    {
+     "date": "2024-07-21",
+     "tt": 872.5,
+     "defoliation": 0.0,
+     "leaf": 1.2815,
+     "boll": 0.8078,
+     "total": 4.871,
+     "low_sun_share": 0.1555
+    },
+    {
+     "date": "2024-07-24",
+     "tt": 896.4,
+     "defoliation": 0.0,
+     "leaf": 1.2652,
+     "boll": 0.8044,
+     "total": 4.819,
+     "low_sun_share": 0.1503
+    },
+    {
+     "date": "2024-07-27",
+     "tt": 922.1,
+     "defoliation": 0.0,
+     "leaf": 1.2486,
+     "boll": 0.8,
+     "total": 4.761,
+     "low_sun_share": 0.1449
+    },
+    {
+     "date": "2024-07-30",
+     "tt": 950.5,
+     "defoliation": 0.0,
+     "leaf": 1.2153,
+     "boll": 0.7576,
+     "total": 4.713,
+     "low_sun_share": 0.1396
+    },
+    {
+     "date": "2024-08-02",
+     "tt": 974.5,
+     "defoliation": 0.0,
+     "leaf": 1.1959,
+     "boll": 0.7521,
+     "total": 4.646,
+     "low_sun_share": 0.133
+    },
+    {
+     "date": "2024-08-05",
+     "tt": 1002.5,
+     "defoliation": 0.0,
+     "leaf": 1.1471,
+     "boll": 0.7472,
+     "total": 4.596,
+     "low_sun_share": 0.1259
+    },
+    {
+     "date": "2024-08-08",
+     "tt": 1024.0,
+     "defoliation": 0.0,
+     "leaf": 1.1247,
+     "boll": 0.7428,
+     "total": 4.522,
+     "low_sun_share": 0.284
+    },
+    {
+     "date": "2024-08-11",
+     "tt": 1049.6,
+     "defoliation": 0.0,
+     "leaf": 1.0413,
+     "boll": 0.6903,
+     "total": 4.364,
+     "low_sun_share": 0.2605
+    },
+    {
+     "date": "2024-08-14",
+     "tt": 1070.6,
+     "defoliation": 0.0,
+     "leaf": 1.0248,
+     "boll": 0.6868,
+     "total": 4.311,
+     "low_sun_share": 0.2569
+    },
+    {
+     "date": "2024-08-17",
+     "tt": 1096.8,
+     "defoliation": 0.0,
+     "leaf": 1.0087,
+     "boll": 0.6822,
+     "total": 4.252,
+     "low_sun_share": 0.2531
+    },
+    {
+     "date": "2024-08-20",
+     "tt": 1111.8,
+     "defoliation": 0.0,
+     "leaf": 0.9849,
+     "boll": 0.6439,
+     "total": 4.2,
+     "low_sun_share": 0.2483
+    },
+    {
+     "date": "2024-08-23",
+     "tt": 1131.7,
+     "defoliation": 0.0,
+     "leaf": 0.9697,
+     "boll": 0.6328,
+     "total": 4.134,
+     "low_sun_share": 0.2433
+    },
+    {
+     "date": "2024-08-26",
+     "tt": 1152.3,
+     "defoliation": 0.0,
+     "leaf": 0.9333,
+     "boll": 0.576,
+     "total": 4.079,
+     "low_sun_share": 0.2355
+    },
+    {
+     "date": "2024-08-29",
+     "tt": 1168.9,
+     "defoliation": 0.0,
+     "leaf": 0.9196,
+     "boll": 0.5598,
+     "total": 4.009,
+     "low_sun_share": 0.2298
+    },
+    {
+     "date": "2024-09-01",
+     "tt": 1181.7,
+     "defoliation": 0.0,
+     "leaf": 0.9058,
+     "boll": 0.5437,
+     "total": 3.94,
+     "low_sun_share": 0.2233
+    },
+    {
+     "date": "2024-09-04",
+     "tt": 1189.4,
+     "defoliation": 0.0,
+     "leaf": 0.8932,
+     "boll": 0.5264,
+     "total": 3.87,
+     "low_sun_share": 0.2167
+    },
+    {
+     "date": "2024-09-07",
+     "tt": 1201.6,
+     "defoliation": 0.0,
+     "leaf": 0.8665,
+     "boll": 0.5182,
+     "total": 3.839,
+     "low_sun_share": 0.208
+    },
+    {
+     "date": "2024-09-10",
+     "tt": 1207.4,
+     "defoliation": 0.0,
+     "leaf": 0.8558,
+     "boll": 0.4979,
+     "total": 3.771,
+     "low_sun_share": 0.2
+    },
+    {
+     "date": "2024-09-13",
+     "tt": 1216.3,
+     "defoliation": 0.0,
+     "leaf": 0.8462,
+     "boll": 0.4783,
+     "total": 3.702,
+     "low_sun_share": 0.4198
+    },
+    {
+     "date": "2024-09-16",
+     "tt": 1220.3,
+     "defoliation": 0.0,
+     "leaf": 0.821,
+     "boll": 0.4501,
+     "total": 3.565,
+     "low_sun_share": 0.3998
+    },
+    {
+     "date": "2024-09-19",
+     "tt": 1224.5,
+     "defoliation": 0.0,
+     "leaf": 0.8179,
+     "boll": 0.4373,
+     "total": 3.533,
+     "low_sun_share": 0.3962
+    },
+    {
+     "date": "2024-09-22",
+     "tt": 1235.9,
+     "defoliation": 0.0,
+     "leaf": 0.8138,
+     "boll": 0.4247,
+     "total": 3.495,
+     "low_sun_share": 0.3941
+    },
+    {
+     "date": "2024-09-25",
+     "tt": 1249.0,
+     "defoliation": 0.0,
+     "leaf": 0.7741,
+     "boll": 0.4412,
+     "total": 3.527,
+     "low_sun_share": 0.3941
+    },
+    {
+     "date": "2024-09-28",
+     "tt": 1250.0,
+     "defoliation": 0.0,
+     "leaf": 0.7682,
+     "boll": 0.4308,
+     "total": 3.488,
+     "low_sun_share": 0.3915
+    }
+   ],
+   "season_boll": 74.898,
+   "season_leaf": 121.772,
+   "boll_share_below30": 0.2207,
+   "boll_peak_date": "2024-06-24",
+   "leaf_peak_date": "2024-06-21",
+   "boll_last30_share": 0.1902,
+   "boll_vs_base": 0.0
+  },
+  "defol_aug15": {
+   "id": "defol_aug15",
+   "rows": [
+    {
+     "date": "2024-06-15",
+     "tt": 600.0,
+     "defoliation": 0.0,
+     "leaf": 1.5726,
+     "boll": 0.8909,
+     "total": 4.256,
+     "low_sun_share": 0.1568
+    },
+    {
+     "date": "2024-06-18",
+     "tt": 626.1,
+     "defoliation": 0.0,
+     "leaf": 1.5734,
+     "boll": 0.8929,
+     "total": 4.262,
+     "low_sun_share": 0.1571
+    },
+    {
+     "date": "2024-06-21",
+     "tt": 643.2,
+     "defoliation": 0.0,
+     "leaf": 1.574,
+     "boll": 0.8936,
+     "total": 4.261,
+     "low_sun_share": 0.1571
+    },
+    {
+     "date": "2024-06-24",
+     "tt": 669.7,
+     "defoliation": 0.0,
+     "leaf": 1.4423,
+     "boll": 0.9342,
+     "total": 4.346,
+     "low_sun_share": 0.1663
+    },
+    {
+     "date": "2024-06-27",
+     "tt": 697.2,
+     "defoliation": 0.0,
+     "leaf": 1.4401,
+     "boll": 0.9319,
+     "total": 4.338,
+     "low_sun_share": 0.1654
+    },
+    {
+     "date": "2024-06-30",
+     "tt": 724.9,
+     "defoliation": 0.0,
+     "leaf": 1.3472,
+     "boll": 0.8569,
+     "total": 4.597,
+     "low_sun_share": 0.165
+    },
+    {
+     "date": "2024-07-03",
+     "tt": 743.0,
+     "defoliation": 0.0,
+     "leaf": 1.342,
+     "boll": 0.8527,
+     "total": 4.579,
+     "low_sun_share": 0.1632
+    },
+    {
+     "date": "2024-07-06",
+     "tt": 762.2,
+     "defoliation": 0.0,
+     "leaf": 1.3281,
+     "boll": 0.8226,
+     "total": 4.821,
+     "low_sun_share": 0.1779
+    },
+    {
+     "date": "2024-07-09",
+     "tt": 782.1,
+     "defoliation": 0.0,
+     "leaf": 1.3207,
+     "boll": 0.8188,
+     "total": 4.794,
+     "low_sun_share": 0.1749
+    },
+    {
+     "date": "2024-07-12",
+     "tt": 803.1,
+     "defoliation": 0.0,
+     "leaf": 1.3209,
+     "boll": 0.816,
+     "total": 5.003,
+     "low_sun_share": 0.1673
+    },
+    {
+     "date": "2024-07-15",
+     "tt": 829.8,
+     "defoliation": 0.0,
+     "leaf": 1.3098,
+     "boll": 0.8131,
+     "total": 4.964,
+     "low_sun_share": 0.1638
+    },
+    {
+     "date": "2024-07-18",
+     "tt": 852.1,
+     "defoliation": 0.0,
+     "leaf": 1.2963,
+     "boll": 0.8104,
+     "total": 4.92,
+     "low_sun_share": 0.1598
+    },
+    {
+     "date": "2024-07-21",
+     "tt": 872.5,
+     "defoliation": 0.0,
+     "leaf": 1.2815,
+     "boll": 0.8078,
+     "total": 4.871,
+     "low_sun_share": 0.1555
+    },
+    {
+     "date": "2024-07-24",
+     "tt": 896.4,
+     "defoliation": 0.0,
+     "leaf": 1.2652,
+     "boll": 0.8044,
+     "total": 4.819,
+     "low_sun_share": 0.1503
+    },
+    {
+     "date": "2024-07-27",
+     "tt": 922.1,
+     "defoliation": 0.0,
+     "leaf": 1.2486,
+     "boll": 0.8,
+     "total": 4.761,
+     "low_sun_share": 0.1449
+    },
+    {
+     "date": "2024-07-30",
+     "tt": 950.5,
+     "defoliation": 0.0,
+     "leaf": 1.2153,
+     "boll": 0.7576,
+     "total": 4.713,
+     "low_sun_share": 0.1396
+    },
+    {
+     "date": "2024-08-02",
+     "tt": 974.5,
+     "defoliation": 0.0,
+     "leaf": 1.1959,
+     "boll": 0.7521,
+     "total": 4.646,
+     "low_sun_share": 0.133
+    },
+    {
+     "date": "2024-08-05",
+     "tt": 1002.5,
+     "defoliation": 0.0,
+     "leaf": 1.1471,
+     "boll": 0.7472,
+     "total": 4.596,
+     "low_sun_share": 0.1259
+    },
+    {
+     "date": "2024-08-08",
+     "tt": 1024.0,
+     "defoliation": 0.0,
+     "leaf": 1.1247,
+     "boll": 0.7428,
+     "total": 4.522,
+     "low_sun_share": 0.284
+    },
+    {
+     "date": "2024-08-11",
+     "tt": 1049.6,
+     "defoliation": 0.0,
+     "leaf": 1.0413,
+     "boll": 0.6903,
+     "total": 4.364,
+     "low_sun_share": 0.2605
+    },
+    {
+     "date": "2024-08-14",
+     "tt": 1070.6,
+     "defoliation": 0.0,
+     "leaf": 1.0248,
+     "boll": 0.6868,
+     "total": 4.311,
+     "low_sun_share": 0.2569
+    },
+    {
+     "date": "2024-08-17",
+     "tt": 1096.8,
+     "defoliation": 0.6,
+     "leaf": 1.4802,
+     "boll": 0.8027,
+     "total": 3.335,
+     "low_sun_share": 0.2201
+    },
+    {
+     "date": "2024-08-20",
+     "tt": 1111.8,
+     "defoliation": 0.6,
+     "leaf": 1.444,
+     "boll": 0.7538,
+     "total": 3.311,
+     "low_sun_share": 0.2152
+    },
+    {
+     "date": "2024-08-23",
+     "tt": 1131.7,
+     "defoliation": 0.6,
+     "leaf": 1.408,
+     "boll": 0.7417,
+     "total": 3.244,
+     "low_sun_share": 0.2103
+    },
+    {
+     "date": "2024-08-26",
+     "tt": 1152.3,
+     "defoliation": 0.6,
+     "leaf": 1.3693,
+     "boll": 0.6716,
+     "total": 3.248,
+     "low_sun_share": 0.2048
+    },
+    {
+     "date": "2024-08-29",
+     "tt": 1168.9,
+     "defoliation": 0.6,
+     "leaf": 1.3313,
+     "boll": 0.6554,
+     "total": 3.175,
+     "low_sun_share": 0.1996
+    },
+    {
+     "date": "2024-09-01",
+     "tt": 1181.7,
+     "defoliation": 0.6,
+     "leaf": 1.2922,
+     "boll": 0.6389,
+     "total": 3.094,
+     "low_sun_share": 0.1939
+    },
+    {
+     "date": "2024-09-04",
+     "tt": 1189.4,
+     "defoliation": 0.6,
+     "leaf": 1.2526,
+     "boll": 0.6215,
+     "total": 3.009,
+     "low_sun_share": 0.1883
+    },
+    {
+     "date": "2024-09-07",
+     "tt": 1201.6,
+     "defoliation": 0.6,
+     "leaf": 1.2132,
+     "boll": 0.6099,
+     "total": 3.011,
+     "low_sun_share": 0.1827
+    },
+    {
+     "date": "2024-09-10",
+     "tt": 1207.4,
+     "defoliation": 0.6,
+     "leaf": 1.1724,
+     "boll": 0.5903,
+     "total": 2.926,
+     "low_sun_share": 0.1766
+    },
+    {
+     "date": "2024-09-13",
+     "tt": 1216.3,
+     "defoliation": 0.6,
+     "leaf": 1.1333,
+     "boll": 0.5727,
+     "total": 2.84,
+     "low_sun_share": 0.3795
+    },
+    {
+     "date": "2024-09-16",
+     "tt": 1220.3,
+     "defoliation": 0.6,
+     "leaf": 1.0754,
+     "boll": 0.5456,
+     "total": 2.707,
+     "low_sun_share": 0.3619
+    },
+    {
+     "date": "2024-09-19",
+     "tt": 1224.5,
+     "defoliation": 0.6,
+     "leaf": 1.0452,
+     "boll": 0.5381,
+     "total": 2.661,
+     "low_sun_share": 0.3604
+    },
+    {
+     "date": "2024-09-22",
+     "tt": 1235.9,
+     "defoliation": 0.6,
+     "leaf": 1.017,
+     "boll": 0.5324,
+     "total": 2.613,
+     "low_sun_share": 0.3592
+    },
+    {
+     "date": "2024-09-25",
+     "tt": 1249.0,
+     "defoliation": 0.6,
+     "leaf": 0.907,
+     "boll": 0.5439,
+     "total": 2.647,
+     "low_sun_share": 0.3623
+    },
+    {
+     "date": "2024-09-28",
+     "tt": 1250.0,
+     "defoliation": 0.6,
+     "leaf": 0.8819,
+     "boll": 0.5406,
+     "total": 2.617,
+     "low_sun_share": 0.3608
+    }
+   ],
+   "season_boll": 79.446,
+   "season_leaf": 136.304,
+   "boll_share_below30": 0.2299,
+   "boll_peak_date": "2024-06-24",
+   "leaf_peak_date": "2024-06-21",
+   "boll_vs_base": 0.06072258271248909,
+   "leaf_vs_base": 0.1193,
+   "boll_last30_share": 0.2165
+  },
+  "defol_sep01": {
+   "id": "defol_sep01",
+   "rows": [
+    {
+     "date": "2024-06-15",
+     "tt": 600.0,
+     "defoliation": 0.0,
+     "leaf": 1.5726,
+     "boll": 0.8909,
+     "total": 4.256,
+     "low_sun_share": 0.1568
+    },
+    {
+     "date": "2024-06-18",
+     "tt": 626.1,
+     "defoliation": 0.0,
+     "leaf": 1.5734,
+     "boll": 0.8929,
+     "total": 4.262,
+     "low_sun_share": 0.1571
+    },
+    {
+     "date": "2024-06-21",
+     "tt": 643.2,
+     "defoliation": 0.0,
+     "leaf": 1.574,
+     "boll": 0.8936,
+     "total": 4.261,
+     "low_sun_share": 0.1571
+    },
+    {
+     "date": "2024-06-24",
+     "tt": 669.7,
+     "defoliation": 0.0,
+     "leaf": 1.4423,
+     "boll": 0.9342,
+     "total": 4.346,
+     "low_sun_share": 0.1663
+    },
+    {
+     "date": "2024-06-27",
+     "tt": 697.2,
+     "defoliation": 0.0,
+     "leaf": 1.4401,
+     "boll": 0.9319,
+     "total": 4.338,
+     "low_sun_share": 0.1654
+    },
+    {
+     "date": "2024-06-30",
+     "tt": 724.9,
+     "defoliation": 0.0,
+     "leaf": 1.3472,
+     "boll": 0.8569,
+     "total": 4.597,
+     "low_sun_share": 0.165
+    },
+    {
+     "date": "2024-07-03",
+     "tt": 743.0,
+     "defoliation": 0.0,
+     "leaf": 1.342,
+     "boll": 0.8527,
+     "total": 4.579,
+     "low_sun_share": 0.1632
+    },
+    {
+     "date": "2024-07-06",
+     "tt": 762.2,
+     "defoliation": 0.0,
+     "leaf": 1.3281,
+     "boll": 0.8226,
+     "total": 4.821,
+     "low_sun_share": 0.1779
+    },
+    {
+     "date": "2024-07-09",
+     "tt": 782.1,
+     "defoliation": 0.0,
+     "leaf": 1.3207,
+     "boll": 0.8188,
+     "total": 4.794,
+     "low_sun_share": 0.1749
+    },
+    {
+     "date": "2024-07-12",
+     "tt": 803.1,
+     "defoliation": 0.0,
+     "leaf": 1.3209,
+     "boll": 0.816,
+     "total": 5.003,
+     "low_sun_share": 0.1673
+    },
+    {
+     "date": "2024-07-15",
+     "tt": 829.8,
+     "defoliation": 0.0,
+     "leaf": 1.3098,
+     "boll": 0.8131,
+     "total": 4.964,
+     "low_sun_share": 0.1638
+    },
+    {
+     "date": "2024-07-18",
+     "tt": 852.1,
+     "defoliation": 0.0,
+     "leaf": 1.2963,
+     "boll": 0.8104,
+     "total": 4.92,
+     "low_sun_share": 0.1598
+    },
+    {
+     "date": "2024-07-21",
+     "tt": 872.5,
+     "defoliation": 0.0,
+     "leaf": 1.2815,
+     "boll": 0.8078,
+     "total": 4.871,
+     "low_sun_share": 0.1555
+    },
+    {
+     "date": "2024-07-24",
+     "tt": 896.4,
+     "defoliation": 0.0,
+     "leaf": 1.2652,
+     "boll": 0.8044,
+     "total": 4.819,
+     "low_sun_share": 0.1503
+    },
+    {
+     "date": "2024-07-27",
+     "tt": 922.1,
+     "defoliation": 0.0,
+     "leaf": 1.2486,
+     "boll": 0.8,
+     "total": 4.761,
+     "low_sun_share": 0.1449
+    },
+    {
+     "date": "2024-07-30",
+     "tt": 950.5,
+     "defoliation": 0.0,
+     "leaf": 1.2153,
+     "boll": 0.7576,
+     "total": 4.713,
+     "low_sun_share": 0.1396
+    },
+    {
+     "date": "2024-08-02",
+     "tt": 974.5,
+     "defoliation": 0.0,
+     "leaf": 1.1959,
+     "boll": 0.7521,
+     "total": 4.646,
+     "low_sun_share": 0.133
+    },
+    {
+     "date": "2024-08-05",
+     "tt": 1002.5,
+     "defoliation": 0.0,
+     "leaf": 1.1471,
+     "boll": 0.7472,
+     "total": 4.596,
+     "low_sun_share": 0.1259
+    },
+    {
+     "date": "2024-08-08",
+     "tt": 1024.0,
+     "defoliation": 0.0,
+     "leaf": 1.1247,
+     "boll": 0.7428,
+     "total": 4.522,
+     "low_sun_share": 0.284
+    },
+    {
+     "date": "2024-08-11",
+     "tt": 1049.6,
+     "defoliation": 0.0,
+     "leaf": 1.0413,
+     "boll": 0.6903,
+     "total": 4.364,
+     "low_sun_share": 0.2605
+    },
+    {
+     "date": "2024-08-14",
+     "tt": 1070.6,
+     "defoliation": 0.0,
+     "leaf": 1.0248,
+     "boll": 0.6868,
+     "total": 4.311,
+     "low_sun_share": 0.2569
+    },
+    {
+     "date": "2024-08-17",
+     "tt": 1096.8,
+     "defoliation": 0.0,
+     "leaf": 1.0087,
+     "boll": 0.6822,
+     "total": 4.252,
+     "low_sun_share": 0.2531
+    },
+    {
+     "date": "2024-08-20",
+     "tt": 1111.8,
+     "defoliation": 0.0,
+     "leaf": 0.9849,
+     "boll": 0.6439,
+     "total": 4.2,
+     "low_sun_share": 0.2483
+    },
+    {
+     "date": "2024-08-23",
+     "tt": 1131.7,
+     "defoliation": 0.0,
+     "leaf": 0.9697,
+     "boll": 0.6328,
+     "total": 4.134,
+     "low_sun_share": 0.2433
+    },
+    {
+     "date": "2024-08-26",
+     "tt": 1152.3,
+     "defoliation": 0.0,
+     "leaf": 0.9333,
+     "boll": 0.576,
+     "total": 4.079,
+     "low_sun_share": 0.2355
+    },
+    {
+     "date": "2024-08-29",
+     "tt": 1168.9,
+     "defoliation": 0.0,
+     "leaf": 0.9196,
+     "boll": 0.5598,
+     "total": 4.009,
+     "low_sun_share": 0.2298
+    },
+    {
+     "date": "2024-09-01",
+     "tt": 1181.7,
+     "defoliation": 0.6,
+     "leaf": 1.2922,
+     "boll": 0.6389,
+     "total": 3.094,
+     "low_sun_share": 0.1939
+    },
+    {
+     "date": "2024-09-04",
+     "tt": 1189.4,
+     "defoliation": 0.6,
+     "leaf": 1.2526,
+     "boll": 0.6215,
+     "total": 3.009,
+     "low_sun_share": 0.1883
+    },
+    {
+     "date": "2024-09-07",
+     "tt": 1201.6,
+     "defoliation": 0.6,
+     "leaf": 1.2132,
+     "boll": 0.6099,
+     "total": 3.011,
+     "low_sun_share": 0.1827
+    },
+    {
+     "date": "2024-09-10",
+     "tt": 1207.4,
+     "defoliation": 0.6,
+     "leaf": 1.1724,
+     "boll": 0.5903,
+     "total": 2.926,
+     "low_sun_share": 0.1766
+    },
+    {
+     "date": "2024-09-13",
+     "tt": 1216.3,
+     "defoliation": 0.6,
+     "leaf": 1.1333,
+     "boll": 0.5727,
+     "total": 2.84,
+     "low_sun_share": 0.3795
+    },
+    {
+     "date": "2024-09-16",
+     "tt": 1220.3,
+     "defoliation": 0.6,
+     "leaf": 1.0754,
+     "boll": 0.5456,
+     "total": 2.707,
+     "low_sun_share": 0.3619
+    },
+    {
+     "date": "2024-09-19",
+     "tt": 1224.5,
+     "defoliation": 0.6,
+     "leaf": 1.0452,
+     "boll": 0.5381,
+     "total": 2.661,
+     "low_sun_share": 0.3604
+    },
+    {
+     "date": "2024-09-22",
+     "tt": 1235.9,
+     "defoliation": 0.6,
+     "leaf": 1.017,
+     "boll": 0.5324,
+     "total": 2.613,
+     "low_sun_share": 0.3592
+    },
+    {
+     "date": "2024-09-25",
+     "tt": 1249.0,
+     "defoliation": 0.6,
+     "leaf": 0.907,
+     "boll": 0.5439,
+     "total": 2.647,
+     "low_sun_share": 0.3623
+    },
+    {
+     "date": "2024-09-28",
+     "tt": 1250.0,
+     "defoliation": 0.6,
+     "leaf": 0.8819,
+     "boll": 0.5406,
+     "total": 2.617,
+     "low_sun_share": 0.3608
+    }
+   ],
+   "season_boll": 77.854,
+   "season_leaf": 129.655,
+   "boll_share_below30": 0.2274,
+   "boll_peak_date": "2024-06-24",
+   "leaf_peak_date": "2024-06-21",
+   "boll_vs_base": 0.03946700846484563,
+   "leaf_vs_base": 0.0647,
+   "boll_last30_share": 0.2209
+  }
+ }
+}

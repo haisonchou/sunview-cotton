@@ -1,0 +1,1028 @@
+{
+ "schema": 1,
+ "experiment": "v2_e3_legacy",
+ "package_version": "0.1.0",
+ "created_utc": "2026-12-14T09:25:49Z",
+ "git": "bac5b97",
+ "config": "configs/e3_management.yaml",
+ "config_sha": "e2c5871460267498",
+ "python": "3.12.7",
+ "numpy": "1.26.4",
+ "site": {
+  "name": "changji",
+  "lat": 44.2,
+  "lon": 87.3,
+  "tz": 8.0,
+  "row_bearing_deg": 90.0
+ },
+ "tt": 1250.0,
+ "beam": {
+  "res": 256,
+  "extent_m": 1.6
+ },
+ "canopy": {
+  "density": 18,
+  "topping_node": 15,
+  "defoliation": 0.0,
+  "seed": 0,
+  "n_rows": 2,
+  "n_per_row": 7,
+  "branch_len": 0.085,
+  "internode_len": 0.0425,
+  "leaf_len": 0.12
+ },
+ "cases": [
+  {
+   "id": "d0_t12",
+   "canopy": {
+    "density": 18,
+    "topping_node": 12,
+    "defoliation": 0.0,
+    "seed": 0,
+    "n_rows": 2,
+    "n_per_row": 7,
+    "branch_len": 0.085,
+    "internode_len": 0.0425,
+    "leaf_len": 0.12
+   },
+   "metrics": {
+    "n_sun": 55,
+    "weighting": "clearsky",
+    "leaf_area_m2": 2.4019291884235043,
+    "lai": 3.08819467083022,
+    "height_m": 0.692335747962469,
+    "leaf_dose": 2.492071732225392,
+    "leaf_dose_per_m2": 1.0375292261888254,
+    "boll_dose_per_m2": 0.7905906494483599,
+    "total_dose": 4.3094551891601505,
+    "total_dose_per_m2": 0.8534844389189823,
+    "low_elev_deg": 30.0,
+    "low_sun_share": 0.186430371427475,
+    "bands": [
+     {
+      "z_lo": 0.0,
+      "z_hi": 0.1,
+      "leaf_area_m2": 0.10867,
+      "dose": 0.04142,
+      "dose_per_m2": 0.38119
+     },
+     {
+      "z_lo": 0.1,
+      "z_hi": 0.2,
+      "leaf_area_m2": 0.21795,
+      "dose": 0.12045,
+      "dose_per_m2": 0.55265
+     },
+     {
+      "z_lo": 0.2,
+      "z_hi": 0.3,
+      "leaf_area_m2": 0.25505,
+      "dose": 0.13406,
+      "dose_per_m2": 0.52563
+     },
+     {
+      "z_lo": 0.3,
+      "z_hi": 0.4,
+      "leaf_area_m2": 0.57798,
+      "dose": 0.71907,
+      "dose_per_m2": 1.24411
+     },
+     {
+      "z_lo": 0.4,
+      "z_hi": 0.5,
+      "leaf_area_m2": 0.56564,
+      "dose": 0.33362,
+      "dose_per_m2": 0.58982
+     },
+     {
+      "z_lo": 0.5,
+      "z_hi": 0.6,
+      "leaf_area_m2": 0.5293,
+      "dose": 0.80717,
+      "dose_per_m2": 1.52498
+     },
+     {
+      "z_lo": 0.6,
+      "z_hi": 0.7,
+      "leaf_area_m2": 0.14733,
+      "dose": 0.33627,
+      "dose_per_m2": 2.28239
+     }
+    ],
+    "top_bottom_ratio": 4.815770799329335,
+    "sensitivity": {
+     "pilot": {
+      "leaf_dose_per_m2": 1.1428284299390867,
+      "boll_dose_per_m2": 0.8641617075074398
+     },
+     "geometric": {
+      "leaf_dose_per_m2": 1.7718870673362241,
+      "boll_dose_per_m2": 1.34333975738703
+     }
+    },
+    "sun_path": {
+     "n": 55,
+     "max_elev": 64.24,
+     "daylight_h": 13.75,
+     "first_hour": 7.5,
+     "last_hour": 21.0
+    }
+   },
+   "sun_path": {
+    "n": 55,
+    "max_elev": 64.24,
+    "daylight_h": 13.75,
+    "first_hour": 7.5,
+    "last_hour": 21.0
+   }
+  },
+  {
+   "id": "d0_t15",
+   "canopy": {
+    "density": 18,
+    "topping_node": 15,
+    "defoliation": 0.0,
+    "seed": 0,
+    "n_rows": 2,
+    "n_per_row": 7,
+    "branch_len": 0.085,
+    "internode_len": 0.0425,
+    "leaf_len": 0.12
+   },
+   "metrics": {
+    "n_sun": 55,
+    "weighting": "clearsky",
+    "leaf_area_m2": 2.994178125081027,
+    "lai": 3.849657589389892,
+    "height_m": 0.7825716076336137,
+    "leaf_dose": 3.071503441822526,
+    "leaf_dose_per_m2": 1.0258252226525122,
+    "boll_dose_per_m2": 0.6912646517370761,
+    "total_dose": 4.844309636633753,
+    "total_dose_per_m2": 0.8116564665982984,
+    "low_elev_deg": 30.0,
+    "low_sun_share": 0.20851482112007033,
+    "bands": [
+     {
+      "z_lo": 0.0,
+      "z_hi": 0.1,
+      "leaf_area_m2": 0.10867,
+      "dose": 0.0411,
+      "dose_per_m2": 0.3782
+     },
+     {
+      "z_lo": 0.1,
+      "z_hi": 0.2,
+      "leaf_area_m2": 0.21795,
+      "dose": 0.11397,
+      "dose_per_m2": 0.52295
+     },
+     {
+      "z_lo": 0.2,
+      "z_hi": 0.3,
+      "leaf_area_m2": 0.25505,
+      "dose": 0.09998,
+      "dose_per_m2": 0.39198
+     },
+     {
+      "z_lo": 0.3,
+      "z_hi": 0.4,
+      "leaf_area_m2": 0.57798,
+      "dose": 0.55054,
+      "dose_per_m2": 0.95252
+     },
+     {
+      "z_lo": 0.4,
+      "z_hi": 0.5,
+      "leaf_area_m2": 0.56564,
+      "dose": 0.2402,
+      "dose_per_m2": 0.42465
+     },
+     {
+      "z_lo": 0.5,
+      "z_hi": 0.6,
+      "leaf_area_m2": 0.60185,
+      "dose": 0.55682,
+      "dose_per_m2": 0.92517
+     },
+     {
+      "z_lo": 0.6,
+      "z_hi": 0.7,
+      "leaf_area_m2": 0.54417,
+      "dose": 1.01498,
+      "dose_per_m2": 1.86519
+     },
+     {
+      "z_lo": 0.7,
+      "z_hi": 0.8,
+      "leaf_area_m2": 0.12286,
+      "dose": 0.45392,
+      "dose_per_m2": 3.69466
+     }
+    ],
+    "top_bottom_ratio": 6.282496182441657,
+    "sensitivity": {
+     "pilot": {
+      "leaf_dose_per_m2": 1.1119834567260458,
+      "boll_dose_per_m2": 0.7472775905164841
+     },
+     "geometric": {
+      "leaf_dose_per_m2": 1.7728414620811352,
+      "boll_dose_per_m2": 1.1845608520663065
+     }
+    },
+    "sun_path": {
+     "n": 55,
+     "max_elev": 64.24,
+     "daylight_h": 13.75,
+     "first_hour": 7.5,
+     "last_hour": 21.0
+    }
+   },
+   "sun_path": {
+    "n": 55,
+    "max_elev": 64.24,
+    "daylight_h": 13.75,
+    "first_hour": 7.5,
+    "last_hour": 21.0
+   }
+  },
+  {
+   "id": "d0_t18",
+   "canopy": {
+    "density": 18,
+    "topping_node": 18,
+    "defoliation": 0.0,
+    "seed": 0,
+    "n_rows": 2,
+    "n_per_row": 7,
+    "branch_len": 0.085,
+    "internode_len": 0.0425,
+    "leaf_len": 0.12
+   },
+   "metrics": {
+    "n_sun": 55,
+    "weighting": "clearsky",
+    "leaf_area_m2": 3.8778081355293548,
+    "lai": 4.98575331710917,
+    "height_m": 0.9728556394724199,
+    "leaf_dose": 4.104713107612193,
+    "leaf_dose_per_m2": 1.0585137180986042,
+    "boll_dose_per_m2": 0.6145787548572476,
+    "total_dose": 6.022480967394799,
+    "total_dose_per_m2": 0.8068897137471464,
+    "low_elev_deg": 30.0,
+    "low_sun_share": 0.197967237608916,
+    "bands": [
+     {
+      "z_lo": 0.0,
+      "z_hi": 0.1,
+      "leaf_area_m2": 0.10867,
+      "dose": 0.04137,
+      "dose_per_m2": 0.38068
+     },
+     {
+      "z_lo": 0.1,
+      "z_hi": 0.2,
+      "leaf_area_m2": 0.21795,
+      "dose": 0.11403,
+      "dose_per_m2": 0.5232
+     },
+     {
+      "z_lo": 0.2,
+      "z_hi": 0.3,
+      "leaf_area_m2": 0.25505,
+      "dose": 0.10003,
+      "dose_per_m2": 0.39218
+     },
+     {
+      "z_lo": 0.3,
+      "z_hi": 0.4,
+      "leaf_area_m2": 0.57798,
+      "dose": 0.51706,
+      "dose_per_m2": 0.8946
+     },
+     {
+      "z_lo": 0.4,
+      "z_hi": 0.5,
+      "leaf_area_m2": 0.56564,
+      "dose": 0.18152,
+      "dose_per_m2": 0.32091
+     },
+     {
+      "z_lo": 0.5,
+      "z_hi": 0.6,
+      "leaf_area_m2": 0.60185,
+      "dose": 0.40819,
+      "dose_per_m2": 0.67823
+     },
+     {
+      "z_lo": 0.6,
+      "z_hi": 0.7,
+      "leaf_area_m2": 0.55179,
+      "dose": 0.72307,
+      "dose_per_m2": 1.31041
+     },
+     {
+      "z_lo": 0.7,
+      "z_hi": 0.8,
+      "leaf_area_m2": 0.60367,
+      "dose": 0.97151,
+      "dose_per_m2": 1.60933
+     },
+     {
+      "z_lo": 0.8,
+      "z_hi": 0.9,
+      "leaf_area_m2": 0.36737,
+      "dose": 0.94111,
+      "dose_per_m2": 2.56176
+     },
+     {
+      "z_lo": 0.9,
+      "z_hi": 1.0,
+      "leaf_area_m2": 0.02783,
+      "dose": 0.10682,
+      "dose_per_m2": 3.83885
+     }
+    ],
+    "top_bottom_ratio": 5.277076517195157,
+    "sensitivity": {
+     "pilot": {
+      "leaf_dose_per_m2": 1.1546829774943894,
+      "boll_dose_per_m2": 0.6526872743645604
+     },
+     "geometric": {
+      "leaf_dose_per_m2": 1.81591438565687,
+      "boll_dose_per_m2": 1.0696069888540336
+     }
+    },
+    "sun_path": {
+     "n": 55,
+     "max_elev": 64.24,
+     "daylight_h": 13.75,
+     "first_hour": 7.5,
+     "last_hour": 21.0
+    }
+   },
+   "sun_path": {
+    "n": 55,
+    "max_elev": 64.24,
+    "daylight_h": 13.75,
+    "first_hour": 7.5,
+    "last_hour": 21.0
+   }
+  },
+  {
+   "id": "d30_t12",
+   "canopy": {
+    "density": 18,
+    "topping_node": 12,
+    "defoliation": 0.3,
+    "seed": 0,
+    "n_rows": 2,
+    "n_per_row": 7,
+    "branch_len": 0.085,
+    "internode_len": 0.0425,
+    "leaf_len": 0.12
+   },
+   "metrics": {
+    "n_sun": 55,
+    "weighting": "clearsky",
+    "leaf_area_m2": 1.6971428169679217,
+    "lai": 2.182040764673042,
+    "height_m": 0.692335747962469,
+    "leaf_dose": 2.1133533152850927,
+    "leaf_dose_per_m2": 1.2452418819182016,
+    "boll_dose_per_m2": 0.8131138569295634,
+    "total_dose": 4.044456114417529,
+    "total_dose_per_m2": 0.930945146601083,
+    "low_elev_deg": 30.0,
+    "low_sun_share": 0.1605815822853298,
+    "bands": [
+     {
+      "z_lo": 0.3,
+      "z_hi": 0.4,
+      "leaf_area_m2": 0.45487,
+      "dose": 0.63629,
+      "dose_per_m2": 1.39884
+     },
+     {
+      "z_lo": 0.4,
+      "z_hi": 0.5,
+      "leaf_area_m2": 0.56564,
+      "dose": 0.33362,
+      "dose_per_m2": 0.58982
+     },
+     {
+      "z_lo": 0.5,
+      "z_hi": 0.6,
+      "leaf_area_m2": 0.5293,
+      "dose": 0.80717,
+      "dose_per_m2": 1.52498
+     },
+     {
+      "z_lo": 0.6,
+      "z_hi": 0.7,
+      "leaf_area_m2": 0.14733,
+      "dose": 0.33627,
+      "dose_per_m2": 2.28239
+     }
+    ],
+    "top_bottom_ratio": 2.0424907530751417,
+    "sensitivity": {
+     "pilot": {
+      "leaf_dose_per_m2": 1.3925600034187766,
+      "boll_dose_per_m2": 0.8885111064640661
+     },
+     "geometric": {
+      "leaf_dose_per_m2": 2.0788500728849892,
+      "boll_dose_per_m2": 1.3814473883802474
+     }
+    },
+    "sun_path": {
+     "n": 55,
+     "max_elev": 64.24,
+     "daylight_h": 13.75,
+     "first_hour": 7.5,
+     "last_hour": 21.0
+    }
+   },
+   "sun_path": {
+    "n": 55,
+    "max_elev": 64.24,
+    "daylight_h": 13.75,
+    "first_hour": 7.5,
+    "last_hour": 21.0
+   }
+  },
+  {
+   "id": "d30_t15",
+   "canopy": {
+    "density": 18,
+    "topping_node": 15,
+    "defoliation": 0.3,
+    "seed": 0,
+    "n_rows": 2,
+    "n_per_row": 7,
+    "branch_len": 0.085,
+    "internode_len": 0.0425,
+    "leaf_len": 0.12
+   },
+   "metrics": {
+    "n_sun": 55,
+    "weighting": "clearsky",
+    "leaf_area_m2": 2.0770162629655236,
+    "lai": 2.670449480955673,
+    "height_m": 0.7825716076336137,
+    "leaf_dose": 2.638966736047487,
+    "leaf_dose_per_m2": 1.2705566071397156,
+    "boll_dose_per_m2": 0.7246923428478885,
+    "total_dose": 4.571922339428111,
+    "total_dose_per_m2": 0.9051050108560569,
+    "low_elev_deg": 30.0,
+    "low_sun_share": 0.18158199905487882,
+    "bands": [
+     {
+      "z_lo": 0.3,
+      "z_hi": 0.4,
+      "leaf_area_m2": 0.24249,
+      "dose": 0.37305,
+      "dose_per_m2": 1.53841
+     },
+     {
+      "z_lo": 0.4,
+      "z_hi": 0.5,
+      "leaf_area_m2": 0.56564,
+      "dose": 0.2402,
+      "dose_per_m2": 0.42465
+     },
+     {
+      "z_lo": 0.5,
+      "z_hi": 0.6,
+      "leaf_area_m2": 0.60185,
+      "dose": 0.55682,
+      "dose_per_m2": 0.92517
+     },
+     {
+      "z_lo": 0.6,
+      "z_hi": 0.7,
+      "leaf_area_m2": 0.54417,
+      "dose": 1.01498,
+      "dose_per_m2": 1.86519
+     },
+     {
+      "z_lo": 0.7,
+      "z_hi": 0.8,
+      "leaf_area_m2": 0.12286,
+      "dose": 0.45392,
+      "dose_per_m2": 3.69466
+     }
+    ],
+    "top_bottom_ratio": 2.1536912549666276,
+    "sensitivity": {
+     "pilot": {
+      "leaf_dose_per_m2": 1.4013501142624973,
+      "boll_dose_per_m2": 0.7795609758893718
+     },
+     "geometric": {
+      "leaf_dose_per_m2": 2.1450260095165916,
+      "boll_dose_per_m2": 1.2483402645214903
+     }
+    },
+    "sun_path": {
+     "n": 55,
+     "max_elev": 64.24,
+     "daylight_h": 13.75,
+     "first_hour": 7.5,
+     "last_hour": 21.0
+    }
+   },
+   "sun_path": {
+    "n": 55,
+    "max_elev": 64.24,
+    "daylight_h": 13.75,
+    "first_hour": 7.5,
+    "last_hour": 21.0
+   }
+  },
+  {
+   "id": "d30_t18",
+   "canopy": {
+    "density": 18,
+    "topping_node": 18,
+    "defoliation": 0.3,
+    "seed": 0,
+    "n_rows": 2,
+    "n_per_row": 7,
+    "branch_len": 0.085,
+    "internode_len": 0.0425,
+    "leaf_len": 0.12
+   },
+   "metrics": {
+    "n_sun": 55,
+    "weighting": "clearsky",
+    "leaf_area_m2": 2.673135265771009,
+    "lai": 3.43688819884844,
+    "height_m": 0.9728556394724199,
+    "leaf_dose": 3.32495836639714,
+    "leaf_dose_per_m2": 1.2438421687718546,
+    "boll_dose_per_m2": 0.6548837916838897,
+    "total_dose": 5.458354449016038,
+    "total_dose_per_m2": 0.8720601768116035,
+    "low_elev_deg": 30.0,
+    "low_sun_share": 0.18193892724067923,
+    "bands": [
+     {
+      "z_lo": 0.3,
+      "z_hi": 0.4,
+      "leaf_area_m2": 0.01229,
+      "dose": 0.00416,
+      "dose_per_m2": 0.33808
+     },
+     {
+      "z_lo": 0.4,
+      "z_hi": 0.5,
+      "leaf_area_m2": 0.50833,
+      "dose": 0.17009,
+      "dose_per_m2": 0.33461
+     },
+     {
+      "z_lo": 0.5,
+      "z_hi": 0.6,
+      "leaf_area_m2": 0.60185,
+      "dose": 0.40819,
+      "dose_per_m2": 0.67823
+     },
+     {
+      "z_lo": 0.6,
+      "z_hi": 0.7,
+      "leaf_area_m2": 0.55179,
+      "dose": 0.72307,
+      "dose_per_m2": 1.31041
+     },
+     {
+      "z_lo": 0.7,
+      "z_hi": 0.8,
+      "leaf_area_m2": 0.60367,
+      "dose": 0.97151,
+      "dose_per_m2": 1.60933
+     },
+     {
+      "z_lo": 0.8,
+      "z_hi": 0.9,
+      "leaf_area_m2": 0.36737,
+      "dose": 0.94111,
+      "dose_per_m2": 2.56176
+     },
+     {
+      "z_lo": 0.9,
+      "z_hi": 1.0,
+      "leaf_area_m2": 0.02783,
+      "dose": 0.10682,
+      "dose_per_m2": 3.83885
+     }
+    ],
+    "top_bottom_ratio": 9.34195739363171,
+    "sensitivity": {
+     "pilot": {
+      "leaf_dose_per_m2": 1.3723264712286627,
+      "boll_dose_per_m2": 0.6919171550730455
+     },
+     "geometric": {
+      "leaf_dose_per_m2": 2.1031015796271313,
+      "boll_dose_per_m2": 1.1468750604237994
+     }
+    },
+    "sun_path": {
+     "n": 55,
+     "max_elev": 64.24,
+     "daylight_h": 13.75,
+     "first_hour": 7.5,
+     "last_hour": 21.0
+    }
+   },
+   "sun_path": {
+    "n": 55,
+    "max_elev": 64.24,
+    "daylight_h": 13.75,
+    "first_hour": 7.5,
+    "last_hour": 21.0
+   }
+  },
+  {
+   "id": "d60_t12",
+   "canopy": {
+    "density": 18,
+    "topping_node": 12,
+    "defoliation": 0.6,
+    "seed": 0,
+    "n_rows": 2,
+    "n_per_row": 7,
+    "branch_len": 0.085,
+    "internode_len": 0.0425,
+    "leaf_len": 0.12
+   },
+   "metrics": {
+    "n_sun": 55,
+    "weighting": "clearsky",
+    "leaf_area_m2": 0.9897815081347853,
+    "lai": 1.2725762247447239,
+    "height_m": 0.692335747962469,
+    "leaf_dose": 1.408516549465487,
+    "leaf_dose_per_m2": 1.4230580566410014,
+    "boll_dose_per_m2": 0.8710788850775555,
+    "total_dose": 3.5286107343281126,
+    "total_dose_per_m2": 0.9701712216253413,
+    "low_elev_deg": 30.0,
+    "low_sun_share": 0.1714168341070889,
+    "bands": [
+     {
+      "z_lo": 0.4,
+      "z_hi": 0.5,
+      "leaf_area_m2": 0.31315,
+      "dose": 0.26507,
+      "dose_per_m2": 0.84648
+     },
+     {
+      "z_lo": 0.5,
+      "z_hi": 0.6,
+      "leaf_area_m2": 0.5293,
+      "dose": 0.80717,
+      "dose_per_m2": 1.52498
+     },
+     {
+      "z_lo": 0.6,
+      "z_hi": 0.7,
+      "leaf_area_m2": 0.14733,
+      "dose": 0.33627,
+      "dose_per_m2": 2.28239
+     }
+    ],
+    "top_bottom_ratio": 3.70501847047187,
+    "sensitivity": {
+     "pilot": {
+      "leaf_dose_per_m2": 1.58039212283947,
+      "boll_dose_per_m2": 0.9473462701905122
+     },
+     "geometric": {
+      "leaf_dose_per_m2": 2.383496363198109,
+      "boll_dose_per_m2": 1.492310010238664
+     }
+    },
+    "sun_path": {
+     "n": 55,
+     "max_elev": 64.24,
+     "daylight_h": 13.75,
+     "first_hour": 7.5,
+     "last_hour": 21.0
+    }
+   },
+   "sun_path": {
+    "n": 55,
+    "max_elev": 64.24,
+    "daylight_h": 13.75,
+    "first_hour": 7.5,
+    "last_hour": 21.0
+   }
+  },
+  {
+   "id": "d60_t15",
+   "canopy": {
+    "density": 18,
+    "topping_node": 15,
+    "defoliation": 0.6,
+    "seed": 0,
+    "n_rows": 2,
+    "n_per_row": 7,
+    "branch_len": 0.085,
+    "internode_len": 0.0425,
+    "leaf_len": 0.12
+   },
+   "metrics": {
+    "n_sun": 55,
+    "weighting": "clearsky",
+    "leaf_area_m2": 1.1910823056827686,
+    "lai": 1.5313915358778454,
+    "height_m": 0.7825716076336137,
+    "leaf_dose": 1.9199850421709739,
+    "leaf_dose_per_m2": 1.6119667238867876,
+    "boll_dose_per_m2": 0.7885987526740545,
+    "total_dose": 4.04197071787242,
+    "total_dose_per_m2": 0.9703847810628244,
+    "low_elev_deg": 30.0,
+    "low_sun_share": 0.1863765093018671,
+    "bands": [
+     {
+      "z_lo": 0.4,
+      "z_hi": 0.5,
+      "leaf_area_m2": 0.02016,
+      "dose": 0.00591,
+      "dose_per_m2": 0.29332
+     },
+     {
+      "z_lo": 0.5,
+      "z_hi": 0.6,
+      "leaf_area_m2": 0.50389,
+      "dose": 0.44517,
+      "dose_per_m2": 0.88347
+     },
+     {
+      "z_lo": 0.6,
+      "z_hi": 0.7,
+      "leaf_area_m2": 0.54417,
+      "dose": 1.01498,
+      "dose_per_m2": 1.86519
+     },
+     {
+      "z_lo": 0.7,
+      "z_hi": 0.8,
+      "leaf_area_m2": 0.12286,
+      "dose": 0.45392,
+      "dose_per_m2": 3.69466
+     }
+    ],
+    "top_bottom_ratio": 5.458314652334143,
+    "sensitivity": {
+     "pilot": {
+      "leaf_dose_per_m2": 1.7763268573250806,
+      "boll_dose_per_m2": 0.8414244569015614
+     },
+     "geometric": {
+      "leaf_dose_per_m2": 2.7252655920694533,
+      "boll_dose_per_m2": 1.3726716582483367
+     }
+    },
+    "sun_path": {
+     "n": 55,
+     "max_elev": 64.24,
+     "daylight_h": 13.75,
+     "first_hour": 7.5,
+     "last_hour": 21.0
+    }
+   },
+   "sun_path": {
+    "n": 55,
+    "max_elev": 64.24,
+    "daylight_h": 13.75,
+    "first_hour": 7.5,
+    "last_hour": 21.0
+   }
+  },
+  {
+   "id": "d60_t18",
+   "canopy": {
+    "density": 18,
+    "topping_node": 18,
+    "defoliation": 0.6,
+    "seed": 0,
+    "n_rows": 2,
+    "n_per_row": 7,
+    "branch_len": 0.085,
+    "internode_len": 0.0425,
+    "leaf_len": 0.12
+   },
+   "metrics": {
+    "n_sun": 55,
+    "weighting": "clearsky",
+    "leaf_area_m2": 1.572629382981058,
+    "lai": 2.021952063832789,
+    "height_m": 0.9728556394724199,
+    "leaf_dose": 2.777453586661043,
+    "leaf_dose_per_m2": 1.7661208780139501,
+    "boll_dose_per_m2": 0.7183184703284953,
+    "total_dose": 5.13145712226571,
+    "total_dose_per_m2": 0.9947300402883507,
+    "low_elev_deg": 30.0,
+    "low_sun_share": 0.1523926937372236,
+    "bands": [
+     {
+      "z_lo": 0.5,
+      "z_hi": 0.6,
+      "leaf_area_m2": 0.07255,
+      "dose": 0.03655,
+      "dose_per_m2": 0.50373
+     },
+     {
+      "z_lo": 0.6,
+      "z_hi": 0.7,
+      "leaf_area_m2": 0.5012,
+      "dose": 0.72146,
+      "dose_per_m2": 1.43945
+     },
+     {
+      "z_lo": 0.7,
+      "z_hi": 0.8,
+      "leaf_area_m2": 0.60367,
+      "dose": 0.97151,
+      "dose_per_m2": 1.60933
+     },
+     {
+      "z_lo": 0.8,
+      "z_hi": 0.9,
+      "leaf_area_m2": 0.36737,
+      "dose": 0.94111,
+      "dose_per_m2": 2.56176
+     },
+     {
+      "z_lo": 0.9,
+      "z_hi": 1.0,
+      "leaf_area_m2": 0.02783,
+      "dose": 0.10682,
+      "dose_per_m2": 3.83885
+     }
+    ],
+    "top_bottom_ratio": 2.9793744921539664,
+    "sensitivity": {
+     "pilot": {
+      "leaf_dose_per_m2": 1.9823023689199757,
+      "boll_dose_per_m2": 0.7522151076978816
+     },
+     "geometric": {
+      "leaf_dose_per_m2": 2.928943480245581,
+      "boll_dose_per_m2": 1.2737020346583694
+     }
+    },
+    "sun_path": {
+     "n": 55,
+     "max_elev": 64.24,
+     "daylight_h": 13.75,
+     "first_hour": 7.5,
+     "last_hour": 21.0
+    }
+   },
+   "sun_path": {
+    "n": 55,
+    "max_elev": 64.24,
+    "daylight_h": 13.75,
+    "first_hour": 7.5,
+    "last_hour": 21.0
+   }
+  }
+ ],
+ "rows": [
+  {
+   "case": "d0_t12",
+   "defoliation": 0.0,
+   "topping_node": 12,
+   "density": 18,
+   "leaf_area_m2": 2.402,
+   "lai": 3.088,
+   "leaf_dose_per_m2": 1.0375,
+   "boll_dose_per_m2": 0.7906,
+   "total_dose": 4.309,
+   "low_sun_share": 0.1864,
+   "top_bottom_ratio": 4.82
+  },
+  {
+   "case": "d0_t15",
+   "defoliation": 0.0,
+   "topping_node": 15,
+   "density": 18,
+   "leaf_area_m2": 2.994,
+   "lai": 3.85,
+   "leaf_dose_per_m2": 1.0258,
+   "boll_dose_per_m2": 0.6913,
+   "total_dose": 4.844,
+   "low_sun_share": 0.2085,
+   "top_bottom_ratio": 6.28
+  },
+  {
+   "case": "d0_t18",
+   "defoliation": 0.0,
+   "topping_node": 18,
+   "density": 18,
+   "leaf_area_m2": 3.878,
+   "lai": 4.986,
+   "leaf_dose_per_m2": 1.0585,
+   "boll_dose_per_m2": 0.6146,
+   "total_dose": 6.022,
+   "low_sun_share": 0.198,
+   "top_bottom_ratio": 5.28
+  },
+  {
+   "case": "d30_t12",
+   "defoliation": 0.3,
+   "topping_node": 12,
+   "density": 18,
+   "leaf_area_m2": 1.697,
+   "lai": 2.182,
+   "leaf_dose_per_m2": 1.2452,
+   "boll_dose_per_m2": 0.8131,
+   "total_dose": 4.044,
+   "low_sun_share": 0.1606,
+   "top_bottom_ratio": 2.04
+  },
+  {
+   "case": "d30_t15",
+   "defoliation": 0.3,
+   "topping_node": 15,
+   "density": 18,
+   "leaf_area_m2": 2.077,
+   "lai": 2.67,
+   "leaf_dose_per_m2": 1.2706,
+   "boll_dose_per_m2": 0.7247,
+   "total_dose": 4.572,
+   "low_sun_share": 0.1816,
+   "top_bottom_ratio": 2.15
+  },
+  {
+   "case": "d30_t18",
+   "defoliation": 0.3,
+   "topping_node": 18,
+   "density": 18,
+   "leaf_area_m2": 2.673,
+   "lai": 3.437,
+   "leaf_dose_per_m2": 1.2438,
+   "boll_dose_per_m2": 0.6549,
+   "total_dose": 5.458,
+   "low_sun_share": 0.1819,
+   "top_bottom_ratio": 9.34
+  },
+  {
+   "case": "d60_t12",
+   "defoliation": 0.6,
+   "topping_node": 12,
+   "density": 18,
+   "leaf_area_m2": 0.99,
+   "lai": 1.273,
+   "leaf_dose_per_m2": 1.4231,
+   "boll_dose_per_m2": 0.8711,
+   "total_dose": 3.529,
+   "low_sun_share": 0.1714,
+   "top_bottom_ratio": 3.71
+  },
+  {
+   "case": "d60_t15",
+   "defoliation": 0.6,
+   "topping_node": 15,
+   "density": 18,
+   "leaf_area_m2": 1.191,
+   "lai": 1.531,
+   "leaf_dose_per_m2": 1.612,
+   "boll_dose_per_m2": 0.7886,
+   "total_dose": 4.042,
+   "low_sun_share": 0.1864,
+   "top_bottom_ratio": 5.46
+  },
+  {
+   "case": "d60_t18",
+   "defoliation": 0.6,
+   "topping_node": 18,
+   "density": 18,
+   "leaf_area_m2": 1.573,
+   "lai": 2.022,
+   "leaf_dose_per_m2": 1.7661,
+   "boll_dose_per_m2": 0.7183,
+   "total_dose": 5.131,
+   "low_sun_share": 0.1524,
+   "top_bottom_ratio": 2.98
+  }
+ ],
+ "date": "2024-07-30",
+ "variant": {
+  "base_experiment": "e3",
+  "raster_res": 256,
+  "extent_m": 1.6,
+  "note": "pre-v2 1.6 m framing; topping18 clipped"
+ }
+}

@@ -1,0 +1,20 @@
+# A single calibrated plant, for the real-vs-twin comparison (docs/09).
+# Same parameters as the paper's canopy, but one plant so the camera can frame it
+# like the Crop3D scan.
+site: site.yaml
+
+canopy:
+  tt: 1250
+  density: 18
+  topping_node: 15
+  branch_len: 0.085
+  internode_len: 0.0425
+  n_rows: 1
+  n_per_row: 1
+
+beam:
+  res: 256
+  extent_m: 1.6
+
+cases:
+  - id: base

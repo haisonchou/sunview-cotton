@@ -1,0 +1,1218 @@
+{
+ "schema": 1,
+ "experiment": "e1",
+ "package_version": "0.1.0",
+ "created_utc": "2026-12-14T09:21:49Z",
+ "git": "bac5b97",
+ "config": "configs/e1_snapshot.yaml",
+ "config_sha": "34d040c272f9fe10",
+ "python": "3.12.7",
+ "numpy": "1.26.4",
+ "site": {
+  "name": "changji",
+  "lat": 44.2,
+  "lon": 87.3,
+  "tz": 8.0,
+  "row_bearing_deg": 90.0
+ },
+ "tt": 1250.0,
+ "beam": {
+  "res": 256,
+  "extent_m": 1.6
+ },
+ "canopy": {
+  "density": 18,
+  "topping_node": 15,
+  "defoliation": 0.0,
+  "seed": 0,
+  "n_rows": 2,
+  "n_per_row": 7,
+  "branch_len": 0.085,
+  "internode_len": 0.0425,
+  "leaf_len": 0.12
+ },
+ "cases": [
+  {
+   "id": "base",
+   "canopy": {
+    "density": 18,
+    "topping_node": 15,
+    "defoliation": 0.0,
+    "seed": 0,
+    "n_rows": 2,
+    "n_per_row": 7,
+    "branch_len": 0.085,
+    "internode_len": 0.0425,
+    "leaf_len": 0.12
+   },
+   "lai": 3.85,
+   "height_m": 0.783,
+   "sun_az": 135.0,
+   "suns": [
+    {
+     "elev": 69.0,
+     "az": 135.0,
+     "leaf_lit_frac": 0.1651,
+     "bands": [
+      {
+       "z_lo": 0.0,
+       "z_hi": 0.1,
+       "leaf_area_m2": 0.10867,
+       "lit_area_m2": 0.00352,
+       "frac": 0.0324
+      },
+      {
+       "z_lo": 0.1,
+       "z_hi": 0.2,
+       "leaf_area_m2": 0.21795,
+       "lit_area_m2": 0.00242,
+       "frac": 0.0111
+      },
+      {
+       "z_lo": 0.2,
+       "z_hi": 0.3,
+       "leaf_area_m2": 0.25505,
+       "lit_area_m2": 0.00598,
+       "frac": 0.0234
+      },
+      {
+       "z_lo": 0.3,
+       "z_hi": 0.4,
+       "leaf_area_m2": 0.57798,
+       "lit_area_m2": 0.07547,
+       "frac": 0.1306
+      },
+      {
+       "z_lo": 0.4,
+       "z_hi": 0.5,
+       "leaf_area_m2": 0.56564,
+       "lit_area_m2": 0.05637,
+       "frac": 0.0997
+      },
+      {
+       "z_lo": 0.5,
+       "z_hi": 0.6,
+       "leaf_area_m2": 0.60185,
+       "lit_area_m2": 0.09453,
+       "frac": 0.1571
+      },
+      {
+       "z_lo": 0.6,
+       "z_hi": 0.7,
+       "leaf_area_m2": 0.54417,
+       "lit_area_m2": 0.17527,
+       "frac": 0.3221
+      },
+      {
+       "z_lo": 0.7,
+       "z_hi": 0.8,
+       "leaf_area_m2": 0.12286,
+       "lit_area_m2": 0.08078,
+       "frac": 0.6575
+      }
+     ]
+    },
+    {
+     "elev": 55.0,
+     "az": 135.0,
+     "leaf_lit_frac": 0.1453,
+     "bands": [
+      {
+       "z_lo": 0.0,
+       "z_hi": 0.1,
+       "leaf_area_m2": 0.10867,
+       "lit_area_m2": 0.00527,
+       "frac": 0.0485
+      },
+      {
+       "z_lo": 0.1,
+       "z_hi": 0.2,
+       "leaf_area_m2": 0.21795,
+       "lit_area_m2": 0.0025,
+       "frac": 0.0115
+      },
+      {
+       "z_lo": 0.2,
+       "z_hi": 0.3,
+       "leaf_area_m2": 0.25505,
+       "lit_area_m2": 0.01055,
+       "frac": 0.0414
+      },
+      {
+       "z_lo": 0.3,
+       "z_hi": 0.4,
+       "leaf_area_m2": 0.57798,
+       "lit_area_m2": 0.08711,
+       "frac": 0.1507
+      },
+      {
+       "z_lo": 0.4,
+       "z_hi": 0.5,
+       "leaf_area_m2": 0.56564,
+       "lit_area_m2": 0.03855,
+       "frac": 0.0682
+      },
+      {
+       "z_lo": 0.5,
+       "z_hi": 0.6,
+       "leaf_area_m2": 0.60185,
+       "lit_area_m2": 0.06918,
+       "frac": 0.1149
+      },
+      {
+       "z_lo": 0.6,
+       "z_hi": 0.7,
+       "leaf_area_m2": 0.54417,
+       "lit_area_m2": 0.14715,
+       "frac": 0.2704
+      },
+      {
+       "z_lo": 0.7,
+       "z_hi": 0.8,
+       "leaf_area_m2": 0.12286,
+       "lit_area_m2": 0.07484,
+       "frac": 0.6092
+      }
+     ]
+    },
+    {
+     "elev": 45.0,
+     "az": 135.0,
+     "leaf_lit_frac": 0.134,
+     "bands": [
+      {
+       "z_lo": 0.0,
+       "z_hi": 0.1,
+       "leaf_area_m2": 0.10867,
+       "lit_area_m2": 0.00523,
+       "frac": 0.0482
+      },
+      {
+       "z_lo": 0.1,
+       "z_hi": 0.2,
+       "leaf_area_m2": 0.21795,
+       "lit_area_m2": 0.00473,
+       "frac": 0.0217
+      },
+      {
+       "z_lo": 0.2,
+       "z_hi": 0.3,
+       "leaf_area_m2": 0.25505,
+       "lit_area_m2": 0.01855,
+       "frac": 0.0727
+      },
+      {
+       "z_lo": 0.3,
+       "z_hi": 0.4,
+       "leaf_area_m2": 0.57798,
+       "lit_area_m2": 0.09125,
+       "frac": 0.1579
+      },
+      {
+       "z_lo": 0.4,
+       "z_hi": 0.5,
+       "leaf_area_m2": 0.56564,
+       "lit_area_m2": 0.0373,
+       "frac": 0.066
+      },
+      {
+       "z_lo": 0.5,
+       "z_hi": 0.6,
+       "leaf_area_m2": 0.60185,
+       "lit_area_m2": 0.05324,
+       "frac": 0.0885
+      },
+      {
+       "z_lo": 0.6,
+       "z_hi": 0.7,
+       "leaf_area_m2": 0.54417,
+       "lit_area_m2": 0.12301,
+       "frac": 0.226
+      },
+      {
+       "z_lo": 0.7,
+       "z_hi": 0.8,
+       "leaf_area_m2": 0.12286,
+       "lit_area_m2": 0.06785,
+       "frac": 0.5523
+      }
+     ]
+    },
+    {
+     "elev": 35.0,
+     "az": 135.0,
+     "leaf_lit_frac": 0.1352,
+     "bands": [
+      {
+       "z_lo": 0.0,
+       "z_hi": 0.1,
+       "leaf_area_m2": 0.10867,
+       "lit_area_m2": 0.0166,
+       "frac": 0.1528
+      },
+      {
+       "z_lo": 0.1,
+       "z_hi": 0.2,
+       "leaf_area_m2": 0.21795,
+       "lit_area_m2": 0.0277,
+       "frac": 0.1271
+      },
+      {
+       "z_lo": 0.2,
+       "z_hi": 0.3,
+       "leaf_area_m2": 0.25505,
+       "lit_area_m2": 0.01465,
+       "frac": 0.0574
+      },
+      {
+       "z_lo": 0.3,
+       "z_hi": 0.4,
+       "leaf_area_m2": 0.57798,
+       "lit_area_m2": 0.11086,
+       "frac": 0.1918
+      },
+      {
+       "z_lo": 0.4,
+       "z_hi": 0.5,
+       "leaf_area_m2": 0.56564,
+       "lit_area_m2": 0.04664,
+       "frac": 0.0825
+      },
+      {
+       "z_lo": 0.5,
+       "z_hi": 0.6,
+       "leaf_area_m2": 0.60185,
+       "lit_area_m2": 0.03398,
+       "frac": 0.0565
+      },
+      {
+       "z_lo": 0.6,
+       "z_hi": 0.7,
+       "leaf_area_m2": 0.54417,
+       "lit_area_m2": 0.09449,
+       "frac": 0.1736
+      },
+      {
+       "z_lo": 0.7,
+       "z_hi": 0.8,
+       "leaf_area_m2": 0.12286,
+       "lit_area_m2": 0.06004,
+       "frac": 0.4887
+      }
+     ]
+    },
+    {
+     "elev": 29.0,
+     "az": 135.0,
+     "leaf_lit_frac": 0.1404,
+     "bands": [
+      {
+       "z_lo": 0.0,
+       "z_hi": 0.1,
+       "leaf_area_m2": 0.10867,
+       "lit_area_m2": 0.01859,
+       "frac": 0.1711
+      },
+      {
+       "z_lo": 0.1,
+       "z_hi": 0.2,
+       "leaf_area_m2": 0.21795,
+       "lit_area_m2": 0.05809,
+       "frac": 0.2665
+      },
+      {
+       "z_lo": 0.2,
+       "z_hi": 0.3,
+       "leaf_area_m2": 0.25505,
+       "lit_area_m2": 0.00996,
+       "frac": 0.0391
+      },
+      {
+       "z_lo": 0.3,
+       "z_hi": 0.4,
+       "leaf_area_m2": 0.57798,
+       "lit_area_m2": 0.10285,
+       "frac": 0.178
+      },
+      {
+       "z_lo": 0.4,
+       "z_hi": 0.5,
+       "leaf_area_m2": 0.56564,
+       "lit_area_m2": 0.06395,
+       "frac": 0.113
+      },
+      {
+       "z_lo": 0.5,
+       "z_hi": 0.6,
+       "leaf_area_m2": 0.60185,
+       "lit_area_m2": 0.03234,
+       "frac": 0.0537
+      },
+      {
+       "z_lo": 0.6,
+       "z_hi": 0.7,
+       "leaf_area_m2": 0.54417,
+       "lit_area_m2": 0.07895,
+       "frac": 0.1451
+      },
+      {
+       "z_lo": 0.7,
+       "z_hi": 0.8,
+       "leaf_area_m2": 0.12286,
+       "lit_area_m2": 0.05551,
+       "frac": 0.4518
+      }
+     ]
+    },
+    {
+     "elev": 22.0,
+     "az": 135.0,
+     "leaf_lit_frac": 0.1416,
+     "bands": [
+      {
+       "z_lo": 0.0,
+       "z_hi": 0.1,
+       "leaf_area_m2": 0.10867,
+       "lit_area_m2": 0.01922,
+       "frac": 0.1769
+      },
+      {
+       "z_lo": 0.1,
+       "z_hi": 0.2,
+       "leaf_area_m2": 0.21795,
+       "lit_area_m2": 0.0768,
+       "frac": 0.3524
+      },
+      {
+       "z_lo": 0.2,
+       "z_hi": 0.3,
+       "leaf_area_m2": 0.25505,
+       "lit_area_m2": 0.0082,
+       "frac": 0.0322
+      },
+      {
+       "z_lo": 0.3,
+       "z_hi": 0.4,
+       "leaf_area_m2": 0.57798,
+       "lit_area_m2": 0.08648,
+       "frac": 0.1496
+      },
+      {
+       "z_lo": 0.4,
+       "z_hi": 0.5,
+       "leaf_area_m2": 0.56564,
+       "lit_area_m2": 0.07121,
+       "frac": 0.1259
+      },
+      {
+       "z_lo": 0.5,
+       "z_hi": 0.6,
+       "leaf_area_m2": 0.60185,
+       "lit_area_m2": 0.04969,
+       "frac": 0.0826
+      },
+      {
+       "z_lo": 0.6,
+       "z_hi": 0.7,
+       "leaf_area_m2": 0.54417,
+       "lit_area_m2": 0.06406,
+       "frac": 0.1177
+      },
+      {
+       "z_lo": 0.7,
+       "z_hi": 0.8,
+       "leaf_area_m2": 0.12286,
+       "lit_area_m2": 0.0484,
+       "frac": 0.3939
+      }
+     ]
+    },
+    {
+     "elev": 15.0,
+     "az": 135.0,
+     "leaf_lit_frac": 0.1409,
+     "bands": [
+      {
+       "z_lo": 0.0,
+       "z_hi": 0.1,
+       "leaf_area_m2": 0.10867,
+       "lit_area_m2": 0.02371,
+       "frac": 0.2182
+      },
+      {
+       "z_lo": 0.1,
+       "z_hi": 0.2,
+       "leaf_area_m2": 0.21795,
+       "lit_area_m2": 0.0791,
+       "frac": 0.3629
+      },
+      {
+       "z_lo": 0.2,
+       "z_hi": 0.3,
+       "leaf_area_m2": 0.25505,
+       "lit_area_m2": 0.01461,
+       "frac": 0.0573
+      },
+      {
+       "z_lo": 0.3,
+       "z_hi": 0.4,
+       "leaf_area_m2": 0.57798,
+       "lit_area_m2": 0.0634,
+       "frac": 0.1097
+      },
+      {
+       "z_lo": 0.4,
+       "z_hi": 0.5,
+       "leaf_area_m2": 0.56564,
+       "lit_area_m2": 0.07543,
+       "frac": 0.1334
+      },
+      {
+       "z_lo": 0.5,
+       "z_hi": 0.6,
+       "leaf_area_m2": 0.60185,
+       "lit_area_m2": 0.06344,
+       "frac": 0.1054
+      },
+      {
+       "z_lo": 0.6,
+       "z_hi": 0.7,
+       "leaf_area_m2": 0.54417,
+       "lit_area_m2": 0.06215,
+       "frac": 0.1142
+      },
+      {
+       "z_lo": 0.7,
+       "z_hi": 0.8,
+       "leaf_area_m2": 0.12286,
+       "lit_area_m2": 0.04016,
+       "frac": 0.3269
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "defol60",
+   "canopy": {
+    "density": 18,
+    "topping_node": 15,
+    "defoliation": 0.6,
+    "seed": 0,
+    "n_rows": 2,
+    "n_per_row": 7,
+    "branch_len": 0.085,
+    "internode_len": 0.0425,
+    "leaf_len": 0.12
+   },
+   "lai": 1.531,
+   "height_m": 0.783,
+   "sun_az": 135.0,
+   "suns": [
+    {
+     "elev": 69.0,
+     "az": 135.0,
+     "leaf_lit_frac": 0.2765,
+     "bands": [
+      {
+       "z_lo": 0.4,
+       "z_hi": 0.5,
+       "leaf_area_m2": 0.02016,
+       "lit_area_m2": 0.0,
+       "frac": 0.0
+      },
+      {
+       "z_lo": 0.5,
+       "z_hi": 0.6,
+       "leaf_area_m2": 0.50389,
+       "lit_area_m2": 0.07332,
+       "frac": 0.1455
+      },
+      {
+       "z_lo": 0.6,
+       "z_hi": 0.7,
+       "leaf_area_m2": 0.54417,
+       "lit_area_m2": 0.17527,
+       "frac": 0.3221
+      },
+      {
+       "z_lo": 0.7,
+       "z_hi": 0.8,
+       "leaf_area_m2": 0.12286,
+       "lit_area_m2": 0.08078,
+       "frac": 0.6575
+      }
+     ]
+    },
+    {
+     "elev": 55.0,
+     "az": 135.0,
+     "leaf_lit_frac": 0.2323,
+     "bands": [
+      {
+       "z_lo": 0.4,
+       "z_hi": 0.5,
+       "leaf_area_m2": 0.02016,
+       "lit_area_m2": 0.00016,
+       "frac": 0.0077
+      },
+      {
+       "z_lo": 0.5,
+       "z_hi": 0.6,
+       "leaf_area_m2": 0.50389,
+       "lit_area_m2": 0.05453,
+       "frac": 0.1082
+      },
+      {
+       "z_lo": 0.6,
+       "z_hi": 0.7,
+       "leaf_area_m2": 0.54417,
+       "lit_area_m2": 0.14715,
+       "frac": 0.2704
+      },
+      {
+       "z_lo": 0.7,
+       "z_hi": 0.8,
+       "leaf_area_m2": 0.12286,
+       "lit_area_m2": 0.07484,
+       "frac": 0.6092
+      }
+     ]
+    },
+    {
+     "elev": 45.0,
+     "az": 135.0,
+     "leaf_lit_frac": 0.197,
+     "bands": [
+      {
+       "z_lo": 0.4,
+       "z_hi": 0.5,
+       "leaf_area_m2": 0.02016,
+       "lit_area_m2": 0.00031,
+       "frac": 0.0155
+      },
+      {
+       "z_lo": 0.5,
+       "z_hi": 0.6,
+       "leaf_area_m2": 0.50389,
+       "lit_area_m2": 0.04348,
+       "frac": 0.0863
+      },
+      {
+       "z_lo": 0.6,
+       "z_hi": 0.7,
+       "leaf_area_m2": 0.54417,
+       "lit_area_m2": 0.12301,
+       "frac": 0.226
+      },
+      {
+       "z_lo": 0.7,
+       "z_hi": 0.8,
+       "leaf_area_m2": 0.12286,
+       "lit_area_m2": 0.06785,
+       "frac": 0.5523
+      }
+     ]
+    },
+    {
+     "elev": 35.0,
+     "az": 135.0,
+     "leaf_lit_frac": 0.158,
+     "bands": [
+      {
+       "z_lo": 0.4,
+       "z_hi": 0.5,
+       "leaf_area_m2": 0.02016,
+       "lit_area_m2": 0.00125,
+       "frac": 0.062
+      },
+      {
+       "z_lo": 0.5,
+       "z_hi": 0.6,
+       "leaf_area_m2": 0.50389,
+       "lit_area_m2": 0.03238,
+       "frac": 0.0643
+      },
+      {
+       "z_lo": 0.6,
+       "z_hi": 0.7,
+       "leaf_area_m2": 0.54417,
+       "lit_area_m2": 0.09449,
+       "frac": 0.1736
+      },
+      {
+       "z_lo": 0.7,
+       "z_hi": 0.8,
+       "leaf_area_m2": 0.12286,
+       "lit_area_m2": 0.06004,
+       "frac": 0.4887
+      }
+     ]
+    },
+    {
+     "elev": 29.0,
+     "az": 135.0,
+     "leaf_lit_frac": 0.1452,
+     "bands": [
+      {
+       "z_lo": 0.4,
+       "z_hi": 0.5,
+       "leaf_area_m2": 0.02016,
+       "lit_area_m2": 0.0052,
+       "frac": 0.2577
+      },
+      {
+       "z_lo": 0.5,
+       "z_hi": 0.6,
+       "leaf_area_m2": 0.50389,
+       "lit_area_m2": 0.03332,
+       "frac": 0.0661
+      },
+      {
+       "z_lo": 0.6,
+       "z_hi": 0.7,
+       "leaf_area_m2": 0.54417,
+       "lit_area_m2": 0.07895,
+       "frac": 0.1451
+      },
+      {
+       "z_lo": 0.7,
+       "z_hi": 0.8,
+       "leaf_area_m2": 0.12286,
+       "lit_area_m2": 0.05551,
+       "frac": 0.4518
+      }
+     ]
+    },
+    {
+     "elev": 22.0,
+     "az": 135.0,
+     "leaf_lit_frac": 0.1441,
+     "bands": [
+      {
+       "z_lo": 0.4,
+       "z_hi": 0.5,
+       "leaf_area_m2": 0.02016,
+       "lit_area_m2": 0.00641,
+       "frac": 0.3177
+      },
+      {
+       "z_lo": 0.5,
+       "z_hi": 0.6,
+       "leaf_area_m2": 0.50389,
+       "lit_area_m2": 0.05277,
+       "frac": 0.1047
+      },
+      {
+       "z_lo": 0.6,
+       "z_hi": 0.7,
+       "leaf_area_m2": 0.54417,
+       "lit_area_m2": 0.06406,
+       "frac": 0.1177
+      },
+      {
+       "z_lo": 0.7,
+       "z_hi": 0.8,
+       "leaf_area_m2": 0.12286,
+       "lit_area_m2": 0.0484,
+       "frac": 0.3939
+      }
+     ]
+    },
+    {
+     "elev": 15.0,
+     "az": 135.0,
+     "leaf_lit_frac": 0.1492,
+     "bands": [
+      {
+       "z_lo": 0.4,
+       "z_hi": 0.5,
+       "leaf_area_m2": 0.02016,
+       "lit_area_m2": 0.00691,
+       "frac": 0.3429
+      },
+      {
+       "z_lo": 0.5,
+       "z_hi": 0.6,
+       "leaf_area_m2": 0.50389,
+       "lit_area_m2": 0.06848,
+       "frac": 0.1359
+      },
+      {
+       "z_lo": 0.6,
+       "z_hi": 0.7,
+       "leaf_area_m2": 0.54417,
+       "lit_area_m2": 0.06215,
+       "frac": 0.1142
+      },
+      {
+       "z_lo": 0.7,
+       "z_hi": 0.8,
+       "leaf_area_m2": 0.12286,
+       "lit_area_m2": 0.04016,
+       "frac": 0.3269
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "topping12",
+   "canopy": {
+    "density": 18,
+    "topping_node": 12,
+    "defoliation": 0.0,
+    "seed": 0,
+    "n_rows": 2,
+    "n_per_row": 7,
+    "branch_len": 0.085,
+    "internode_len": 0.0425,
+    "leaf_len": 0.12
+   },
+   "lai": 3.088,
+   "height_m": 0.692,
+   "sun_az": 135.0,
+   "suns": [
+    {
+     "elev": 69.0,
+     "az": 135.0,
+     "leaf_lit_frac": 0.1697,
+     "bands": [
+      {
+       "z_lo": 0.0,
+       "z_hi": 0.1,
+       "leaf_area_m2": 0.10867,
+       "lit_area_m2": 0.00387,
+       "frac": 0.0356
+      },
+      {
+       "z_lo": 0.1,
+       "z_hi": 0.2,
+       "leaf_area_m2": 0.21795,
+       "lit_area_m2": 0.00523,
+       "frac": 0.024
+      },
+      {
+       "z_lo": 0.2,
+       "z_hi": 0.3,
+       "leaf_area_m2": 0.25505,
+       "lit_area_m2": 0.0116,
+       "frac": 0.0455
+      },
+      {
+       "z_lo": 0.3,
+       "z_hi": 0.4,
+       "leaf_area_m2": 0.57798,
+       "lit_area_m2": 0.11727,
+       "frac": 0.2029
+      },
+      {
+       "z_lo": 0.4,
+       "z_hi": 0.5,
+       "leaf_area_m2": 0.56564,
+       "lit_area_m2": 0.06906,
+       "frac": 0.1221
+      },
+      {
+       "z_lo": 0.5,
+       "z_hi": 0.6,
+       "leaf_area_m2": 0.5293,
+       "lit_area_m2": 0.13641,
+       "frac": 0.2577
+      },
+      {
+       "z_lo": 0.6,
+       "z_hi": 0.7,
+       "leaf_area_m2": 0.14733,
+       "lit_area_m2": 0.0641,
+       "frac": 0.4351
+      }
+     ]
+    },
+    {
+     "elev": 55.0,
+     "az": 135.0,
+     "leaf_lit_frac": 0.1593,
+     "bands": [
+      {
+       "z_lo": 0.0,
+       "z_hi": 0.1,
+       "leaf_area_m2": 0.10867,
+       "lit_area_m2": 0.00555,
+       "frac": 0.051
+      },
+      {
+       "z_lo": 0.1,
+       "z_hi": 0.2,
+       "leaf_area_m2": 0.21795,
+       "lit_area_m2": 0.00434,
+       "frac": 0.0199
+      },
+      {
+       "z_lo": 0.2,
+       "z_hi": 0.3,
+       "leaf_area_m2": 0.25505,
+       "lit_area_m2": 0.02152,
+       "frac": 0.0844
+      },
+      {
+       "z_lo": 0.3,
+       "z_hi": 0.4,
+       "leaf_area_m2": 0.57798,
+       "lit_area_m2": 0.12242,
+       "frac": 0.2118
+      },
+      {
+       "z_lo": 0.4,
+       "z_hi": 0.5,
+       "leaf_area_m2": 0.56564,
+       "lit_area_m2": 0.06355,
+       "frac": 0.1124
+      },
+      {
+       "z_lo": 0.5,
+       "z_hi": 0.6,
+       "leaf_area_m2": 0.5293,
+       "lit_area_m2": 0.10742,
+       "frac": 0.203
+      },
+      {
+       "z_lo": 0.6,
+       "z_hi": 0.7,
+       "leaf_area_m2": 0.14733,
+       "lit_area_m2": 0.05789,
+       "frac": 0.3929
+      }
+     ]
+    },
+    {
+     "elev": 45.0,
+     "az": 135.0,
+     "leaf_lit_frac": 0.1491,
+     "bands": [
+      {
+       "z_lo": 0.0,
+       "z_hi": 0.1,
+       "leaf_area_m2": 0.10867,
+       "lit_area_m2": 0.0052,
+       "frac": 0.0478
+      },
+      {
+       "z_lo": 0.1,
+       "z_hi": 0.2,
+       "leaf_area_m2": 0.21795,
+       "lit_area_m2": 0.0048,
+       "frac": 0.022
+      },
+      {
+       "z_lo": 0.2,
+       "z_hi": 0.3,
+       "leaf_area_m2": 0.25505,
+       "lit_area_m2": 0.0202,
+       "frac": 0.0792
+      },
+      {
+       "z_lo": 0.3,
+       "z_hi": 0.4,
+       "leaf_area_m2": 0.57798,
+       "lit_area_m2": 0.11973,
+       "frac": 0.2071
+      },
+      {
+       "z_lo": 0.4,
+       "z_hi": 0.5,
+       "leaf_area_m2": 0.56564,
+       "lit_area_m2": 0.06668,
+       "frac": 0.1179
+      },
+      {
+       "z_lo": 0.5,
+       "z_hi": 0.6,
+       "leaf_area_m2": 0.5293,
+       "lit_area_m2": 0.08824,
+       "frac": 0.1667
+      },
+      {
+       "z_lo": 0.6,
+       "z_hi": 0.7,
+       "leaf_area_m2": 0.14733,
+       "lit_area_m2": 0.0532,
+       "frac": 0.3611
+      }
+     ]
+    },
+    {
+     "elev": 35.0,
+     "az": 135.0,
+     "leaf_lit_frac": 0.1504,
+     "bands": [
+      {
+       "z_lo": 0.0,
+       "z_hi": 0.1,
+       "leaf_area_m2": 0.10867,
+       "lit_area_m2": 0.01621,
+       "frac": 0.1492
+      },
+      {
+       "z_lo": 0.1,
+       "z_hi": 0.2,
+       "leaf_area_m2": 0.21795,
+       "lit_area_m2": 0.02797,
+       "frac": 0.1283
+      },
+      {
+       "z_lo": 0.2,
+       "z_hi": 0.3,
+       "leaf_area_m2": 0.25505,
+       "lit_area_m2": 0.01461,
+       "frac": 0.0573
+      },
+      {
+       "z_lo": 0.3,
+       "z_hi": 0.4,
+       "leaf_area_m2": 0.57798,
+       "lit_area_m2": 0.11246,
+       "frac": 0.1946
+      },
+      {
+       "z_lo": 0.4,
+       "z_hi": 0.5,
+       "leaf_area_m2": 0.56564,
+       "lit_area_m2": 0.06582,
+       "frac": 0.1164
+      },
+      {
+       "z_lo": 0.5,
+       "z_hi": 0.6,
+       "leaf_area_m2": 0.5293,
+       "lit_area_m2": 0.07613,
+       "frac": 0.1438
+      },
+      {
+       "z_lo": 0.6,
+       "z_hi": 0.7,
+       "leaf_area_m2": 0.14733,
+       "lit_area_m2": 0.04809,
+       "frac": 0.3264
+      }
+     ]
+    },
+    {
+     "elev": 29.0,
+     "az": 135.0,
+     "leaf_lit_frac": 0.1556,
+     "bands": [
+      {
+       "z_lo": 0.0,
+       "z_hi": 0.1,
+       "leaf_area_m2": 0.10867,
+       "lit_area_m2": 0.01883,
+       "frac": 0.1733
+      },
+      {
+       "z_lo": 0.1,
+       "z_hi": 0.2,
+       "leaf_area_m2": 0.21795,
+       "lit_area_m2": 0.05785,
+       "frac": 0.2654
+      },
+      {
+       "z_lo": 0.2,
+       "z_hi": 0.3,
+       "leaf_area_m2": 0.25505,
+       "lit_area_m2": 0.00973,
+       "frac": 0.0381
+      },
+      {
+       "z_lo": 0.3,
+       "z_hi": 0.4,
+       "leaf_area_m2": 0.57798,
+       "lit_area_m2": 0.10305,
+       "frac": 0.1783
+      },
+      {
+       "z_lo": 0.4,
+       "z_hi": 0.5,
+       "leaf_area_m2": 0.56564,
+       "lit_area_m2": 0.06801,
+       "frac": 0.1202
+      },
+      {
+       "z_lo": 0.5,
+       "z_hi": 0.6,
+       "leaf_area_m2": 0.5293,
+       "lit_area_m2": 0.07168,
+       "frac": 0.1354
+      },
+      {
+       "z_lo": 0.6,
+       "z_hi": 0.7,
+       "leaf_area_m2": 0.14733,
+       "lit_area_m2": 0.04457,
+       "frac": 0.3025
+      }
+     ]
+    },
+    {
+     "elev": 22.0,
+     "az": 135.0,
+     "leaf_lit_frac": 0.1553,
+     "bands": [
+      {
+       "z_lo": 0.0,
+       "z_hi": 0.1,
+       "leaf_area_m2": 0.10867,
+       "lit_area_m2": 0.01906,
+       "frac": 0.1754
+      },
+      {
+       "z_lo": 0.1,
+       "z_hi": 0.2,
+       "leaf_area_m2": 0.21795,
+       "lit_area_m2": 0.07648,
+       "frac": 0.3509
+      },
+      {
+       "z_lo": 0.2,
+       "z_hi": 0.3,
+       "leaf_area_m2": 0.25505,
+       "lit_area_m2": 0.00832,
+       "frac": 0.0326
+      },
+      {
+       "z_lo": 0.3,
+       "z_hi": 0.4,
+       "leaf_area_m2": 0.57798,
+       "lit_area_m2": 0.08641,
+       "frac": 0.1495
+      },
+      {
+       "z_lo": 0.4,
+       "z_hi": 0.5,
+       "leaf_area_m2": 0.56564,
+       "lit_area_m2": 0.07234,
+       "frac": 0.1279
+      },
+      {
+       "z_lo": 0.5,
+       "z_hi": 0.6,
+       "leaf_area_m2": 0.5293,
+       "lit_area_m2": 0.06953,
+       "frac": 0.1314
+      },
+      {
+       "z_lo": 0.6,
+       "z_hi": 0.7,
+       "leaf_area_m2": 0.14733,
+       "lit_area_m2": 0.04078,
+       "frac": 0.2768
+      }
+     ]
+    },
+    {
+     "elev": 15.0,
+     "az": 135.0,
+     "leaf_lit_frac": 0.1513,
+     "bands": [
+      {
+       "z_lo": 0.0,
+       "z_hi": 0.1,
+       "leaf_area_m2": 0.10867,
+       "lit_area_m2": 0.02391,
+       "frac": 0.22
+      },
+      {
+       "z_lo": 0.1,
+       "z_hi": 0.2,
+       "leaf_area_m2": 0.21795,
+       "lit_area_m2": 0.07891,
+       "frac": 0.362
+      },
+      {
+       "z_lo": 0.2,
+       "z_hi": 0.3,
+       "leaf_area_m2": 0.25505,
+       "lit_area_m2": 0.01437,
+       "frac": 0.0564
+      },
+      {
+       "z_lo": 0.3,
+       "z_hi": 0.4,
+       "leaf_area_m2": 0.57798,
+       "lit_area_m2": 0.06348,
+       "frac": 0.1098
+      },
+      {
+       "z_lo": 0.4,
+       "z_hi": 0.5,
+       "leaf_area_m2": 0.56564,
+       "lit_area_m2": 0.07555,
+       "frac": 0.1336
+      },
+      {
+       "z_lo": 0.5,
+       "z_hi": 0.6,
+       "leaf_area_m2": 0.5293,
+       "lit_area_m2": 0.06934,
+       "frac": 0.131
+      },
+      {
+       "z_lo": 0.6,
+       "z_hi": 0.7,
+       "leaf_area_m2": 0.14733,
+       "lit_area_m2": 0.03781,
+       "frac": 0.2566
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "rows": [
+  {
+   "case": "base",
+   "lai": 3.85,
+   "height_m": 0.783,
+   "bottom_band": "0.0-0.1",
+   "top_band": "0.7-0.8",
+   "top_frac_hi": 0.6575,
+   "top_frac_lo": 0.3269,
+   "bottom_frac_hi": 0.0324,
+   "bottom_frac_lo": 0.2182,
+   "ratio_hi": 20.29,
+   "ratio_lo": 1.5,
+   "lit_frac_hi": 0.1651,
+   "lit_frac_lo": 0.1409
+  },
+  {
+   "case": "defol60",
+   "lai": 1.531,
+   "height_m": 0.783,
+   "bottom_band": "0.4-0.5",
+   "top_band": "0.7-0.8",
+   "top_frac_hi": 0.6575,
+   "top_frac_lo": 0.3269,
+   "bottom_frac_hi": 0.0,
+   "bottom_frac_lo": 0.3429,
+   "ratio_hi": null,
+   "ratio_lo": 0.95,
+   "lit_frac_hi": 0.2765,
+   "lit_frac_lo": 0.1492
+  },
+  {
+   "case": "topping12",
+   "lai": 3.088,
+   "height_m": 0.692,
+   "bottom_band": "0.0-0.1",
+   "top_band": "0.6-0.7",
+   "top_frac_hi": 0.4351,
+   "top_frac_lo": 0.2566,
+   "bottom_frac_hi": 0.0356,
+   "bottom_frac_lo": 0.22,
+   "ratio_hi": 12.22,
+   "ratio_lo": 1.17,
+   "lit_frac_hi": 0.1697,
+   "lit_frac_lo": 0.1513
+  }
+ ]
+}

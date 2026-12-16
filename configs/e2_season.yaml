@@ -1,0 +1,31 @@
+# E2 -- the same canopies over the season, with the real sun path of each date.
+#
+# Three dates bracket the boll period at 44.2 N: late June (max 69 deg), late
+# July (64 deg) and late September (43 deg, when machine harvest is decided).
+# `weighting: clearsky` is the primary choice; E2 also reports the geometric and
+# horizontal weightings as a sensitivity block inside each case.
+site: site.yaml
+
+canopy:
+  tt: 1250
+  density: 18
+  # calibrated in issue #1: branch_len sets the crown width (r_cross = 0.334 m,
+  # rows 88% closed), internode_len restores the measured 0.79 m plant height
+  branch_len: 0.085
+  internode_len: 0.0425
+  topping_node: 15
+
+beam:
+  res: 256
+  extent_m: 1.6
+
+dates: ["2024-06-30", "2024-07-30", "2024-09-30"]
+step_min: 15
+weighting: clearsky
+
+cases:
+  - id: base
+  - id: defol60
+    defoliation: 0.6
+  - id: topping12
+    topping_node: 12

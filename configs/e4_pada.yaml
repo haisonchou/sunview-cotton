@@ -1,0 +1,52 @@
+# E4 -- the PADA plane: nine architecture regions, three variants each.
+#
+# The calibrated canopy (branch_len 0.085, gradients 0) is cylindrical by
+# construction: every branch has the same length, so d1 = d2 = d3 and both PADA
+# angles are ~0.  To span the plane we add the two gradients a real canopy has
+# (lower branches longer and flatter) plus a mid-canopy bulge; all three default
+# to zero, so E1-E3 are untouched.
+site: site.yaml
+
+canopy:
+  tt: 1250
+  density: 18
+  topping_node: 15
+  branch_len: 0.085
+  internode_len: 0.0425
+
+beam:
+  res: 256
+  extent_m: 1.6
+
+date: "2024-07-30"
+step_min: 30
+weighting: clearsky
+
+cases:
+  - {id: gm50_bm50_am15, branch_len_grad: -0.5, branch_len_bulge: -0.5, branch_angle_grad: -15}
+  - {id: gm50_bm50_ap00, branch_len_grad: -0.5, branch_len_bulge: -0.5, branch_angle_grad: 0}
+  - {id: gm50_bm50_ap15, branch_len_grad: -0.5, branch_len_bulge: -0.5, branch_angle_grad: 15}
+  - {id: gm50_bp00_am15, branch_len_grad: -0.5, branch_len_bulge: 0.0, branch_angle_grad: -15}
+  - {id: gm50_bp00_ap00, branch_len_grad: -0.5, branch_len_bulge: 0.0, branch_angle_grad: 0}
+  - {id: gm50_bp00_ap15, branch_len_grad: -0.5, branch_len_bulge: 0.0, branch_angle_grad: 15}
+  - {id: gm50_bp50_am15, branch_len_grad: -0.5, branch_len_bulge: 0.5, branch_angle_grad: -15}
+  - {id: gm50_bp50_ap00, branch_len_grad: -0.5, branch_len_bulge: 0.5, branch_angle_grad: 0}
+  - {id: gm50_bp50_ap15, branch_len_grad: -0.5, branch_len_bulge: 0.5, branch_angle_grad: 15}
+  - {id: gp00_bm50_am15, branch_len_grad: 0.0, branch_len_bulge: -0.5, branch_angle_grad: -15}
+  - {id: gp00_bm50_ap00, branch_len_grad: 0.0, branch_len_bulge: -0.5, branch_angle_grad: 0}
+  - {id: gp00_bm50_ap15, branch_len_grad: 0.0, branch_len_bulge: -0.5, branch_angle_grad: 15}
+  - {id: gp00_bp00_am15, branch_len_grad: 0.0, branch_len_bulge: 0.0, branch_angle_grad: -15}
+  - {id: gp00_bp00_ap00, branch_len_grad: 0.0, branch_len_bulge: 0.0, branch_angle_grad: 0}
+  - {id: gp00_bp00_ap15, branch_len_grad: 0.0, branch_len_bulge: 0.0, branch_angle_grad: 15}
+  - {id: gp00_bp50_am15, branch_len_grad: 0.0, branch_len_bulge: 0.5, branch_angle_grad: -15}
+  - {id: gp00_bp50_ap00, branch_len_grad: 0.0, branch_len_bulge: 0.5, branch_angle_grad: 0}
+  - {id: gp00_bp50_ap15, branch_len_grad: 0.0, branch_len_bulge: 0.5, branch_angle_grad: 15}
+  - {id: gp50_bm50_am15, branch_len_grad: 0.5, branch_len_bulge: -0.5, branch_angle_grad: -15}
+  - {id: gp50_bm50_ap00, branch_len_grad: 0.5, branch_len_bulge: -0.5, branch_angle_grad: 0}
+  - {id: gp50_bm50_ap15, branch_len_grad: 0.5, branch_len_bulge: -0.5, branch_angle_grad: 15}
+  - {id: gp50_bp00_am15, branch_len_grad: 0.5, branch_len_bulge: 0.0, branch_angle_grad: -15}
+  - {id: gp50_bp00_ap00, branch_len_grad: 0.5, branch_len_bulge: 0.0, branch_angle_grad: 0}
+  - {id: gp50_bp00_ap15, branch_len_grad: 0.5, branch_len_bulge: 0.0, branch_angle_grad: 15}
+  - {id: gp50_bp50_am15, branch_len_grad: 0.5, branch_len_bulge: 0.5, branch_angle_grad: -15}
+  - {id: gp50_bp50_ap00, branch_len_grad: 0.5, branch_len_bulge: 0.5, branch_angle_grad: 0}
+  - {id: gp50_bp50_ap15, branch_len_grad: 0.5, branch_len_bulge: 0.5, branch_angle_grad: 15}

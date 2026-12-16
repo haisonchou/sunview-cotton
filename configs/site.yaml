@@ -1,0 +1,9 @@
+# CSAMD field site (Changji, Xinjiang).  Solar angles here are the ones the
+# pilot used, so every number in this repo can be traced back to one site block.
+name: changji
+lat: 44.2
+lon: 87.3
+tz: 8.0
+# Field rows: bearing from north, clockwise.  90 deg = rows run east-west, which
+# makes the model frame (rows along +x) equal to the field frame.
+row_bearing_deg: 90

@@ -1,0 +1,60 @@
+{
+ "experiment": "e8_sens",
+ "note": "base scenario only; 3-day day step, 150-min sun step, 160 px",
+ "summary": {
+  "last30_min": 0.1951,
+  "last30_max": 0.2307,
+  "below30_min": 0.2238,
+  "below30_max": 0.2423,
+  "rate_last30_min": 0.1951,
+  "rate_last30_max": 0.203,
+  "rate_below30_min": 0.2238,
+  "rate_below30_max": 0.2289,
+  "window_last30": 0.2307,
+  "window_below30": 0.2423
+ },
+ "variants": [
+  {
+   "id": "base",
+   "window_start": "2024-06-15",
+   "tt_start": 600,
+   "tt_end": 1250,
+   "season_boll": 70.472,
+   "boll_share_below30": 0.2272,
+   "boll_last30_share": 0.1951
+  },
+  {
+   "id": "fast_tt",
+   "window_start": "2024-06-15",
+   "tt_start": 600,
+   "tt_end": 1378,
+   "season_boll": 70.098,
+   "boll_share_below30": 0.2238,
+   "boll_last30_share": 0.203,
+   "last30_delta_pt": 0.8,
+   "below30_delta_pt": -0.3
+  },
+  {
+   "id": "slow_tt",
+   "window_start": "2024-06-15",
+   "tt_start": 600,
+   "tt_end": 1120,
+   "season_boll": 72.8,
+   "boll_share_below30": 0.2289,
+   "boll_last30_share": 0.2022,
+   "last30_delta_pt": 0.7,
+   "below30_delta_pt": 0.2
+  },
+  {
+   "id": "window_jul",
+   "window_start": "2024-07-01",
+   "tt_start": 600,
+   "tt_end": 1250,
+   "season_boll": 58.684,
+   "boll_share_below30": 0.2423,
+   "boll_last30_share": 0.2307,
+   "last30_delta_pt": 3.6,
+   "below30_delta_pt": 1.5
+  }
+ ]
+}

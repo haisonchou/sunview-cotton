@@ -1,0 +1,197 @@
+# Sun-View Rendering for Estimating Organ-Level Light Exposure in a Cotton Canopy
+
+**Anonymized code, results and supplementary package for double-blind review (ICME 2027 submission).**
+
+Canopy-level sensors tell us how much light a field intercepts, not how much reaches each leaf or
+boll. This repository contains the core Python package, configurations, result files, figures and
+single-PDF supplementary document behind a method that estimates **daily direct-beam exposure for
+every organ** of a rule-based cotton canopy. The idea is simple: point an orthographic, instance-ID camera along
+the sun's direction, let each visible pixel count for the organ that owns it, weight projected area
+by clear-sky direct normal irradiance, and integrate over the day.
+
+![Daily direct-beam exposure of the twin: appearance versus per-organ exposure](docs/figs/fig_teaser.png)
+
+*Fig. 1 — (a) the calibrated cotton twin as a camera sees it at 69° solar elevation; (b) the same
+organs colored by estimated daily direct-beam exposure on 30 June 2024, integrated over all 15-minute
+solar positions of the day (leaves shown at 35% opacity). Brighter means more direct-beam exposure.*
+
+## Key findings
+
+- **Validated against a ray-traced visibility reference.** Across 12 canopy–sun configurations, the
+  ratio of ray-traced to rasterized total visible area spans 0.9998–1.0006, the largest area-weighted
+  error (WAPE) is 2.1%, and the minimum rank correlation is 0.997 (`results/e5/e5.json`, Sec. 4.1).
+- **The height band with the highest projected-area ratio moves down as the sun lowers.** At 69°
+  solar elevation the top band's beam-visible projected-area ratio is 65.8% versus 3.2% at the
+  bottom; at 15° they are 32.7% and 21.8% (a 20.3× → 1.5× band ratio). The peak band moves from
+  0.7–0.8 m to 0.1–0.2 m. These are projected-area ratios per unit leaf area, not the fraction of leaf
+  surface that is lit (`results/e1/e1.json`, Sec. 4.2).
+- **Low-sun hours account for a larger share of daily exposure late in the season.** From 30 June to
+  30 September the share of daily leaf exposure arriving below 30° rises from 21.9% to 32.3%; per-area
+  leaf exposure falls 1.136 → 0.770 h and the top/bottom decile ratio falls 6.1× → 1.8×
+  (`results/e2/e2.json`, Sec. 4.3).
+- **Canopy total and per-boll exposure can move in opposite directions.** Removing 60% of leaf organs
+  (oldest first) on 30 July 2024 reduces total canopy interception by 16.6% (4.84 → 4.04 m²·h) while
+  increasing exposure per unit leaf area by 57.1% and per unit boll area by 14.1% (0.691 → 0.789 h)
+  (`results/e3/e3.json`, Sec. 4.4).
+- **Architecture class does not determine boll exposure.** The 27 modeled canopies occupy 8 of the 9
+  PADA regions; the range of regional mean boll exposure is 0.20 h, while the largest range *within* a
+  single region is 0.26 h (median 0.12 h) (`results/e4/e4.json`, Sec. 4.5).
+- **Season integration.** Of cumulative modeled boll exposure, 20% arrives in 1–30 September and 23%
+  arrives below 30° solar elevation; removing 60% of leaves on 15 August or 1 September raises the
+  season boll total by 6.6% and 4.3%, respectively (`results/e8/e8.json`, Sec. 4.3).
+
+Checks that bound these claims: a 512-pixel rerun left the share-based conclusions and the direction
+of the defoliation effect unchanged while absolute season totals increased (`results/v2/`); a sampled
+diffuse sky (assumed diffuse fraction 20% of global horizontal irradiance) contributes 25% of modeled
+exposure summed over all organs (23% for bolls) and changes the top/bottom exposure ratio from 8.7× to 5.4× (`results/e7/e7.json`);
+rasterization accuracy improves from WAPE 62.5% at 64 px to 1.5% at 512 px (`results/e9/e9.json`).
+
+## Visual highlights
+
+![One canopy, three readings: render, exposure and translucent-leaf view](docs/figs/fig_hero.png)
+
+*One canopy, three readings: (a) the camera-like Cycles render; (b) estimated daily direct-beam
+exposure on the same organs; (c) the same exposure colours with leaves at 35% opacity, revealing the
+bolls inside the canopy. This is an additional rendering of the twin, not a numbered paper figure.*
+
+![Beam-visible projected area at four solar elevations](docs/figs/fig_flip_film.png)
+
+*Fig. 3 — Sun-angle sweep. Beam-visible projected area per unit organ area at 69°, 45°, 29° and 15°
+solar elevation (single-sun values, not daily exposure; bolls are hidden in the display only). The
+brightest band moves from 0.7–0.8 m to 0.1–0.2 m; the top band falls from 65.8% to 32.7% while the
+bottom band rises from 3.2% to 21.8%.*
+
+| | |
+|:--:|:--:|
+| ![Real cotton scan next to the calibrated twin](docs/figs/fig_real_twin.png) | ![Daily boll exposure through the season](docs/figs/fig_season_curve.png) |
+| **Fig. 7 — Real scan vs twin.** (a) one of the Crops3D cotton scans; (b) the calibrated twin with the same camera, sun, sky and scale (bar: 0.5 m). | **Fig. 5 — Season, day by day.** Daily boll exposure as the canopy grows in thermal time. Removing 60% of leaves on 15 August or 1 September lifts the curve; the lift decays. |
+| ![Defoliation and topping scenarios](docs/figs/fig_manage.png) | ![PADA architecture classes against boll exposure](docs/figs/fig_pada.png) |
+| **Fig. 6 — Management.** Nine defoliation × topping cases plotted as exposure per unit leaf area against exposure per unit boll area. The canopy total is not drawn; it falls. | **Fig. 8 — Architecture vs light.** 27 canopies in the PADA plane, with the real Crops3D scans in gray; right: regional means and within-region ranges. The within-region spread can exceed the between-region spread. |
+
+All eight paper figures, including the pipeline (Fig. 2) and the seasonal summary (Fig. 4), are in
+[`docs/figs/`](docs/figs/).
+
+## Where to look first
+
+| Question | Open |
+|---|---|
+| What is the method, in one picture? | [`docs/figs/fig_pipeline.png`](docs/figs/fig_pipeline.png) (Fig. 2) |
+| Which paper item comes from which file? | [`docs/RESULTS_GUIDE.md`](docs/RESULTS_GUIDE.md) |
+| What can I rerun in this copy? | [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md) |
+| Where does third-party data come from? | [`docs/DATA_SOURCES.md`](docs/DATA_SOURCES.md) |
+| The paper's single supplementary PDF | [`supplement/ICME2027_supplement.pdf`](supplement/ICME2027_supplement.pdf) |
+
+## Repository map
+
+```
+.
+├── clb/                      core Python package: geometry, rasterizer, solar path, budget, weather
+├── configs/                  YAML inputs for E1–E5 and the site definition
+├── groimp/                   GroIMP RGG growth rules (Model.rgg, parameters.rgg)
+├── blender/                  Blender 5.3 scenes: ID renders, dose renders, real-vs-twin
+├── tests/                    pytest suite
+├── results/                  JSON results: E1–E9, calibration, scan summaries, v2 sensitivity
+├── docs/
+│   ├── figs/                 paper figures (PDF + PNG)
+│   ├── RESULTS_GUIDE.md      paper item → result file → fields
+│   ├── REPRODUCIBILITY.md    environment and what is runnable here
+│   └── DATA_SOURCES.md       third-party data sources, provenance and licenses
+├── media/supplementary.mp4   48 s day-arc video (auxiliary)
+├── supplement/               the single supplementary PDF
+├── README.md
+├── LICENSE                   MIT (code and derived results; no third-party raw data included)
+└── pyproject.toml
+```
+
+This review copy includes the core Python package and the result/figure artifacts. The internal
+experiment-driver and figure-generation scripts (`tools/`) are not included, so E1–E3 can be rerun
+with the provided CLI while E4–E9 and the rendered figures are provided as result artifacts.
+
+## Quick start
+
+```bash
+python -m pip install -e ".[dev]"
+python -m clb selftest       # ~5 s
+python -m pytest -q
+```
+
+The included package can rerun the three snapshot experiments without Blender:
+
+```bash
+python -m clb e1 --config configs/e1_snapshot.yaml  --out results/e1/e1.json
+python -m clb e2 --config configs/e2_season.yaml    --out results/e2/e2.json
+python -m clb e3 --config configs/e3_management.yaml --out results/e3/e3.json
+```
+
+The experiment drivers for E4–E9, the calibration, the ray-traced reference runs and the
+figure-building scripts are internal and are not part of this review copy; their outputs are provided
+under `results/` and `docs/figs/`.
+[`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md) states exactly what can be rerun here. Commands
+write to the canonical `results/` paths; copy the files first if you want to compare runs.
+
+## Paper item → artifact (summary)
+
+| Paper item | Result / evidence file | Figure |
+|---|---|---|
+| Fig. 1 (appearance vs exposure), §3.3 | rendered from the twin | `docs/figs/fig_teaser.png` |
+| Fig. 2 (pipeline) | schematic | `docs/figs/fig_pipeline.png` |
+| Table I (experiment overview) | settings in `configs/` | — |
+| Fig. 3, Table II, §4.2 (E1) | `results/e1/e1.json` | `docs/figs/fig_flip_film.pdf` |
+| Fig. 4, Table III, §4.3 (E2) | `results/e2/e2.json` | `docs/figs/fig_season.pdf` |
+| Fig. 5, §4.3 (E8, day-by-day season) | `results/e8/e8.json`, `results/e8/sens.json` | `docs/figs/fig_season_curve.pdf` |
+| Fig. 6, Table IV, §4.4 (E3) | `results/e3/e3.json` | `docs/figs/fig_manage.pdf` |
+| Fig. 7, §4.5 (real scan vs twin) | `results/scans/*.json`, `results/calib/width.json` | `docs/figs/fig_real_twin.pdf` |
+| Fig. 8, §4.6 (PADA classes, E4) | `results/e4/e4.json`, `results/e4/spread.json` | `docs/figs/fig_pada.pdf` |
+| §4.1 (E5, ray-traced reference) | `results/e5/e5.json` | — |
+| §5 (E7, diffuse sky) | `results/e7/e7.json` | — |
+| §4.1 (E9, resolution and runtime) | `results/e9/e9.json` | — |
+
+`docs/RESULTS_GUIDE.md` gives the exact field names, definitions and which experiments can be rerun
+with the included `clb` package. All figures are provided as generated artifacts. Each result JSON
+records its config path and hash, package version and environment; the short `git` field is a
+provenance label from the development repository, whose history was reset for this anonymized copy.
+
+## Scope and limitations
+
+The paper reports **modeled clear-sky direct-beam exposure**, not field measurements of light, yield or
+defoliation timing. The main experiments omit diffuse sky, reflection, leaf transmission and leaf
+thickness (E7 tests a sampled diffuse sky as a sensitivity check). The twin uses one cultivar, one
+site and one year; the 14-plant scene (2 rows × 7 plants) has no neighboring rows or periodic
+boundary. Season totals are sensitive to raster resolution (see `results/v2/`). The defoliation
+results are comparisons of modeled exposure between scenarios, not agronomic recommendations. The
+comparison with Crops3D scans is post-hoc and at a different phenological stage. Full discussion is
+in Sec. 5 of the paper.
+
+## Data, code and licenses
+
+- **Core code and our derived results/figures:** MIT License (see `LICENSE`).
+- **Third-party datasets are not redistributed.** No weather record, Crops3D point cloud or field
+  image is stored in this repository; only our derived results are included. Sources, checksums and
+  licenses are in [`docs/DATA_SOURCES.md`](docs/DATA_SOURCES.md).
+- **Crops3D scans (Zhu et al., 2024, CC BY 4.0):** the 9.4 GB point clouds are not included; derived
+  summary statistics are in `results/scans/`, `results/e4/` and `results/calib/`.
+- **2024 weather record (He et al., 2026, Scientific Data, doi:10.1038/s41597-026-08656-4):** not
+  included; source, checksum and license notes are in `docs/DATA_SOURCES.md`.
+- The day-arc video and figures are provided as rendered artifacts; the internal figure/video drivers
+  are not included.
+
+## Supplementary document
+
+The supplementary material is a **single PDF** (no code archive): measurement definitions and protocol,
+experimental settings, supplementary tables S1–S8, the extended accuracy and sensitivity analyses,
+and data provenance. The core library, result files and figures referenced by the PDF are in this
+repository; internal driver and figure scripts are not.
+
+## Anonymity
+
+This is an anonymized review copy. Author names, affiliations, acknowledgments and personal links are
+omitted; the repository history was reset and identity-bearing metadata was removed from the included
+files. Citation information will be added after acceptance.
+
+## Quick review path
+
+1. Fig. 1 (top of this page) and Fig. 2 to see what is measured and how.
+2. Table II in the paper with `results/e1/e1.json`, and the E5 summary in `results/e5/e5.json`.
+3. `pip install -e ".[dev]"`, then `python -m clb selftest` and `python -m pytest -q`.
+4. `docs/RESULTS_GUIDE.md` to jump from any paper figure or table to its source result file and
+   fields.
