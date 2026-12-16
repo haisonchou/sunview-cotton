@@ -7,11 +7,12 @@
   scene scripts.
 - The tests, the result JSON files (`results/`), the paper figures (`docs/figs/`) and the day-arc
   video (`media/`).
+- English experiment reports (`results/reports/`), one per experiment, with an index.
 - The single supplementary PDF.
 
 Not included: the internal experiment-driver and figure-building scripts (`tools/`), the paper
-sources, the internal reports, and all third-party raw datasets. The result files and figures are
-provided as the artifacts behind the paper.
+sources, the internal Chinese working reports and their generator, and all third-party raw datasets.
+The result files, figures and English reports are provided as the artifacts behind the paper.
 
 ## Environment
 
@@ -58,6 +59,7 @@ nevertheless in `results/` with the full per-row data and settings:
 - crown-width calibration (`results/calib/width.json`);
 - scan summaries (`results/scans/*.json`);
 - 512-pixel sensitivity checks (`results/v2/*.json`);
+- human-readable English reports for each experiment (`results/reports/`);
 - all paper figures (`docs/figs/`) and the day-arc video (`media/supplementary.mp4`).
 
 Each result JSON records the settings actually used: the config path and hash, the beam raster

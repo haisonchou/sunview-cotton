@@ -79,7 +79,31 @@ All eight paper figures, including the pipeline (Fig. 2) and the seasonal summar
 | Which paper item comes from which file? | [`docs/RESULTS_GUIDE.md`](docs/RESULTS_GUIDE.md) |
 | What can I rerun in this copy? | [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md) |
 | Where does third-party data come from? | [`docs/DATA_SOURCES.md`](docs/DATA_SOURCES.md) |
+| What does each experiment find, in plain English? | [`results/reports/README.md`](results/reports/README.md) (also the Experiment index below) |
 | The paper's single supplementary PDF | [`supplement/ICME2027_supplement.pdf`](supplement/ICME2027_supplement.pdf) |
+
+## Experiment index
+
+Each experiment has a human-readable report in [`results/reports/`](results/reports/) and
+machine-readable result files under [`results/`](results/). The reports summarize the JSON files; the
+JSON files remain authoritative. E1–E3 can be rerun with the included `clb` package; the other
+experiments are provided as artifacts (see [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md)).
+
+| ID | What it tests | Headline result | Report | Result data |
+|---|---|---|---|---|
+| Calibration | Crown width against field row closure | `branch_len` 0.085 → half-width 0.334 m, closure 0.88; scan r95 0.321 m | [report](results/reports/00-crown-width-calibration.md) | [`width.json`](results/calib/width.json) |
+| E1 | Vertical peak band versus solar elevation | Peak band moves from 0.7–0.8 to 0.1–0.2 m; top/bottom 20.3× → 1.5× | [report](results/reports/E1-vertical-peak-band.md) | [`e1.json`](results/e1/e1.json) |
+| E2 | Seasonal change and low-sun share | Leaf exposure 1.136 → 0.770 h; low-sun share 21.9% → 32.3% | [report](results/reports/E2-season-and-low-sun.md) | [`e2.json`](results/e2/e2.json) |
+| E3 | Defoliation and topping | 60% defoliation: canopy total −16.6%, per-leaf +57.1%, per-boll +14.1% | [report](results/reports/E3-defoliation-and-topping.md) | [`e3.json`](results/e3/e3.json) |
+| E4 | Do PADA architecture classes constrain light? | 8 of 9 regions; within-region spread up to 0.26 h versus between-region 0.20 h | [report](results/reports/E4-pada-architecture-classes.md) | [`e4.json`](results/e4/e4.json), [`spread.json`](results/e4/spread.json) |
+| E5 | Rasterizer versus ray-traced visibility | Total-area ratio 0.9998–1.0006; WAPE ≤ 2.1%; Spearman ≥ 0.997 | [report](results/reports/E5-cycles-validation.md) | [`e5.json`](results/e5/e5.json) |
+| E6 | Real scans and image-scale anchors | Crown r95 0.321 versus 0.334 m; visible lint 0.69× the modeled open boll | [R1](results/reports/R1-crop3d-geometry-anchors.md), [R2](results/reports/R2-image-scale-anchor.md) | [`profiles.json`](results/scans/profiles.json), [`pada.json`](results/scans/pada.json), [`image_scale.json`](results/scans/image_scale.json), [`blobs.json`](results/scans/blobs.json) |
+| E7 | Diffuse-sky contribution | Base: 23.1% of boll exposure from diffuse (25.0% all organs); bottom band +100% | [report](results/reports/E7-diffuse-sky.md) | [`e7.json`](results/e7/e7.json) |
+| E8 | Day-by-day season and early defoliation | 22.7% of season boll exposure below 30°; 19.5% in the last 30 days; early defoliation +6.6%/+4.3% | [report](results/reports/E8-season-integration.md) | [`e8.json`](results/e8/e8.json), [`sens.json`](results/e8/sens.json) |
+| E9 | Raster speed–accuracy | WAPE 62.5% → 1.5% from 64 → 512 px; mean raster time 0.076 → 0.589 s | [report](results/reports/E9-raster-speed-accuracy.md) | [`e9.json`](results/e9/e9.json) |
+| V2 | 512-px sensitivity check | Directions preserved; absolute E8 season total +6.3% | [report](results/reports/V2-resolution-sensitivity.md) | [`sensitivity.json`](results/v2/sensitivity.json) |
+
+E6 is the scan-and-image geometry check; its two reports are R1 and R2.
 
 ## Repository map
 
@@ -91,6 +115,7 @@ All eight paper figures, including the pipeline (Fig. 2) and the seasonal summar
 ├── blender/                  Blender 5.3 scenes: ID renders, dose renders, real-vs-twin
 ├── tests/                    pytest suite
 ├── results/                  JSON results: E1–E9, calibration, scan summaries, v2 sensitivity
+│   └── reports/              human-readable English experiment reports and index
 ├── docs/
 │   ├── figs/                 paper figures (PDF + PNG)
 │   ├── RESULTS_GUIDE.md      paper item → result file → fields
@@ -103,7 +128,8 @@ All eight paper figures, including the pipeline (Fig. 2) and the seasonal summar
 └── pyproject.toml
 ```
 
-This review copy includes the core Python package and the result/figure artifacts. The internal
+This review copy includes the core Python package, the result/figure artifacts, and the
+human-readable English experiment reports in [`results/reports/`](results/reports/). The internal
 experiment-driver and figure-generation scripts (`tools/`) are not included, so E1–E3 can be rerun
 with the provided CLI while E4–E9 and the rendered figures are provided as result artifacts.
 
@@ -164,7 +190,7 @@ in Sec. 5 of the paper.
 
 ## Data, code and licenses
 
-- **Core code and our derived results/figures:** MIT License (see `LICENSE`).
+- **Core code, our derived results/figures and the English experiment reports:** MIT License (see `LICENSE`).
 - **Third-party datasets are not redistributed.** No weather record, Crops3D point cloud or field
   image is stored in this repository; only our derived results are included. Sources, checksums and
   licenses are in [`docs/DATA_SOURCES.md`](docs/DATA_SOURCES.md).
@@ -178,9 +204,9 @@ in Sec. 5 of the paper.
 ## Supplementary document
 
 The supplementary material is a **single PDF** (no code archive): measurement definitions and protocol,
-experimental settings, supplementary tables S1–S8, the extended accuracy and sensitivity analyses,
-and data provenance. The core library, result files and figures referenced by the PDF are in this
-repository; internal driver and figure scripts are not.
+experimental settings, supplementary tables S1–S13, the extended accuracy and sensitivity analyses,
+and data provenance. The core library, result files, figures and English experiment reports are in
+this repository; internal driver and figure scripts are not.
 
 ## Anonymity
 
@@ -195,3 +221,5 @@ files. Citation information will be added after acceptance.
 3. `pip install -e ".[dev]"`, then `python -m clb selftest` and `python -m pytest -q`.
 4. `docs/RESULTS_GUIDE.md` to jump from any paper figure or table to its source result file and
    fields.
+5. `results/reports/README.md` for a one-page-per-experiment human-readable summary, or the
+   Experiment index above.

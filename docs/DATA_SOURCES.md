@@ -3,9 +3,9 @@
 ## Our material (MIT)
 
 The Python package `clb`, the Blender scene scripts in `blender/`, the RGG rules in `groimp/`, and
-the derived results, figures and video are released under the MIT License (`LICENSE`). Copyright is
-held by the anonymous authors during review. Internal experiment-driver and figure-building scripts
-are not included.
+the derived results, figures, video and English experiment reports are released under the MIT License
+(`LICENSE`). Copyright is held by the anonymous authors during review. Internal experiment-driver
+and figure-building scripts are not included.
 
 No third-party raw dataset — the weather record, Crops3D point clouds or the field image — is stored
 in this repository; only our derived results are included.

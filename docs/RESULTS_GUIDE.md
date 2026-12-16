@@ -7,6 +7,9 @@ files record the config path and hash, package version, Python/NumPy versions an
 from the development repository (the review copy has a fresh history, so those labels need not be
 commits here).
 
+Human-readable English reports for the experiments are in `results/reports/`; they summarize the JSON
+files, which remain authoritative and hold the per-row data.
+
 ## Paper item → file
 
 | Paper item | What it reports | Result file / fields | Figure |
