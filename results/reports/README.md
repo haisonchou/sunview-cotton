@@ -2,7 +2,7 @@
 
 English experiment reports for the paper. Each report summarizes the
 corresponding JSON files under `results/`; the JSON files remain authoritative. The public drivers
-under `tools/` can rerun E5, E9, the daily benchmark, paired/snapshot analysis and the viewport audit; E1–E3
+under `tools/` can rerun E5, E9, the daily benchmark, paired/snapshot/sampling/missed-boll analysis and the viewport audit; E1–E3
 can be rerun with the `clb` package. The remaining results are provided as artifacts (see
 [`docs/REPRODUCIBILITY.md`](../../docs/REPRODUCIBILITY.md)).
 
