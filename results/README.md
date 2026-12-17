@@ -11,7 +11,7 @@ This directory contains the machine-readable result files for the paper and, und
 - Field definitions and the paper-item-to-file mapping are in
   [`docs/RESULTS_GUIDE.md`](../docs/RESULTS_GUIDE.md).
 
-E1–E3 can be rerun with the `clb` package; E5, E9, the daily benchmark, paired analysis, the 30
-September robustness run, the Table III generator and the viewport audit can be rerun with the public
+E1–E3 can be rerun with the `clb` package; E5, E9, the daily benchmark, paired and snapshot
+analysis, the 30 September robustness run, the Table III generator and the viewport audit can be rerun with the public
 drivers under `tools/` (Blender 5.3 for the ray-traced reference). The remaining experiments are
 provided as artifacts. See [`docs/REPRODUCIBILITY.md`](../docs/REPRODUCIBILITY.md).

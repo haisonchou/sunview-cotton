@@ -286,34 +286,48 @@ def fig_pada(e4: dict):
 
 
 # --------------------------------------------------------------------------- #
-# review-3: whole-day trajectory time vs daily-integral WAPE
+# review-5: boll-class daily-integral validation (working point vs reference)
 # --------------------------------------------------------------------------- #
-def fig_daily(daily: dict):
-    fig, ax = plt.subplots(figsize=ps.figsize("single", "line"))
-    colors = {"d0_t15": ps.BLUE, "d60_t15": ps.RED}
-    labels = {"d0_t15": "intact", "d60_t15": "60% defoliated"}
-    for case in daily["cases"]:
-        cid = case["id"]
-        xs, ys = [], []
-        for res, row in sorted(case["raster"].items(), key=lambda kv: int(kv[0])):
-            xs.append(row["total_s"])
-            ys.append(100.0 * next(m["wape"] for m in case["metrics"]
-                                   if m["raster_res"] == int(res)))
-        ax.plot(xs, ys, marker="o", ms=3.2, lw=0.9, color=colors[cid],
-                label=labels[cid])
-        # label only the production 288 px point to keep the plot readable
-        idx = [int(res) for res in sorted(case["raster"], key=int)].index(288)
-        ax.annotate("288", (xs[idx], ys[idx]), textcoords="offset points",
-                    xytext=(4, 3), fontsize=6, color=colors[cid])
-        ref = next(r for k, r in case["reference"].items() if int(k) == 1024)
-        ax.axvline(ref["wall_s"], color=colors[cid], ls=":", lw=0.8, alpha=0.75)
-    ax.set_xscale("log")
-    ax.set_yscale("log")
-    ax.set_xlabel("whole-day trajectory time (s)")
-    ax.set_ylabel("daily-integral WAPE (%)")
-    ps.strip(ax)
-    ps.ygrid(ax)
-    ps.top_legend(ax, ncol=2, y=1.02, fontsize=6)
+def fig_daily(paired: dict):
+    err = paired["per_boll_error"]
+    fig, axes = plt.subplots(1, 2, figsize=ps.figsize("single", "line"),
+                             gridspec_kw={"wspace": 0.48})
+    x = np.arange(2)
+    width = 0.34
+    labels = ["intact", "60%\ndefoliated"]
+    panels = [
+        ("(a) Boll WAPE", "boll WAPE (%)",
+         [100 * err["working_wape_intact"], 100 * err["working_wape_defoliated"]],
+         [100 * err["reference_convergence_wape_intact"],
+          100 * err["reference_convergence_wape_defoliated"]], "{:.2f}"),
+        ("(b) Boll P95 relative error", "P95 relative error (%)",
+         [100 * err["working_p95_rel_intact"], 100 * err["working_p95_rel_defoliated"]],
+         [100 * err["reference_convergence_p95_intact"],
+          100 * err["reference_convergence_p95_defoliated"]], "{:.1f}"),
+    ]
+    for ax, (title, ylabel, work, reference, fmt) in zip(axes, panels):
+        ax.bar(x - width / 2, work, width, color=ps.BLUE,
+               label="288 vs 1024 px")
+        ax.bar(x + width / 2, reference, width, color=ps.GREY, alpha=0.55,
+               hatch="///", edgecolor="white", label="1024 vs 2048 px")
+        for offset, values in ((-width / 2, work), (width / 2, reference)):
+            for xi, value in zip(x + offset, values):
+                ax.text(xi, value, fmt.format(value), ha="center", va="bottom",
+                        fontsize=5)
+        ax.set_xticks(x)
+        ax.set_xticklabels(labels, fontsize=6)
+        ax.set_ylabel(ylabel)
+        ax.set_ylim(0, max(work + reference) * 1.28)
+        ax.set_title(title, fontsize=7)
+        ps.strip(ax)
+        ps.ygrid(ax)
+    from matplotlib.patches import Patch
+    handles = [Patch(facecolor=ps.BLUE, label="288 vs 1024 px"),
+               Patch(facecolor=ps.GREY, alpha=0.55, hatch="///", edgecolor="white",
+                     label="1024 vs 2048 px")]
+    fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, 1.02),
+               ncol=2, frameon=False, fontsize=5.5)
+    fig.subplots_adjust(left=0.16, right=0.98, bottom=0.2, top=0.78)
     return ps.save(fig, FIG / "fig_daily")
 
 
@@ -349,8 +363,8 @@ def main() -> int:
         figs.append(fig_pada(load("e4/e4.json")))
     if (ROOT / "results" / "e7" / "e7.json").exists():
         figs.append(fig_sky(load("e7/e7.json")))
-    if (ROOT / "results" / "daily" / "daily.json").exists():
-        figs.append(fig_daily(load("daily/daily.json")))
+    if (ROOT / "results" / "paired" / "paired.json").exists():
+        figs.append(fig_daily(load("paired/paired.json")))
     figs.append(fig_style())
     for paths in figs:
         print("wrote", ", ".join(p.name for p in paths))

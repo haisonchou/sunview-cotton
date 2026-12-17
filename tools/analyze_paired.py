@@ -79,6 +79,20 @@ def main() -> int:
     ref_res = min(int(x) for x in daily["reference_res"])
     ref2_res = max(int(x) for x in daily["reference_res"])
 
+    # Absolute resolution: four reference pixels times the summed clearsky
+    # weight, as already recorded by the daily benchmark for the reference
+    # organ quantiles.  It is the same rule on both reference resolutions.
+    abs_tol_values = sorted({
+        float(m["min_daily_dose_m2h"])
+        for case in daily["cases"] for m in case.get("metrics", [])
+        if "min_daily_dose_m2h" in m
+    })
+    if not abs_tol_values:
+        raise SystemExit("daily result has no min_daily_dose_m2h")
+    abs_tol = abs_tol_values[0]
+    if any(abs(x - abs_tol) > 1e-12 for x in abs_tol_values):
+        raise SystemExit("min_daily_dose_m2h differs across rows")
+
     cases = {c["id"]: c for c in daily["cases"]}
     intact = cases["d0_t15"]
     defol = cases["d60_t15"]
@@ -104,8 +118,18 @@ def main() -> int:
     positive = d0 > 0
 
     # Per-boll numerical tolerance: twice-checked against the two references.
+    # Kept as a diagnostic; the primary "resolved" rule below uses one
+    # pre-specified absolute tolerance applied to both references.
     tol = np.maximum(np.abs(delta - delta_ref), np.abs(delta_ref - delta_ref2))
-    resolved = delta > tol
+    tolerance_resolved = delta > tol
+    resolved = (delta_ref > abs_tol) & (delta_ref2 > abs_tol)
+    raster_positive = delta > 0
+    sign_concordance_1024 = (raster_positive == (delta_ref > 0))
+    sign_concordance_2048 = (raster_positive == (delta_ref2 > 0))
+    sensitivity_1024 = float(
+        (raster_positive & (delta_ref > 0)).sum() / max((delta_ref > 0).sum(), 1))
+    sensitivity_2048 = float(
+        (raster_positive & (delta_ref2 > 0)).sum() / max((delta_ref2 > 0).sum(), 1))
 
     # Relative gain (auxiliary) only for bolls with a positive intact dose.
     gain = np.full(len(d0), np.nan)
@@ -126,21 +150,45 @@ def main() -> int:
     boll_plant = [int(o.plant) for o in bolls]
     boll_z = [round(float(o.verts[:, 2].mean()), 4) for o in bolls]
 
-    # Concentration of the positive paired gain.
+    # Concentration of the positive paired gain.  Ranking ties are broken by
+    # ascending boll index (stable, so the top-k membership is reproducible).
+    def top_k(v: np.ndarray, k: int) -> np.ndarray:
+        v = np.asarray(v, float)
+        return np.lexsort((np.arange(len(v)), -v))[:k]
+
+    def top_share(v: np.ndarray, k: int) -> tuple[float | None, np.ndarray]:
+        pos = np.maximum(np.asarray(v, float), 0.0)
+        order = top_k(v, k)
+        total = float(pos.sum())
+        share = float(pos[order].sum() / total) if total > 0 else None
+        return share, order
+
     pos_delta = delta[delta > 0]
     n_pos_delta = int(len(pos_delta))
     n_zero_delta = int((delta == 0).sum())
     sorted_pos = np.sort(pos_delta)
     k10 = max(1, int(round(0.10 * len(delta))))
     k20 = max(1, int(round(0.20 * len(delta))))
-    top10_share = float(sorted_pos[-k10:].sum() / sorted_pos.sum()) if n_pos_delta else None
-    top20_share = float(sorted_pos[-k20:].sum() / sorted_pos.sum()) if n_pos_delta else None
+    top10_share, top_indices = top_share(delta, k10)
+    top20_share, _ = top_share(delta, k20)
+    top1024_share, top1024_indices = top_share(delta_ref, k10)
+    top2048_share, top2048_indices = top_share(delta_ref2, k10)
+    overlap_288_1024 = len(set(top_indices) & set(top1024_indices))
+    overlap_288_2048 = len(set(top_indices) & set(top2048_indices))
+    overlap_1024_2048 = len(set(top1024_indices) & set(top2048_indices))
+    tie_at_cutoff = {
+        "288": bool(len(delta) > k10 and
+                    np.sort(delta)[-k10] == np.sort(delta)[-(k10 + 1)]),
+        "1024": bool(len(delta_ref) > k10 and
+                     np.sort(delta_ref)[-k10] == np.sort(delta_ref)[-(k10 + 1)]),
+        "2048": bool(len(delta_ref2) > k10 and
+                     np.sort(delta_ref2)[-k10] == np.sort(delta_ref2)[-(k10 + 1)]),
+    }
     gini = None
     if n_pos_delta:
         ranks = np.arange(1, n_pos_delta + 1)
         gini = float(2 * np.sum(ranks * sorted_pos) / (n_pos_delta * sorted_pos.sum())
                      - (n_pos_delta + 1) / n_pos_delta)
-    top_indices = np.argsort(delta)[::-1][:k10]
 
     # Per-boll errors and reference convergence.
     err_work_intact = boll_errors(d0, f0)
@@ -209,6 +257,13 @@ def main() -> int:
             "reference_median": round(float(np.nanmedian(gain_ref)), 6),
             "reference_fraction_positive": round(float((gain_ref[positive] > 0).mean()), 6),
         },
+        "resolution_criterion": {
+            "absolute_tolerance_m2h": round(float(abs_tol), 10),
+            "definition": "four 1024-px reference pixels times the summed clearsky day "
+                          "weight (the daily benchmark min_daily_dose_m2h)",
+            "rule": "resolved positive iff delta_1024 > tol and delta_2048 > tol",
+            "tie_rule": "descending DeltaD; ties broken by ascending boll index",
+        },
         "per_boll_error": {
             "working_wape_intact": err_work_intact["wape"],
             "working_wape_defoliated": err_work_defol["wape"],
@@ -228,11 +283,32 @@ def main() -> int:
                                     "per boll, in m2*h",
             "tolerance_median_m2h": round(float(np.median(tol)), 8),
             "tolerance_p95_m2h": round(float(np.percentile(tol, 95)), 8),
+            "absolute_tolerance_m2h": round(float(abs_tol), 10),
             "resolved_positive_n_all": int(resolved.sum()),
             "resolved_positive_fraction_all": round(float(resolved.mean()), 6),
             "resolved_positive_n_positive_baseline": int((resolved & positive).sum()),
             "resolved_positive_fraction_positive_baseline": round(
                 float((resolved & positive).sum() / max(positive.sum(), 1)), 6),
+            "per_boll_tolerance_resolved_n_all": int(tolerance_resolved.sum()),
+            "per_boll_tolerance_resolved_fraction_all": round(
+                float(tolerance_resolved.mean()), 6),
+            "raster_positive_n": int(raster_positive.sum()),
+            "raster_positive_fraction": round(float(raster_positive.mean()), 6),
+            "raster_positive_all_reference_positive_n": int(
+                (raster_positive & (delta_ref > 0) & (delta_ref2 > 0)).sum()),
+            "raster_positive_not_resolved_n": int((raster_positive & ~resolved).sum()),
+            "reference_positive_1024_n": int((delta_ref > 0).sum()),
+            "reference_positive_2048_n": int((delta_ref2 > 0).sum()),
+            "both_reference_positive_n": int(
+                ((delta_ref > 0) & (delta_ref2 > 0)).sum()),
+            "sign_concordance_1024_n": int(sign_concordance_1024.sum()),
+            "sign_concordance_1024_fraction": round(
+                float(sign_concordance_1024.mean()), 6),
+            "sign_concordance_2048_n": int(sign_concordance_2048.sum()),
+            "sign_concordance_2048_fraction": round(
+                float(sign_concordance_2048.mean()), 6),
+            "sensitivity_1024": round(sensitivity_1024, 6),
+            "sensitivity_2048": round(sensitivity_2048, 6),
         },
         "monotonicity": {
             "raster_negative_n": int((delta < 0).sum()),
@@ -248,18 +324,36 @@ def main() -> int:
             "n_bolls": int(len(delta)),
             "positive_gain_n": n_pos_delta,
             "zero_gain_n": n_zero_delta,
+            "positive_gain_n_1024": int((delta_ref > 0).sum()),
+            "positive_gain_n_2048": int((delta_ref2 > 0).sum()),
             "top_decile_n": k10,
             "top_decile_share": round(top10_share, 6) if top10_share is not None else None,
+            "top_decile_share_1024": round(top1024_share, 6) if top1024_share is not None else None,
+            "top_decile_share_2048": round(top2048_share, 6) if top2048_share is not None else None,
+            "top_decile_overlap_288_1024": int(overlap_288_1024),
+            "top_decile_overlap_288_2048": int(overlap_288_2048),
+            "top_decile_overlap_1024_2048": int(overlap_1024_2048),
+            "top_decile_tie_at_cutoff_288": tie_at_cutoff["288"],
+            "top_decile_tie_at_cutoff_1024": tie_at_cutoff["1024"],
+            "top_decile_tie_at_cutoff_2048": tie_at_cutoff["2048"],
             "top_quintile_n": k20,
             "top_quintile_share": round(top20_share, 6) if top20_share is not None else None,
             "gini_positive_gain": round(gini, 6) if gini is not None else None,
             "top_decile_boll_indices": [int(i) for i in top_indices],
+            "top_decile_boll_indices_1024": [int(i) for i in top1024_indices],
+            "top_decile_boll_indices_2048": [int(i) for i in top2048_indices],
+            "ranking_quantity": "DeltaD = D_defol - D_intact (m2*h), descending; "
+                                "ties by ascending boll index",
         },
         "boll_plant": boll_plant,
         "boll_z_m": boll_z,
         "boll_delta_m2h": [round(float(x), 8) for x in delta],
+        "boll_delta_reference_1024_m2h": [round(float(x), 8) for x in delta_ref],
+        "boll_delta_reference_2048_m2h": [round(float(x), 8) for x in delta_ref2],
         "boll_delta_per_area_h": [round(float(x), 8) for x in delta_per_area],
         "boll_tolerance_m2h": [round(float(x), 8) for x in tol],
+        "boll_tolerance_resolved_positive": [bool(x) for x in tolerance_resolved],
+        "boll_raster_positive": [bool(x) for x in raster_positive],
         "boll_resolved_positive": [bool(x) for x in resolved],
         "boll_gains_working": [round(float(x), 8) if np.isfinite(x) else None
                                for x in gain],
@@ -292,16 +386,42 @@ def main() -> int:
             "reference_paired_diff_convergence_p95_m2h": round(
                 float(np.percentile(paired_conv, 95)), 8),
             "tolerance_median_m2h": round(float(np.median(tol)), 8),
+            "absolute_tolerance_m2h": round(float(abs_tol), 10),
             "resolved_positive_n_all": int(resolved.sum()),
             "resolved_positive_fraction_all": round(float(resolved.mean()), 6),
             "resolved_positive_n_positive_baseline": int((resolved & positive).sum()),
             "resolved_positive_fraction_positive_baseline": round(
                 float((resolved & positive).sum() / max(positive.sum(), 1)), 6),
+            "per_boll_tolerance_resolved_n_all": int(tolerance_resolved.sum()),
+            "per_boll_tolerance_resolved_fraction_all": round(
+                float(tolerance_resolved.mean()), 6),
+            "raster_positive_n": int(raster_positive.sum()),
+            "raster_positive_fraction": round(float(raster_positive.mean()), 6),
+            "raster_positive_all_reference_positive_n": int(
+                (raster_positive & (delta_ref > 0) & (delta_ref2 > 0)).sum()),
+            "raster_positive_not_resolved_n": int((raster_positive & ~resolved).sum()),
+            "reference_positive_1024_n": int((delta_ref > 0).sum()),
+            "reference_positive_2048_n": int((delta_ref2 > 0).sum()),
+            "both_reference_positive_n": int(
+                ((delta_ref > 0) & (delta_ref2 > 0)).sum()),
+            "sign_concordance_1024_n": int(sign_concordance_1024.sum()),
+            "sign_concordance_1024_fraction": round(
+                float(sign_concordance_1024.mean()), 6),
+            "sign_concordance_2048_n": int(sign_concordance_2048.sum()),
+            "sign_concordance_2048_fraction": round(
+                float(sign_concordance_2048.mean()), 6),
+            "sensitivity_1024": round(sensitivity_1024, 6),
+            "sensitivity_2048": round(sensitivity_2048, 6),
             "positive_gain_n": n_pos_delta,
             "zero_gain_n": n_zero_delta,
             "top_decile_n": k10,
             "top_quintile_n": k20,
             "top_decile_share": round(top10_share, 6) if top10_share is not None else None,
+            "top_decile_share_1024": round(top1024_share, 6) if top1024_share is not None else None,
+            "top_decile_share_2048": round(top2048_share, 6) if top2048_share is not None else None,
+            "top_decile_overlap_288_1024": int(overlap_288_1024),
+            "top_decile_overlap_288_2048": int(overlap_288_2048),
+            "top_decile_overlap_1024_2048": int(overlap_1024_2048),
             "top_quintile_share": round(top20_share, 6) if top20_share is not None else None,
             "gini_positive_gain": round(gini, 6) if gini is not None else None,
             "raster_negative_n": int((delta < 0).sum()),

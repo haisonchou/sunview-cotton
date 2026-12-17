@@ -132,6 +132,7 @@ def main() -> int:
     args = ap.parse_args()
 
     cfg = config.load_experiment(args.config)
+    experiment = str(cfg["extra"].get("experiment_id", "daily"))
     date = str(cfg["extra"].get("date", "2024-07-30"))
     step = float(cfg["extra"].get("step_min", 15.0))
     weighting = str(cfg["extra"].get("weighting", budget.DEFAULT_WEIGHTING))
@@ -145,10 +146,11 @@ def main() -> int:
     path = solar.sun_path(date, cfg["site"], step_min=step)
     weights = np.array([budget.beam_weight(s.elev, weighting) * s.weight_h
                         for s in path])
+    work = WORK / date
 
-    payload = experiments.envelope("daily", cfg)
+    payload = experiments.envelope(experiment, cfg)
     payload.update({
-        "experiment": "daily",
+        "experiment": experiment,
         "date": date,
         "step_min": step,
         "weighting": weighting,
@@ -174,7 +176,7 @@ def main() -> int:
         t0 = time.perf_counter()
         sample = budget.build_sample(case["params"], cfg["tt"])
         sample_build_s = time.perf_counter() - t0
-        scene_dir = WORK / "scene" / case_id
+        scene_dir = work / "scene" / case_id
         t0 = time.perf_counter()
         scene.export_case(case["params"], cfg["tt"], scene_dir, site=cfg["site"],
                           date=date, poses=False)
@@ -232,7 +234,7 @@ def main() -> int:
         for ref_res in refs:
             if args.no_reference:
                 continue
-            out_dir = WORK / "id" / case_id / f"r{ref_res}"
+            out_dir = work / "id" / case_id / f"r{ref_res}"
             walls, render_totals, startups, timings = [], [], [], []
             for _ in range(max(1, args.reference_repeat)):
                 timing, wall = render_path(scene_dir, out_dir, path, ref_res, extent)

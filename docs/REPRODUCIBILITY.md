@@ -8,8 +8,8 @@
 - The tests, the result JSON files (`results/`), the paper figures (`docs/figs/`) and the day-arc
   video (`media/`).
 - English experiment reports (`results/reports/`), one per experiment, with an index.
-- The minimal public drivers under `tools/` for the E5/E9 checks, the 30 July daily benchmark, paired
-  analysis, viewport audit and figure generation.
+- The minimal public drivers under `tools/` for the E5/E9 checks, the 30 July daily benchmark,
+  paired and snapshot analysis, viewport audit and figure generation.
 - The single supplementary PDF.
 
 Not included: the remaining internal workflow scripts, the paper sources, the internal Chinese
@@ -64,6 +64,7 @@ python tools/run_daily_benchmark.py --config configs/daily_robustness_0930.yaml 
   --out results/robustness/daily_2024-09-30.json --raster-repeat 1 --reference-repeat 1
 python tools/analyze_paired.py --daily results/robustness/daily_2024-09-30.json \
   --out results/robustness/paired_2024-09-30.json --experiment paired_0930
+python tools/analyze_snapshot.py   # needs the ID renders under out/daily/<date>/
 python tools/check_viewport.py
 python tools/make_figs.py
 ```
@@ -71,7 +72,9 @@ python tools/make_figs.py
 `run_daily_benchmark.py` uses 15-minute steps, both the intact and 60%-defoliated canopies, a
 1024-px and a 2048-px reference, and three timing repetitions per setting; it can take several
 minutes. `analyze_paired.py` reads its output and computes absolute/relative paired differences,
-per-boll errors and gain concentration. `make_paired_table.py` writes the Table III CSV/LaTeX from
+per-boll errors and gain concentration. `analyze_snapshot.py` compares noon and full-day top-21
+selection; it requires the date-scoped ID renders produced by `run_daily_benchmark.py` under
+`out/daily/<date>/`. `make_paired_table.py` writes the Table III CSV/LaTeX from
 `results/paired/paired.json`. `make_figs.py` rebuilds the main-paper and supplementary figures from
 `results/`.
 

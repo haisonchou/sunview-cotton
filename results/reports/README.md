@@ -2,7 +2,7 @@
 
 English experiment reports for the paper. Each report summarizes the
 corresponding JSON files under `results/`; the JSON files remain authoritative. The public drivers
-under `tools/` can rerun E5, E9, the daily benchmark, paired analysis and the viewport audit; E1–E3
+under `tools/` can rerun E5, E9, the daily benchmark, paired/snapshot analysis and the viewport audit; E1–E3
 can be rerun with the `clb` package. The remaining results are provided as artifacts (see
 [`docs/REPRODUCIBILITY.md`](../../docs/REPRODUCIBILITY.md)).
 
@@ -18,8 +18,9 @@ can be rerun with the `clb` package. The remaining results are provided as artif
 | [`E8-season-integration.md`](E8-season-integration.md) | E8 | 22.7% of season boll exposure below 30°; 19.5% in the last 30 days; early defoliation +6.6%/+4.3% |
 | [`E9-raster-speed-accuracy.md`](E9-raster-speed-accuracy.md) | E9 | WAPE 62.5% → 1.5% from 64 → 512 px; mean raster time 0.076 → 0.589 s |
 | [`DAILY-daily-integral-benchmark.md`](DAILY-daily-integral-benchmark.md) | Daily benchmark | Daily WAPE 0.68–0.71% at 288 px; no stable batch speed advantage |
-| [`PAIRED-paired-defoliation.md`](PAIRED-paired-defoliation.md) | Paired defoliation | Same 210 bolls; median absolute gain 0.0153 h; 114/210 resolved positive; top decile 42.2% of gain |
-| [`ROBUSTNESS-0930-paired.md`](ROBUSTNESS-0930-paired.md) | 30 September paired robustness | 121/210 resolved positive; top decile 61.4% of gain |
+| [`PAIRED-paired-defoliation.md`](PAIRED-paired-defoliation.md) | Paired defoliation | Same 210 bolls; median absolute gain 0.0153 h; 108/210 resolved positive at both references; top decile 42.2% of gain |
+| [`ROBUSTNESS-0930-paired.md`](ROBUSTNESS-0930-paired.md) | 30 September paired robustness | 110/210 resolved positive at both references; top decile 61.4% of gain |
+| [`SNAPSHOT-snapshot-vs-full-day.md`](SNAPSHOT-snapshot-vs-full-day.md) | Noon snapshot vs full day | 30 July: 21/21 vs 8/21; 30 September: 21/21 vs 21/21 top-21 hits |
 | [`VIEWPORT-viewport-margin.md`](VIEWPORT-viewport-margin.md) | Viewport audit | No clipping; minimum margin 0.061 m |
 | [`DAILY-SENS-time-step-low-sun.md`](DAILY-SENS-time-step-low-sun.md) | Time-step/low-sun | Daily WAPE 0.40–1.02% across steps and dates |
 | [`V2-resolution-sensitivity.md`](V2-resolution-sensitivity.md) | V2 sensitivity | 512-px reruns preserve directions; absolute E8 season total +6.3% |

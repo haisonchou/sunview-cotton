@@ -19,11 +19,11 @@ files, which remain authoritative and hold the per-row data.
 | — (extra visual) | same canopy: render, exposure, translucent-leaf view | rendered from the twin; no result row | `docs/figs/fig_hero.png` |
 | Fig. 2 | pipeline | schematic | `docs/figs/fig_pipeline.png` |
 | Table S1 (supplement) | experiment matrix | settings in `configs/` | — |
-| Fig. 3, §4.1 | full-day raster versus Cycles reference | `results/daily/daily.json`: `cases[].metrics[]` (`wape`, `total_ratio`, `median_rel`, `p95_rel`, `boll_lowvis_decile_zero_miss_count`, `boll_lowvis_decile_n`), `cases[].raster[]`, `cases[].reference[]` | `docs/figs/fig_daily.pdf` |
+| Fig. 3, §4.1 | boll-class daily-integral validation | `results/paired/paired.json`: `per_boll_error` (working/reference WAPE and P95); all-organ sweep and timing in `results/daily/daily.json` | `docs/figs/fig_daily.pdf` |
 | Fig. 4, Table I, §4.2 | single-sun beam-visible projected area by height band (E1) | `results/e1/e1.json`: `cases[].suns[].bands[].frac`; `rows[]` has `top_frac_hi/lo`, `bottom_frac_hi/lo`, `ratio_hi/lo` | `docs/figs/fig_flip_film.pdf` |
 | Fig. 5, Table II, §4.3 | fixed-canopy season (E2) | `results/e2/e2.json:rows[]`: `leaf_dose_per_m2`, `boll_dose_per_m2`, `low_sun_share`, `top_bottom_ratio`, `max_elev` | `docs/figs/fig_season.pdf` |
 | Fig. 6, §4.3 | day-by-day season (E8), sensitivity | `results/e8/e8.json:scenarios[]` (`season_boll`, `boll_share_below30`, `boll_last30_share`, `rows`); `results/e8/sens.json:summary` | `docs/figs/fig_season_curve.pdf` |
-| Table III, §4.4 | paired defoliation analysis (E3) | `results/e3/e3.json:rows[]`; `results/paired/paired.json`: `absolute_gain`, `relative_gain`, `per_boll_error`, `concentration`; robustness in `results/robustness/paired_2024-09-30.json` | — |
+| Table III, §4.4 | paired defoliation analysis and noon-vs-full-day selection | `results/e3/e3.json:rows[]`; `results/paired/paired.json`: `absolute_gain`, `relative_gain`, `per_boll_error`, `concentration`; robustness in `results/robustness/paired_2024-09-30.json`; selection in `results/snapshot/snapshot.json` | — |
 | Supplementary Fig. S4, §4.5 | real scan vs twin (E6) | `results/scans/profiles.json`, `image_scale.json`, `blobs.json`, `pada.json`; `results/calib/width.json` | `docs/figs/fig_real_twin.pdf` |
 | Supplementary Fig. S5, §4.6 | PADA classes and boll exposure (E4) | `results/e4/e4.json:rows[]`, `summary`; `results/e4/spread.json` | `docs/figs/fig_pada.pdf` |
 | §4.1 | raster vs ray-traced reference (E5) | `results/e5/e5.json:summary` (`ratio_min`, `ratio_max`, `wape_max`, `spearman_min`), `rows[]` | — |
@@ -69,9 +69,11 @@ redistributed; source and checksum are in `DATA_SOURCES.md`.
 - **Paired defoliation**: `results/paired/paired.json` uses the same 210 bolls in both canopies. The
   primary metric is the absolute gain `Δ = D_boll_defol − D_boll_intact` (m²·h, and divided by boll
   area in h); the relative gain is auxiliary and is defined only for the 209 bolls with positive
-  intact exposure. The per-boll tolerance is
-  `max(|Δ288 − Δ1024|, |Δ1024 − Δ2048|)`; a boll is resolved positive when `Δ288` exceeds it. The
-  `results/robustness/paired_2024-09-30.json` file repeats the same definitions on 30 September.
+  intact exposure. A boll is resolved positive when both Δ1024 and Δ2048 exceed the 4-pixel absolute
+  daily-dose tolerance; the per-boll numerical tolerance `max(|Δ288 − Δ1024|, |Δ1024 − Δ2048|)` is a
+  diagnostic. The `results/robustness/paired_2024-09-30.json` file repeats the same definitions on
+  30 September. `results/snapshot/snapshot.json` reports the pre-specified top-21 selection task for
+  the full-day and noon snapshot candidates on both dates.
 - **E5/E9 accuracy**: organ relative error `|A_ref − A_raster| / max(A_ref, A_raster)`; WAPE =
   `Σ|A_ref − A_raster| / ΣA_ref`; `total_ratio = ΣA_ref / ΣA_raster`. Median, P95 and rank correlation
   use organs with `max(A_ref, A_raster) ≥ 4 px`; WAPE uses all organs. E5 is 512 px raster against a

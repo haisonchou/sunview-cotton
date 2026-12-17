@@ -1,4 +1,8 @@
 # Review-4 #63: late-season low-sun paired-defoliation robustness (30 September).
+# Review-5 #80: use a distinct experiment id so numbers/daily.* cannot collide
+# with the 30 July benchmark.
+
+experiment_id: daily_0930
 
 site: site.yaml
 

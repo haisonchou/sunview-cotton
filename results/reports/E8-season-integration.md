@@ -13,8 +13,9 @@ E1–E3 sample the season with three snapshots of a fixed canopy. E8 advances th
 thermal time and integrates daily exposure, giving a seasonal delivery curve and the relative effect
 of early defoliation.
 
-The canopy is rebuilt each day but organs are not followed across days. The quantities are therefore
-area-weighted aggregates for the boll class, not the lifetime of one individual boll.
+The canopy is rebuilt every 3 days and each sampled day's sun path is integrated with a 150-minute
+step; organs are not followed across days. The quantities are therefore area-weighted aggregates for
+the boll class, not the lifetime of one individual boll.
 
 ## Setup
 
@@ -28,7 +29,7 @@ area-weighted aggregates for the boll class, not the lifetime of one individual 
 
 ## Results
 
-| Scenario | Season boll exposure (h·d) | Season leaf exposure (h·d) | Boll exposure below 30° (%) | Last 30 days, 1–30 Sep (%) | Change in season boll vs base (%) |
+| Scenario | Season boll exposure (h) | Season leaf exposure (h) | Boll exposure below 30° (%) | Last 30 days, 1–30 Sep (%) | Change in season boll vs base (%) |
 |---|---|---|---|---|---|
 | base | 70.47 | 124.09 | 22.7 | 19.5 | — |
 | defol_aug15 | 75.10 | 139.23 | 23.7 | 22.3 | +6.6 |
@@ -36,7 +37,7 @@ area-weighted aggregates for the boll class, not the lifetime of one individual 
 
 ### Sensitivity to the thermal-time axis and window
 
-| Variant | Start | TT₀ → TT₁ (°C·d) | Season boll (h·d) | Below 30° (%) | Last 30 days (%) | Δ last 30 days (pp) |
+| Variant | Start | TT₀ → TT₁ (°C·d) | Season boll (h) | Below 30° (%) | Last 30 days (%) | Δ last 30 days (pp) |
 |---|---|---|---|---|---|---|
 | base | 2024-06-15 | 600 → 1250 | 70.47 | 22.7 | 19.5 | — |
 | fast_tt | 2024-06-15 | 600 → 1378 | 70.10 | 22.4 | 20.3 | +0.8 |

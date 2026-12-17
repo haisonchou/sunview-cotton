@@ -40,10 +40,15 @@ def main() -> int:
          f"{a['median_per_area_h']:.4f} [{a['p25_per_area_h']:.4f}, {a['p75_per_area_h']:.4f}]"),
         ("Paired relative gain, median [P25, P75]",
          f"{100*r['median']:+.1f}% [{100*r['p25']:+.1f}%, {100*r['p75']:+.1f}%]"),
-        ("Resolved positive bolls",
+        ("288 px positive bolls",
+         f"{e['raster_positive_n']}/{d['n_bolls']}"),
+        ("Resolved positive bolls (both references)",
          f"{e['resolved_positive_n_all']}/{d['n_bolls']} "
          f"({100*e['resolved_positive_fraction_all']:.1f}%)"),
-        ("Top-decile positive-gain share", f"{100*c['top_decile_share']:.1f}%"),
+        ("Top-decile positive-gain share",
+         f"{100*c['top_decile_share']:.1f}% "
+         f"({100*c['top_decile_share_1024']:.1f}% / {100*c['top_decile_share_2048']:.1f}% "
+         f"at 1024 / 2048 px)"),
         ("Zero-baseline bolls", str(d["n_zero_baseline_bolls"])),
     ]
     csv_path = Path(args.out_csv)

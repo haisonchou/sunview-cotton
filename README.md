@@ -20,8 +20,10 @@ solar positions of the day (leaves shown at 35% opacity). Brighter means more di
 - **Validated against a ray-traced visibility reference.** Across 12 canopy–sun configurations, the
   ratio of ray-traced to rasterized total visible area spans 0.9998–1.0006, the largest area-weighted
   error (WAPE) is 2.1%, and the minimum rank correlation is 0.997 (`results/e5/e5.json`, Sec. 4.1).
-  For the full 30 July day, the daily-integral WAPE against a 1024-px reference was 0.68–0.71% at
-  288 px (`results/daily/daily.json`, Fig. 3).
+  For the full 30 July day, the all-organ daily-integral WAPE against a 1024-px reference was
+  0.68–0.71% at 288 px (`results/daily/daily.json`). For the boll class, the 288 px daily WAPE was
+  0.56%/0.50% with P95 relative errors 8.5%/6.5%, and the 1024-to-2048 reference WAPE was 0.07%
+  (`results/paired/paired.json`, Fig. 3).
 - **The height band with the highest projected-area ratio moves down as the sun lowers.** At 69°
   solar elevation the top band's beam-visible projected-area ratio is 65.8% versus 3.2% at the
   bottom; at 15° they are 32.7% and 21.8% (a 20.3× → 1.5× band ratio). The peak band moves from
@@ -36,10 +38,15 @@ solar positions of the day (leaves shown at 35% opacity). Brighter means more di
   increasing exposure per unit leaf area by 57.1% and per unit boll area by 14.1% (0.691 → 0.789 h)
   (`results/e3/e3.json`, Sec. 4.4). The intact and defoliated canopies contain the same 210 bolls and
   the same total boll surface area; the median paired absolute gain is 0.0153 h per unit boll area
-  (P25 0.0000, P75 0.1352 h), 114 of 210 bolls have a resolved positive gain (54.3%), and the top
-  decile contributes 42.2% of the positive gain (`results/paired/paired.json`, Table III). On
-  30 September the same direction and a comparable resolved fraction (57.6%) persist
-  (`results/robustness/paired_2024-09-30.json`).
+  (P25 0.0000, P75 0.1352 h), 108 of 210 bolls (51.4%) have a paired gain above the absolute daily-dose
+  tolerance at both the 1024 and 2048 px references, and the top decile contributes 42.2% of the
+  positive gain (`results/paired/paired.json`, Table III). On 30 September the same direction and a
+  comparable resolved fraction (52.4%) persist (`results/robustness/paired_2024-09-30.json`).
+- **A noon snapshot is not a universal substitute for the full trajectory.** Selecting the 21
+  highest-gain bolls, the full-day 288 px solution recovers 21/21 (42.2% coverage) on 30 July, while a
+  noon 1024 px snapshot recovers 8/21 (30.9%); on 30 September both recover 21/21 (61.4%)
+  (`results/snapshot/snapshot.json`). The value of the full trajectory therefore depends on solar
+  elevation.
 - **Architecture class does not determine boll exposure.** The 27 modeled canopies occupy 8 of the 9
   PADA regions; the range of regional mean boll exposure is 0.20 h, while the largest range *within* a
   single region is 0.26 h (median 0.12 h) (`results/e4/e4.json`, Sec. 4.5).
@@ -113,9 +120,10 @@ statistics are provided as artifacts (see [`docs/REPRODUCIBILITY.md`](docs/REPRO
 | E7 | Diffuse-sky contribution | Base: 23.1% of boll exposure from diffuse (25.0% all organs); bottom band +100% | [report](results/reports/E7-diffuse-sky.md) | [`e7.json`](results/e7/e7.json) |
 | E8 | Day-by-day season and early defoliation | 22.7% of season boll exposure below 30°; 19.5% in the last 30 days; early defoliation +6.6%/+4.3% | [report](results/reports/E8-season-integration.md) | [`e8.json`](results/e8/e8.json), [`sens.json`](results/e8/sens.json) |
 | E9 | Raster speed–accuracy | WAPE 62.5% → 1.5% from 64 → 512 px; mean raster time 0.076 → 0.589 s | [report](results/reports/E9-raster-speed-accuracy.md) | [`e9.json`](results/e9/e9.json) |
-| Daily | Full-day raster versus Cycles reference | Daily WAPE 0.68–0.71% at 288 px; no stable batch speed advantage | [report](results/reports/DAILY-daily-integral-benchmark.md) | [`daily.json`](results/daily/daily.json) |
-| Paired | Per-boll defoliation gain | 210 identical bolls; median absolute gain 0.0153 h; 114/210 resolved positive; top decile 42.2% of gain | [report](results/reports/PAIRED-paired-defoliation.md) | [`paired.json`](results/paired/paired.json) |
-| Robustness | 30 September paired robustness | 121/210 resolved positive; top decile 61.4% of gain | [report](results/reports/ROBUSTNESS-0930-paired.md) | [`paired_2024-09-30.json`](results/robustness/paired_2024-09-30.json) |
+| Daily | Full-day raster versus Cycles reference | All-organ WAPE 0.68–0.71% at 288 px; boll WAPE 0.56%/0.50%; no stable batch speed advantage | [report](results/reports/DAILY-daily-integral-benchmark.md) | [`daily.json`](results/daily/daily.json) |
+| Paired | Per-boll defoliation gain | 210 identical bolls; median absolute gain 0.0153 h; 108/210 resolved positive at both references; top decile 42.2% of gain | [report](results/reports/PAIRED-paired-defoliation.md) | [`paired.json`](results/paired/paired.json) |
+| Robustness | 30 September paired robustness | 110/210 resolved positive; top decile 61.4% of gain | [report](results/reports/ROBUSTNESS-0930-paired.md) | [`paired_2024-09-30.json`](results/robustness/paired_2024-09-30.json) |
+| Snapshot | Noon snapshot versus full-day selection | 30 July: 21/21 vs 8/21; 30 September: 21/21 vs 21/21 (top-21 bolls) | [report](results/reports/SNAPSHOT-snapshot-vs-full-day.md) | [`snapshot.json`](results/snapshot/snapshot.json) |
 | Viewport | Full-day projection framing | No clipping; minimum margin 0.061 m | [report](results/reports/VIEWPORT-viewport-margin.md) | [`viewport.json`](results/viewport/viewport.json) |
 | Sens | Time-step and 30 September stress | Daily WAPE 0.40–1.02% across steps/dates | [report](results/reports/DAILY-SENS-time-step-low-sun.md) | [`sensitivity.json`](results/daily_sens/sensitivity.json) |
 | V2 | 512-px sensitivity check | Directions preserved; absolute E8 season total +6.3% | [report](results/reports/V2-resolution-sensitivity.md) | [`sensitivity.json`](results/v2/sensitivity.json) |
@@ -128,7 +136,7 @@ E6 is the scan-and-image geometry check; its two reports are R1 and R2.
 .
 ├── clb/                      core Python package: geometry, rasterizer, solar path, budget, weather
 ├── configs/                  YAML inputs for E1–E5, the daily benchmark and the sensitivity sweep
-├── tools/                    public drivers: E5/E9, daily benchmark, paired analysis, viewport, figures
+├── tools/                    public drivers: E5/E9, daily benchmark, paired/snapshot analysis, viewport, figures
 ├── groimp/                   GroIMP RGG growth rules (Model.rgg, parameters.rgg)
 ├── blender/                  Blender 5.3 scenes: ID renders, dose renders, real-vs-twin
 ├── tests/                    pytest suite
@@ -180,6 +188,7 @@ python tools/run_daily_benchmark.py --config configs/daily_robustness_0930.yaml 
   --out results/robustness/daily_2024-09-30.json --raster-repeat 1 --reference-repeat 1
 python tools/analyze_paired.py --daily results/robustness/daily_2024-09-30.json \
   --out results/robustness/paired_2024-09-30.json --experiment paired_0930
+python tools/analyze_snapshot.py   # needs the ID renders under out/daily/<date>/
 python tools/check_viewport.py
 python tools/make_figs.py
 ```

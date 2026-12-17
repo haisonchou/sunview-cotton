@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "experiment": "daily",
+ "experiment": "daily_0930",
  "package_version": "0.1.0",
  "created_utc": "2026-12-17T01:45:01Z",
  "git": "0ac8fb4",
  "config": "configs/daily_robustness_0930.yaml",
- "config_sha": "25301fc5ffda7582",
+ "config_sha": "916a83bcc87099bc",
  "python": "3.12.7",
  "numpy": "1.26.4",
  "site": {
@@ -8203,5 +8203,6 @@
   "resolutions": [
    288
   ]
- }
+ },
+ "namespace_note": "Review-5 #80: experiment renamed daily -> daily_0930 and config_sha refreshed after adding experiment_id; numerical results unchanged."
 }
