@@ -1,6 +1,6 @@
 # Experiment report — E2: Season and low-sun share
 
-*Paper:* §4.3, Fig. 4, Table III.  
+*Paper:* §4.3, Fig. 5, Table II.  
 *Data:* [`results/e2/e2.json`](../e2/e2.json).
 
 > Review-copy report. Tables are rounded from the JSON file above; the JSON is
@@ -59,4 +59,4 @@ python -m clb e2 --config configs/e2_season.yaml --out results/e2/e2.json
 ```
 
 - [`results/e2/e2.json`](../e2/e2.json)
-- [`docs/figs/fig_season.pdf`](../../docs/figs/fig_season.pdf) (paper Fig. 4)
+- [`docs/figs/fig_season.pdf`](../../docs/figs/fig_season.pdf) (paper Fig. 5)

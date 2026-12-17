@@ -1,9 +1,10 @@
 # Experiment reports
 
 English experiment reports for the paper. Each report summarizes the
-corresponding JSON files under `results/`; the JSON files remain authoritative. The internal batch
-drivers and the internal report generator are not included. E1–E3 can be rerun with the `clb` package;
-the other results are provided as artifacts (see [`docs/REPRODUCIBILITY.md`](../../docs/REPRODUCIBILITY.md)).
+corresponding JSON files under `results/`; the JSON files remain authoritative. The public drivers
+under `tools/` can rerun E5, E9, the daily benchmark, paired analysis and the viewport audit; E1–E3
+can be rerun with the `clb` package. The remaining results are provided as artifacts (see
+[`docs/REPRODUCIBILITY.md`](../../docs/REPRODUCIBILITY.md)).
 
 | Report | Experiment | One-line result |
 |---|---|---|
@@ -16,6 +17,11 @@ the other results are provided as artifacts (see [`docs/REPRODUCIBILITY.md`](../
 | [`E7-diffuse-sky.md`](E7-diffuse-sky.md) | E7 | Base: 23.1% of boll exposure (25.0% all organs) from diffuse; bottom band +100% |
 | [`E8-season-integration.md`](E8-season-integration.md) | E8 | 22.7% of season boll exposure below 30°; 19.5% in the last 30 days; early defoliation +6.6%/+4.3% |
 | [`E9-raster-speed-accuracy.md`](E9-raster-speed-accuracy.md) | E9 | WAPE 62.5% → 1.5% from 64 → 512 px; mean raster time 0.076 → 0.589 s |
+| [`DAILY-daily-integral-benchmark.md`](DAILY-daily-integral-benchmark.md) | Daily benchmark | Daily WAPE 0.68–0.71% at 288 px; no stable batch speed advantage |
+| [`PAIRED-paired-defoliation.md`](PAIRED-paired-defoliation.md) | Paired defoliation | Same 210 bolls; median absolute gain 0.0153 h; 114/210 resolved positive; top decile 42.2% of gain |
+| [`ROBUSTNESS-0930-paired.md`](ROBUSTNESS-0930-paired.md) | 30 September paired robustness | 121/210 resolved positive; top decile 61.4% of gain |
+| [`VIEWPORT-viewport-margin.md`](VIEWPORT-viewport-margin.md) | Viewport audit | No clipping; minimum margin 0.061 m |
+| [`DAILY-SENS-time-step-low-sun.md`](DAILY-SENS-time-step-low-sun.md) | Time-step/low-sun | Daily WAPE 0.40–1.02% across steps and dates |
 | [`V2-resolution-sensitivity.md`](V2-resolution-sensitivity.md) | V2 sensitivity | 512-px reruns preserve directions; absolute E8 season total +6.3% |
 | [`R1-crop3d-geometry-anchors.md`](R1-crop3d-geometry-anchors.md) | E6 (real scans) | Crown r95 0.321 vs 0.334 m; real α/β concentrated within ±20° |
 | [`R2-image-scale-anchor.md`](R2-image-scale-anchor.md) | E6 (image scale) | Row spacing calibrates GSD 10.58 mm/px; visible lint blobs 0.69× the modeled open-boll diameter |

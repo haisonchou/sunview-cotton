@@ -1,0 +1,27 @@
+# Review-3 #46: time-step sensitivity and optional 30 September low-sun stress.
+
+site: site.yaml
+
+canopy:
+  tt: 1250
+  density: 18
+  branch_len: 0.085
+  internode_len: 0.0425
+
+beam:
+  res: 288
+  extent_m: 1.8
+
+weighting: clearsky
+
+sweep:
+  - {date: "2024-07-30", step_min: 5}
+  - {date: "2024-07-30", step_min: 15}
+  - {date: "2024-07-30", step_min: 30}
+  - {date: "2024-09-30", step_min: 15}
+
+reference_res: [1024]
+
+cases:
+  - {id: d0_t15,  defoliation: 0.0, topping_node: 15}
+  - {id: d60_t15, defoliation: 0.6, topping_node: 15}

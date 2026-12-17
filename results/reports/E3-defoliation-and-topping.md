@@ -1,6 +1,6 @@
 # Experiment report — E3: Defoliation and topping
 
-*Paper:* §4.4, Fig. 6, Table IV.  
+*Paper:* §4.4, Table III.  
 *Data:* [`results/e3/e3.json`](../e3/e3.json).
 
 > Review-copy report. Tables are rounded from the JSON file above; the JSON is
@@ -61,4 +61,4 @@ python -m clb e3 --config configs/e3_management.yaml --out results/e3/e3.json
 ```
 
 - [`results/e3/e3.json`](../e3/e3.json)
-- [`docs/figs/fig_manage.pdf`](../../docs/figs/fig_manage.pdf) (paper Fig. 6)
+- [`docs/figs/fig_manage.pdf`](../../docs/figs/fig_manage.pdf) (additional visual; not a main-paper figure)

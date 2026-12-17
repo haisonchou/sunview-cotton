@@ -1,0 +1,24 @@
+# Review-4 #63: late-season low-sun paired-defoliation robustness (30 September).
+
+site: site.yaml
+
+canopy:
+  tt: 1250
+  density: 18
+  branch_len: 0.085
+  internode_len: 0.0425
+
+beam:
+  res: 288
+  extent_m: 1.8
+
+date: "2024-09-30"
+step_min: 15
+weighting: clearsky
+
+resolutions: [288]
+reference_res: [1024, 2048]
+
+cases:
+  - {id: d0_t15,  defoliation: 0.0, topping_node: 15}
+  - {id: d60_t15, defoliation: 0.6, topping_node: 15}

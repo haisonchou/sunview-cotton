@@ -1,6 +1,6 @@
 # Experiment report — E8: Season integration
 
-*Paper:* §4.3, Fig. 5.  
+*Paper:* §4.3, Fig. 6.  
 *Data:* [`results/e8/e8.json`](../e8/e8.json), [`results/e8/sens.json`](../e8/sens.json).
 
 > Review-copy report. Tables are rounded from the JSON files above; the JSON is
@@ -70,4 +70,4 @@ not redistributed; its checksum and provenance are in
 
 - [`results/e8/e8.json`](../e8/e8.json)
 - [`results/e8/sens.json`](../e8/sens.json)
-- [`docs/figs/fig_season_curve.pdf`](../../docs/figs/fig_season_curve.pdf) (paper Fig. 5)
+- [`docs/figs/fig_season_curve.pdf`](../../docs/figs/fig_season_curve.pdf) (paper Fig. 6)

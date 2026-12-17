@@ -1,0 +1,401 @@
+{
+ "schema": 1,
+ "experiment": "daily_sens",
+ "package_version": "0.1.0",
+ "created_utc": "2026-12-16T14:55:35Z",
+ "git": "1b9b85d",
+ "config": "configs/daily_sensitivity.yaml",
+ "config_sha": "0c16c09b79d8408e",
+ "python": "3.12.7",
+ "numpy": "1.26.4",
+ "site": {
+  "name": "changji",
+  "lat": 44.2,
+  "lon": 87.3,
+  "tz": 8.0,
+  "row_bearing_deg": 90.0
+ },
+ "tt": 1250.0,
+ "beam": {
+  "res": 288,
+  "extent_m": 1.8
+ },
+ "canopy": {
+  "density": 18,
+  "topping_node": 15,
+  "defoliation": 0.0,
+  "seed": 0,
+  "n_rows": 2,
+  "n_per_row": 7,
+  "branch_len": 0.085,
+  "internode_len": 0.0425,
+  "leaf_len": 0.12
+ },
+ "cases": [],
+ "rows": [
+  {
+   "case": "d0_t15_2024-07-30_5",
+   "case_id": "d0_t15",
+   "date": "2024-07-30",
+   "step_min": 5.0,
+   "n_suns": 167,
+   "wape": 0.004,
+   "total_ratio": 1.0,
+   "median_rel": 0.0064,
+   "p95_rel": 0.0549,
+   "boll_lowvis_decile_n": 21,
+   "boll_lowvis_decile_zero_miss_rate": 0.0476,
+   "boll_lowvis_decile_half_miss_rate": 0.0476,
+   "ref_daily_total_m2h": 4.8538,
+   "raster_daily_total_m2h": 4.8538,
+   "scene_build_s": 0.2519,
+   "reference_wall_s": 39.1575
+  },
+  {
+   "case": "d60_t15_2024-07-30_5",
+   "case_id": "d60_t15",
+   "date": "2024-07-30",
+   "step_min": 5.0,
+   "n_suns": 167,
+   "wape": 0.0044,
+   "total_ratio": 0.9994,
+   "median_rel": 0.0086,
+   "p95_rel": 0.0553,
+   "boll_lowvis_decile_n": 21,
+   "boll_lowvis_decile_zero_miss_rate": 0.0476,
+   "boll_lowvis_decile_half_miss_rate": 0.0476,
+   "ref_daily_total_m2h": 4.0491,
+   "raster_daily_total_m2h": 4.0515,
+   "scene_build_s": 0.2255,
+   "reference_wall_s": 35.139
+  },
+  {
+   "case": "d0_t15_2024-07-30_15",
+   "case_id": "d0_t15",
+   "date": "2024-07-30",
+   "step_min": 15.0,
+   "n_suns": 55,
+   "wape": 0.0068,
+   "total_ratio": 1.0,
+   "median_rel": 0.0103,
+   "p95_rel": 0.112,
+   "boll_lowvis_decile_n": 21,
+   "boll_lowvis_decile_zero_miss_rate": 0.0476,
+   "boll_lowvis_decile_half_miss_rate": 0.0476,
+   "ref_daily_total_m2h": 4.8444,
+   "raster_daily_total_m2h": 4.8443,
+   "scene_build_s": 0.2372,
+   "reference_wall_s": 15.1566
+  },
+  {
+   "case": "d60_t15_2024-07-30_15",
+   "case_id": "d60_t15",
+   "date": "2024-07-30",
+   "step_min": 15.0,
+   "n_suns": 55,
+   "wape": 0.0071,
+   "total_ratio": 0.9999,
+   "median_rel": 0.0113,
+   "p95_rel": 0.108,
+   "boll_lowvis_decile_n": 21,
+   "boll_lowvis_decile_zero_miss_rate": 0.0476,
+   "boll_lowvis_decile_half_miss_rate": 0.0476,
+   "ref_daily_total_m2h": 4.0415,
+   "raster_daily_total_m2h": 4.042,
+   "scene_build_s": 0.2221,
+   "reference_wall_s": 13.1103
+  },
+  {
+   "case": "d0_t15_2024-07-30_30",
+   "case_id": "d0_t15",
+   "date": "2024-07-30",
+   "step_min": 30.0,
+   "n_suns": 28,
+   "wape": 0.0094,
+   "total_ratio": 1.0001,
+   "median_rel": 0.0164,
+   "p95_rel": 0.1509,
+   "boll_lowvis_decile_n": 21,
+   "boll_lowvis_decile_zero_miss_rate": 0.0476,
+   "boll_lowvis_decile_half_miss_rate": 0.0476,
+   "ref_daily_total_m2h": 4.8621,
+   "raster_daily_total_m2h": 4.8618,
+   "scene_build_s": 0.268,
+   "reference_wall_s": 8.2812
+  },
+  {
+   "case": "d60_t15_2024-07-30_30",
+   "case_id": "d60_t15",
+   "date": "2024-07-30",
+   "step_min": 30.0,
+   "n_suns": 28,
+   "wape": 0.0102,
+   "total_ratio": 0.9996,
+   "median_rel": 0.0198,
+   "p95_rel": 0.1581,
+   "boll_lowvis_decile_n": 21,
+   "boll_lowvis_decile_zero_miss_rate": 0.0476,
+   "boll_lowvis_decile_half_miss_rate": 0.0476,
+   "ref_daily_total_m2h": 4.0557,
+   "raster_daily_total_m2h": 4.0572,
+   "scene_build_s": 0.2302,
+   "reference_wall_s": 7.1749
+  },
+  {
+   "case": "d0_t15_2024-09-30_15",
+   "case_id": "d0_t15",
+   "date": "2024-09-30",
+   "step_min": 15.0,
+   "n_suns": 45,
+   "wape": 0.0086,
+   "total_ratio": 1.0,
+   "median_rel": 0.0123,
+   "p95_rel": 0.119,
+   "boll_lowvis_decile_n": 21,
+   "boll_lowvis_decile_zero_miss_rate": 0.0476,
+   "boll_lowvis_decile_half_miss_rate": 0.0476,
+   "ref_daily_total_m2h": 3.4921,
+   "raster_daily_total_m2h": 3.4919,
+   "scene_build_s": 0.2407,
+   "reference_wall_s": 11.9701
+  },
+  {
+   "case": "d60_t15_2024-09-30_15",
+   "case_id": "d60_t15",
+   "date": "2024-09-30",
+   "step_min": 15.0,
+   "n_suns": 45,
+   "wape": 0.01,
+   "total_ratio": 1.0002,
+   "median_rel": 0.0163,
+   "p95_rel": 0.111,
+   "boll_lowvis_decile_n": 21,
+   "boll_lowvis_decile_zero_miss_rate": 0.0,
+   "boll_lowvis_decile_half_miss_rate": 0.0,
+   "ref_daily_total_m2h": 2.6229,
+   "raster_daily_total_m2h": 2.6224,
+   "scene_build_s": 0.215,
+   "reference_wall_s": 10.4123
+  }
+ ],
+ "hardware": {
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 191 Stepping 2, GenuineIntel",
+  "cpu_count": 16,
+  "gpus": [
+   "NVIDIA GeForce RTX 4060 Ti"
+  ],
+  "blender": "Blender 5.3.1"
+ },
+ "sweep": [
+  {
+   "date": "2024-07-30",
+   "step_min": 5.0,
+   "sun_path": {
+    "n": 167,
+    "max_elev": 64.24,
+    "daylight_h": 13.92,
+    "first_hour": 7.3333,
+    "last_hour": 21.1667
+   },
+   "cases": [
+    {
+     "case": "d0_t15_2024-07-30_5",
+     "case_id": "d0_t15",
+     "date": "2024-07-30",
+     "step_min": 5.0,
+     "n_suns": 167,
+     "wape": 0.004,
+     "total_ratio": 1.0,
+     "median_rel": 0.0064,
+     "p95_rel": 0.0549,
+     "boll_lowvis_decile_n": 21,
+     "boll_lowvis_decile_zero_miss_rate": 0.0476,
+     "boll_lowvis_decile_half_miss_rate": 0.0476,
+     "ref_daily_total_m2h": 4.8538,
+     "raster_daily_total_m2h": 4.8538,
+     "scene_build_s": 0.2519,
+     "reference_wall_s": 39.1575
+    },
+    {
+     "case": "d60_t15_2024-07-30_5",
+     "case_id": "d60_t15",
+     "date": "2024-07-30",
+     "step_min": 5.0,
+     "n_suns": 167,
+     "wape": 0.0044,
+     "total_ratio": 0.9994,
+     "median_rel": 0.0086,
+     "p95_rel": 0.0553,
+     "boll_lowvis_decile_n": 21,
+     "boll_lowvis_decile_zero_miss_rate": 0.0476,
+     "boll_lowvis_decile_half_miss_rate": 0.0476,
+     "ref_daily_total_m2h": 4.0491,
+     "raster_daily_total_m2h": 4.0515,
+     "scene_build_s": 0.2255,
+     "reference_wall_s": 35.139
+    }
+   ]
+  },
+  {
+   "date": "2024-07-30",
+   "step_min": 15.0,
+   "sun_path": {
+    "n": 55,
+    "max_elev": 64.24,
+    "daylight_h": 13.75,
+    "first_hour": 7.5,
+    "last_hour": 21.0
+   },
+   "cases": [
+    {
+     "case": "d0_t15_2024-07-30_15",
+     "case_id": "d0_t15",
+     "date": "2024-07-30",
+     "step_min": 15.0,
+     "n_suns": 55,
+     "wape": 0.0068,
+     "total_ratio": 1.0,
+     "median_rel": 0.0103,
+     "p95_rel": 0.112,
+     "boll_lowvis_decile_n": 21,
+     "boll_lowvis_decile_zero_miss_rate": 0.0476,
+     "boll_lowvis_decile_half_miss_rate": 0.0476,
+     "ref_daily_total_m2h": 4.8444,
+     "raster_daily_total_m2h": 4.8443,
+     "scene_build_s": 0.2372,
+     "reference_wall_s": 15.1566
+    },
+    {
+     "case": "d60_t15_2024-07-30_15",
+     "case_id": "d60_t15",
+     "date": "2024-07-30",
+     "step_min": 15.0,
+     "n_suns": 55,
+     "wape": 0.0071,
+     "total_ratio": 0.9999,
+     "median_rel": 0.0113,
+     "p95_rel": 0.108,
+     "boll_lowvis_decile_n": 21,
+     "boll_lowvis_decile_zero_miss_rate": 0.0476,
+     "boll_lowvis_decile_half_miss_rate": 0.0476,
+     "ref_daily_total_m2h": 4.0415,
+     "raster_daily_total_m2h": 4.042,
+     "scene_build_s": 0.2221,
+     "reference_wall_s": 13.1103
+    }
+   ]
+  },
+  {
+   "date": "2024-07-30",
+   "step_min": 30.0,
+   "sun_path": {
+    "n": 28,
+    "max_elev": 64.11,
+    "daylight_h": 14.0,
+    "first_hour": 7.5,
+    "last_hour": 21.0
+   },
+   "cases": [
+    {
+     "case": "d0_t15_2024-07-30_30",
+     "case_id": "d0_t15",
+     "date": "2024-07-30",
+     "step_min": 30.0,
+     "n_suns": 28,
+     "wape": 0.0094,
+     "total_ratio": 1.0001,
+     "median_rel": 0.0164,
+     "p95_rel": 0.1509,
+     "boll_lowvis_decile_n": 21,
+     "boll_lowvis_decile_zero_miss_rate": 0.0476,
+     "boll_lowvis_decile_half_miss_rate": 0.0476,
+     "ref_daily_total_m2h": 4.8621,
+     "raster_daily_total_m2h": 4.8618,
+     "scene_build_s": 0.268,
+     "reference_wall_s": 8.2812
+    },
+    {
+     "case": "d60_t15_2024-07-30_30",
+     "case_id": "d60_t15",
+     "date": "2024-07-30",
+     "step_min": 30.0,
+     "n_suns": 28,
+     "wape": 0.0102,
+     "total_ratio": 0.9996,
+     "median_rel": 0.0198,
+     "p95_rel": 0.1581,
+     "boll_lowvis_decile_n": 21,
+     "boll_lowvis_decile_zero_miss_rate": 0.0476,
+     "boll_lowvis_decile_half_miss_rate": 0.0476,
+     "ref_daily_total_m2h": 4.0557,
+     "raster_daily_total_m2h": 4.0572,
+     "scene_build_s": 0.2302,
+     "reference_wall_s": 7.1749
+    }
+   ]
+  },
+  {
+   "date": "2024-09-30",
+   "step_min": 15.0,
+   "sun_path": {
+    "n": 45,
+    "max_elev": 42.9,
+    "daylight_h": 11.25,
+    "first_hour": 8.5,
+    "last_hour": 19.5
+   },
+   "cases": [
+    {
+     "case": "d0_t15_2024-09-30_15",
+     "case_id": "d0_t15",
+     "date": "2024-09-30",
+     "step_min": 15.0,
+     "n_suns": 45,
+     "wape": 0.0086,
+     "total_ratio": 1.0,
+     "median_rel": 0.0123,
+     "p95_rel": 0.119,
+     "boll_lowvis_decile_n": 21,
+     "boll_lowvis_decile_zero_miss_rate": 0.0476,
+     "boll_lowvis_decile_half_miss_rate": 0.0476,
+     "ref_daily_total_m2h": 3.4921,
+     "raster_daily_total_m2h": 3.4919,
+     "scene_build_s": 0.2407,
+     "reference_wall_s": 11.9701
+    },
+    {
+     "case": "d60_t15_2024-09-30_15",
+     "case_id": "d60_t15",
+     "date": "2024-09-30",
+     "step_min": 15.0,
+     "n_suns": 45,
+     "wape": 0.01,
+     "total_ratio": 1.0002,
+     "median_rel": 0.0163,
+     "p95_rel": 0.111,
+     "boll_lowvis_decile_n": 21,
+     "boll_lowvis_decile_zero_miss_rate": 0.0,
+     "boll_lowvis_decile_half_miss_rate": 0.0,
+     "ref_daily_total_m2h": 2.6229,
+     "raster_daily_total_m2h": 2.6224,
+     "scene_build_s": 0.215,
+     "reference_wall_s": 10.4123
+    }
+   ]
+  }
+ ],
+ "summary": {
+  "n_sweep_cases": 8,
+  "dates": [
+   "2024-07-30",
+   "2024-09-30"
+  ],
+  "steps_min": [
+   5.0,
+   15.0,
+   30.0
+  ],
+  "max_wape": 0.0102
+ }
+}

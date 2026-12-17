@@ -1,0 +1,26 @@
+# Daily-integral benchmark (review-3 R1): full 30 July sun path, two canopies.
+# Reuses the E3 geometry and rescales only the raster resolution.
+
+site: site.yaml
+
+canopy:
+  tt: 1250
+  density: 18
+  branch_len: 0.085
+  internode_len: 0.0425
+
+beam:
+  # E3's production framing; the E3 viewport audit shows a positive margin.
+  res: 288
+  extent_m: 1.8
+
+date: "2024-07-30"
+step_min: 15
+weighting: clearsky
+
+resolutions: [128, 192, 256, 288, 384, 512]
+reference_res: [1024, 2048]
+
+cases:
+  - {id: d0_t15,  defoliation: 0.0, topping_node: 15}
+  - {id: d60_t15, defoliation: 0.6, topping_node: 15}

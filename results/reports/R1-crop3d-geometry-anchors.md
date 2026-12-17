@@ -1,6 +1,6 @@
 # Experiment report — R1 (E6): Real-scan geometry anchors
 
-*Paper:* §4.5, Fig. 7.  
+*Paper:* §4.5, Supplementary Fig. S4.  
 *Data:* [`results/scans/profiles.json`](../scans/profiles.json),
 [`results/scans/pada.json`](../scans/pada.json).
 
@@ -66,5 +66,5 @@ summaries.
 
 - [`results/scans/profiles.json`](../scans/profiles.json)
 - [`results/scans/pada.json`](../scans/pada.json)
-- [`docs/figs/fig_real_twin.pdf`](../../docs/figs/fig_real_twin.pdf) (paper Fig. 7)
+- [`docs/figs/fig_real_twin.pdf`](../../docs/figs/fig_real_twin.pdf) (Supplementary Fig. S4)
 - [`docs/DATA_SOURCES.md`](../../docs/DATA_SOURCES.md)

@@ -21,6 +21,7 @@ import json
 import math
 import os
 import sys
+import time
 
 import bpy
 from mathutils import Matrix, Vector
@@ -32,8 +33,14 @@ def parse_args():
     ap = argparse.ArgumentParser()
     ap.add_argument("--scene", required=True)
     ap.add_argument("--out", required=True)
-    ap.add_argument("--sun", type=float, required=True)
-    ap.add_argument("--azimuth", type=float, required=True)
+    ap.add_argument("--sun", type=float, default=None,
+                    help="single solar elevation (degrees); ignored when --suns is given")
+    ap.add_argument("--suns", default=None,
+                    help="comma-separated solar elevations for one-process batch rendering")
+    ap.add_argument("--poses", default=None,
+                    help="comma-separated elev:az pairs for a full sun path; overrides --sun/--suns")
+    ap.add_argument("--azimuth", type=float, default=None,
+                    help="fixed azimuth for --sun/--suns")
     ap.add_argument("--res", type=int, default=512)
     ap.add_argument("--extent", type=float, default=1.6, help="ortho width, metres")
     ap.add_argument("--centre-z", type=float, default=None)
@@ -82,9 +89,7 @@ def main():
         m.node_tree.nodes["Emission"].inputs["Color"].default_value = index_colour(idx)
         ob.data.materials.append(m)
 
-    # ortho camera looking from the sun
-    e, a = math.radians(args.sun), math.radians(args.azimuth)
-    direction = Vector((math.cos(e) * math.sin(a), math.cos(e) * math.cos(a), math.sin(e)))
+    # ortho camera looking from the sun; the camera is reused for a batch
     height = meta.get("height", 0.8)
     centre = Vector((0.0, 0.0, args.centre_z if args.centre_z is not None else height * 0.5))
     cam_data = bpy.data.cameras.new("Cam")
@@ -94,9 +99,7 @@ def main():
     cam_data.clip_end = 100.0
     cam = bpy.data.objects.new("Cam", cam_data)
     bpy.context.collection.objects.link(cam)
-    cam.location = centre + 10.0 * direction
     cam.rotation_mode = "QUATERNION"
-    cam.rotation_quaternion = (-direction).to_track_quat("-Z", "Y")
     bpy.context.scene.camera = cam
 
     sc = bpy.context.scene
@@ -119,17 +122,60 @@ def main():
     sc.render.image_settings.view_settings.exposure = 0.0
     sc.render.image_settings.view_settings.gamma = 1.0
 
-    tag = f"id_s{args.sun:04.1f}_a{args.azimuth:05.1f}"
-    sc.render.filepath = os.path.join(args.out, tag + ".png")
-    bpy.ops.render.render(write_still=True)
+    if args.poses:
+        pairs = []
+        for item in args.poses.split(","):
+            elev, az = item.split(":")
+            pairs.append((float(elev), float(az)))
+    elif args.suns:
+        if args.azimuth is None:
+            raise SystemExit("--suns needs --azimuth")
+        pairs = [(float(x), float(args.azimuth))
+                 for x in args.suns.split(",") if x.strip()]
+    elif args.sun is not None:
+        if args.azimuth is None:
+            raise SystemExit("--sun needs --azimuth")
+        pairs = [(float(args.sun), float(args.azimuth))]
+    else:
+        raise SystemExit("give --sun, --suns or --poses")
 
-    sidecar = dict(sun=args.sun, azimuth=args.azimuth, res=args.res,
-                   extent_m=args.extent, centre_z=float(centre.z),
-                   encoding="index = 256*R + G", n_organs=n,
-                   file=os.path.basename(sc.render.filepath))
-    with open(os.path.join(args.out, tag + ".json"), "w", encoding="utf-8") as fh:
-        json.dump(sidecar, fh, indent=1)
-    print(f"[id] {sc.render.filepath}  ({n} organs, extent {args.extent} m)")
+    batch_t0 = time.perf_counter()
+    timing = []
+    for sun, az in pairs:
+        e, a = math.radians(sun), math.radians(az)
+        direction = Vector((math.cos(e) * math.sin(a), math.cos(e) * math.cos(a), math.sin(e)))
+        cam.location = centre + 10.0 * direction
+        cam.rotation_quaternion = (-direction).to_track_quat("-Z", "Y")
+
+        tag = f"id_s{sun:04.1f}_a{az:05.1f}"
+        sc.render.filepath = os.path.join(args.out, tag + ".png")
+        t0 = time.perf_counter()
+        bpy.ops.render.render(write_still=True)
+        render_s = time.perf_counter() - t0
+
+        sidecar = dict(sun=float(sun), azimuth=az, res=args.res,
+                       extent_m=args.extent, centre_z=float(centre.z),
+                       encoding="index = 256*R + G", n_organs=n,
+                       render_s=round(render_s, 6),
+                       file=os.path.basename(sc.render.filepath))
+        with open(os.path.join(args.out, tag + ".json"), "w", encoding="utf-8") as fh:
+            json.dump(sidecar, fh, indent=1)
+        timing.append({"sun": float(sun), "azimuth": float(az),
+                       "render_s": round(render_s, 6)})
+        print(f"[id] {sc.render.filepath}  ({n} organs, extent {args.extent} m, "
+              f"{render_s:.3f}s)")
+
+    if len(pairs) > 1:
+        timing_path = os.path.join(args.out, "timing.json")
+        with open(timing_path, "w", encoding="utf-8") as fh:
+            json.dump({"res": args.res, "extent_m": args.extent,
+                       "n_poses": len(pairs),
+                       "per_pose": timing,
+                       "render_total_s": round(sum(t["render_s"] for t in timing), 6),
+                       "batch_loop_wall_s": round(time.perf_counter() - batch_t0, 6),
+                       "note": "batch_loop_wall_s starts after scene import/material setup; "
+                               "external wall time also includes Blender startup and scene load"},
+                      fh, indent=1)
 
 
 if __name__ == "__main__":

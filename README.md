@@ -20,6 +20,8 @@ solar positions of the day (leaves shown at 35% opacity). Brighter means more di
 - **Validated against a ray-traced visibility reference.** Across 12 canopy–sun configurations, the
   ratio of ray-traced to rasterized total visible area spans 0.9998–1.0006, the largest area-weighted
   error (WAPE) is 2.1%, and the minimum rank correlation is 0.997 (`results/e5/e5.json`, Sec. 4.1).
+  For the full 30 July day, the daily-integral WAPE against a 1024-px reference was 0.68–0.71% at
+  288 px (`results/daily/daily.json`, Fig. 3).
 - **The height band with the highest projected-area ratio moves down as the sun lowers.** At 69°
   solar elevation the top band's beam-visible projected-area ratio is 65.8% versus 3.2% at the
   bottom; at 15° they are 32.7% and 21.8% (a 20.3× → 1.5× band ratio). The peak band moves from
@@ -32,7 +34,12 @@ solar positions of the day (leaves shown at 35% opacity). Brighter means more di
 - **Canopy total and per-boll exposure can move in opposite directions.** Removing 60% of leaf organs
   (oldest first) on 30 July 2024 reduces total canopy interception by 16.6% (4.84 → 4.04 m²·h) while
   increasing exposure per unit leaf area by 57.1% and per unit boll area by 14.1% (0.691 → 0.789 h)
-  (`results/e3/e3.json`, Sec. 4.4).
+  (`results/e3/e3.json`, Sec. 4.4). The intact and defoliated canopies contain the same 210 bolls and
+  the same total boll surface area; the median paired absolute gain is 0.0153 h per unit boll area
+  (P25 0.0000, P75 0.1352 h), 114 of 210 bolls have a resolved positive gain (54.3%), and the top
+  decile contributes 42.2% of the positive gain (`results/paired/paired.json`, Table III). On
+  30 September the same direction and a comparable resolved fraction (57.6%) persist
+  (`results/robustness/paired_2024-09-30.json`).
 - **Architecture class does not determine boll exposure.** The 27 modeled canopies occupy 8 of the 9
   PADA regions; the range of regional mean boll exposure is 0.20 h, while the largest range *within* a
   single region is 0.26 h (median 0.12 h) (`results/e4/e4.json`, Sec. 4.5).
@@ -45,6 +52,9 @@ of the defoliation effect unchanged while absolute season totals increased (`res
 diffuse sky (assumed diffuse fraction 20% of global horizontal irradiance) contributes 25% of modeled
 exposure summed over all organs (23% for bolls) and changes the top/bottom exposure ratio from 8.7× to 5.4× (`results/e7/e7.json`);
 rasterization accuracy improves from WAPE 62.5% at 64 px to 1.5% at 512 px (`results/e9/e9.json`).
+A batch comparison that separates Blender startup/scene loading from per-direction rendering found no
+stable raster speed advantage; the daily benchmark points and repeat ranges are in
+`results/daily/daily.json`.
 
 ## Visual highlights
 
@@ -56,7 +66,7 @@ bolls inside the canopy. This is an additional rendering of the twin, not a numb
 
 ![Beam-visible projected area at four solar elevations](docs/figs/fig_flip_film.png)
 
-*Fig. 3 — Sun-angle sweep. Beam-visible projected area per unit organ area at 69°, 45°, 29° and 15°
+*Fig. 4 — Sun-angle sweep. Beam-visible projected area per unit organ area at 69°, 45°, 29° and 15°
 solar elevation (single-sun values, not daily exposure; bolls are hidden in the display only). The
 brightest band moves from 0.7–0.8 m to 0.1–0.2 m; the top band falls from 65.8% to 32.7% while the
 bottom band rises from 3.2% to 21.8%.*
@@ -64,12 +74,12 @@ bottom band rises from 3.2% to 21.8%.*
 | | |
 |:--:|:--:|
 | ![Real cotton scan next to the calibrated twin](docs/figs/fig_real_twin.png) | ![Daily boll exposure through the season](docs/figs/fig_season_curve.png) |
-| **Fig. 7 — Real scan vs twin.** (a) one of the Crops3D cotton scans; (b) the calibrated twin with the same camera, sun, sky and scale (bar: 0.5 m). | **Fig. 5 — Season, day by day.** Daily boll exposure as the canopy grows in thermal time. Removing 60% of leaves on 15 August or 1 September lifts the curve; the lift decays. |
+| **Supplementary Fig. S4 — Real scan vs twin.** (a) one of the Crops3D cotton scans; (b) the calibrated twin with the same camera, sun, sky and scale (bar: 0.5 m). | **Fig. 6 — Season, day by day.** Daily boll exposure as the canopy grows in thermal time. Removing 60% of leaves on 15 August or 1 September lifts the curve; the lift decays. |
 | ![Defoliation and topping scenarios](docs/figs/fig_manage.png) | ![PADA architecture classes against boll exposure](docs/figs/fig_pada.png) |
-| **Fig. 6 — Management.** Nine defoliation × topping cases plotted as exposure per unit leaf area against exposure per unit boll area. The canopy total is not drawn; it falls. | **Fig. 8 — Architecture vs light.** 27 canopies in the PADA plane, with the real Crops3D scans in gray; right: regional means and within-region ranges. The within-region spread can exceed the between-region spread. |
+| **Additional visual — Management grid** (not a main-paper figure). Nine defoliation × topping cases plotted as exposure per unit leaf area against exposure per unit boll area. | **Supplementary Fig. S5 — Architecture vs light.** 27 canopies in the PADA plane, with the real Crops3D scans in gray; right: regional means and within-region ranges. The within-region spread can exceed the between-region spread. |
 
-All eight paper figures, including the pipeline (Fig. 2) and the seasonal summary (Fig. 4), are in
-[`docs/figs/`](docs/figs/).
+All main-paper figures (Figs. 1–6, including the pipeline and seasonal summary) and the supplementary
+figures are in [`docs/figs/`](docs/figs/).
 
 ## Where to look first
 
@@ -86,21 +96,28 @@ All eight paper figures, including the pipeline (Fig. 2) and the seasonal summar
 
 Each experiment has a report in [`results/reports/`](results/reports/) and
 machine-readable result files under [`results/`](results/). The reports summarize the JSON files; the
-JSON files remain authoritative. E1–E3 can be rerun with the included `clb` package; the other
-experiments are provided as artifacts (see [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md)).
+JSON files remain authoritative. E1–E3 can be rerun with the included `clb` package; E5, E9, the
+daily benchmark, paired analysis and viewport audit can be rerun with the public drivers under
+`tools/` (Blender 5.3 is needed for the ray-traced reference). E4, the calibration and the scan
+statistics are provided as artifacts (see [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md)).
 
 | ID | What it tests | Headline result | Report | Result data |
 |---|---|---|---|---|
 | Calibration | Crown width against field row closure | `branch_len` 0.085 → half-width 0.334 m, closure 0.88; scan r95 0.321 m | [report](results/reports/00-crown-width-calibration.md) | [`width.json`](results/calib/width.json) |
 | E1 | Vertical peak band versus solar elevation | Peak band moves from 0.7–0.8 to 0.1–0.2 m; top/bottom 20.3× → 1.5× | [report](results/reports/E1-vertical-peak-band.md) | [`e1.json`](results/e1/e1.json) |
 | E2 | Seasonal change and low-sun share | Leaf exposure 1.136 → 0.770 h; low-sun share 21.9% → 32.3% | [report](results/reports/E2-season-and-low-sun.md) | [`e2.json`](results/e2/e2.json) |
-| E3 | Defoliation and topping | 60% defoliation: canopy total −16.6%, per-leaf +57.1%, per-boll +14.1% | [report](results/reports/E3-defoliation-and-topping.md) | [`e3.json`](results/e3/e3.json) |
+| E3 | Defoliation and topping | 60% defoliation: canopy total −16.6%, per-leaf +57.1%, per-boll +14.1%; median paired absolute gain 0.0153 h | [report](results/reports/E3-defoliation-and-topping.md) | [`e3.json`](results/e3/e3.json) |
 | E4 | Do PADA architecture classes constrain light? | 8 of 9 regions; within-region spread up to 0.26 h versus between-region 0.20 h | [report](results/reports/E4-pada-architecture-classes.md) | [`e4.json`](results/e4/e4.json), [`spread.json`](results/e4/spread.json) |
 | E5 | Rasterizer versus ray-traced visibility | Total-area ratio 0.9998–1.0006; WAPE ≤ 2.1%; Spearman ≥ 0.997 | [report](results/reports/E5-cycles-validation.md) | [`e5.json`](results/e5/e5.json) |
 | E6 | Real scans and image-scale anchors | Crown r95 0.321 versus 0.334 m; visible lint 0.69× the modeled open boll | [R1](results/reports/R1-crop3d-geometry-anchors.md), [R2](results/reports/R2-image-scale-anchor.md) | [`profiles.json`](results/scans/profiles.json), [`pada.json`](results/scans/pada.json), [`image_scale.json`](results/scans/image_scale.json), [`blobs.json`](results/scans/blobs.json) |
 | E7 | Diffuse-sky contribution | Base: 23.1% of boll exposure from diffuse (25.0% all organs); bottom band +100% | [report](results/reports/E7-diffuse-sky.md) | [`e7.json`](results/e7/e7.json) |
 | E8 | Day-by-day season and early defoliation | 22.7% of season boll exposure below 30°; 19.5% in the last 30 days; early defoliation +6.6%/+4.3% | [report](results/reports/E8-season-integration.md) | [`e8.json`](results/e8/e8.json), [`sens.json`](results/e8/sens.json) |
 | E9 | Raster speed–accuracy | WAPE 62.5% → 1.5% from 64 → 512 px; mean raster time 0.076 → 0.589 s | [report](results/reports/E9-raster-speed-accuracy.md) | [`e9.json`](results/e9/e9.json) |
+| Daily | Full-day raster versus Cycles reference | Daily WAPE 0.68–0.71% at 288 px; no stable batch speed advantage | [report](results/reports/DAILY-daily-integral-benchmark.md) | [`daily.json`](results/daily/daily.json) |
+| Paired | Per-boll defoliation gain | 210 identical bolls; median absolute gain 0.0153 h; 114/210 resolved positive; top decile 42.2% of gain | [report](results/reports/PAIRED-paired-defoliation.md) | [`paired.json`](results/paired/paired.json) |
+| Robustness | 30 September paired robustness | 121/210 resolved positive; top decile 61.4% of gain | [report](results/reports/ROBUSTNESS-0930-paired.md) | [`paired_2024-09-30.json`](results/robustness/paired_2024-09-30.json) |
+| Viewport | Full-day projection framing | No clipping; minimum margin 0.061 m | [report](results/reports/VIEWPORT-viewport-margin.md) | [`viewport.json`](results/viewport/viewport.json) |
+| Sens | Time-step and 30 September stress | Daily WAPE 0.40–1.02% across steps/dates | [report](results/reports/DAILY-SENS-time-step-low-sun.md) | [`sensitivity.json`](results/daily_sens/sensitivity.json) |
 | V2 | 512-px sensitivity check | Directions preserved; absolute E8 season total +6.3% | [report](results/reports/V2-resolution-sensitivity.md) | [`sensitivity.json`](results/v2/sensitivity.json) |
 
 E6 is the scan-and-image geometry check; its two reports are R1 and R2.
@@ -110,11 +127,12 @@ E6 is the scan-and-image geometry check; its two reports are R1 and R2.
 ```
 .
 ├── clb/                      core Python package: geometry, rasterizer, solar path, budget, weather
-├── configs/                  YAML inputs for E1–E5 and the site definition
+├── configs/                  YAML inputs for E1–E5, the daily benchmark and the sensitivity sweep
+├── tools/                    public drivers: E5/E9, daily benchmark, paired analysis, viewport, figures
 ├── groimp/                   GroIMP RGG growth rules (Model.rgg, parameters.rgg)
 ├── blender/                  Blender 5.3 scenes: ID renders, dose renders, real-vs-twin
 ├── tests/                    pytest suite
-├── results/                  JSON results: E1–E9, calibration, scan summaries, v2 sensitivity
+├── results/                  JSON results: E1–E9, daily, paired, viewport, daily_sens, calibration, scans
 │   └── reports/              English experiment reports and index
 ├── docs/
 │   ├── figs/                 paper figures (PDF + PNG)
@@ -128,10 +146,10 @@ E6 is the scan-and-image geometry check; its two reports are R1 and R2.
 └── pyproject.toml
 ```
 
-This review copy includes the core Python package, the result/figure artifacts, and the
-English experiment reports in [`results/reports/`](results/reports/). The internal
-experiment-driver and figure-generation scripts (`tools/`) are not included, so E1–E3 can be rerun
-with the provided CLI while E4–E9 and the rendered figures are provided as result artifacts.
+This review copy includes the core Python package, the result/figure artifacts, the English
+experiment reports in [`results/reports/`](results/reports/), and the minimal public drivers under
+`tools/`. The remaining internal workflow scripts are not included; E4, the calibration and the scan
+statistics are provided as result artifacts.
 
 ## Quick start
 
@@ -149,9 +167,25 @@ python -m clb e2 --config configs/e2_season.yaml    --out results/e2/e2.json
 python -m clb e3 --config configs/e3_management.yaml --out results/e3/e3.json
 ```
 
-The experiment drivers for E4–E9, the calibration, the ray-traced reference runs and the
-figure-building scripts are internal and are not part of this review copy; their outputs are provided
-under `results/` and `docs/figs/`.
+With Blender 5.3 available (`blender` on PATH, or set `BLENDER=/path/to/blender`), the public
+drivers can rerun the ray-traced checks and the 30 July daily benchmark:
+
+```bash
+python tools/run_e5_validate.py
+python tools/run_e9_speed.py
+python tools/run_daily_benchmark.py
+python tools/analyze_paired.py
+python tools/make_paired_table.py
+python tools/run_daily_benchmark.py --config configs/daily_robustness_0930.yaml \
+  --out results/robustness/daily_2024-09-30.json --raster-repeat 1 --reference-repeat 1
+python tools/analyze_paired.py --daily results/robustness/daily_2024-09-30.json \
+  --out results/robustness/paired_2024-09-30.json --experiment paired_0930
+python tools/check_viewport.py
+python tools/make_figs.py
+```
+
+The remaining experiment drivers (E4, calibration and scan extraction) are internal and are not part
+of this review copy; their outputs are provided under `results/` and `docs/figs/`.
 [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md) states exactly what can be rerun here. Commands
 write to the canonical `results/` paths; copy the files first if you want to compare runs.
 
@@ -161,13 +195,14 @@ write to the canonical `results/` paths; copy the files first if you want to com
 |---|---|---|
 | Fig. 1 (appearance vs exposure), §3.3 | rendered from the twin | `docs/figs/fig_teaser.png` |
 | Fig. 2 (pipeline) | schematic | `docs/figs/fig_pipeline.png` |
-| Table I (experiment overview) | settings in `configs/` | — |
-| Fig. 3, Table II, §4.2 (E1) | `results/e1/e1.json` | `docs/figs/fig_flip_film.pdf` |
-| Fig. 4, Table III, §4.3 (E2) | `results/e2/e2.json` | `docs/figs/fig_season.pdf` |
-| Fig. 5, §4.3 (E8, day-by-day season) | `results/e8/e8.json`, `results/e8/sens.json` | `docs/figs/fig_season_curve.pdf` |
-| Fig. 6, Table IV, §4.4 (E3) | `results/e3/e3.json` | `docs/figs/fig_manage.pdf` |
-| Fig. 7, §4.5 (real scan vs twin) | `results/scans/*.json`, `results/calib/width.json` | `docs/figs/fig_real_twin.pdf` |
-| Fig. 8, §4.6 (PADA classes, E4) | `results/e4/e4.json`, `results/e4/spread.json` | `docs/figs/fig_pada.pdf` |
+| Table S1 (experiment overview) | settings in `configs/` | — |
+| Fig. 3, §4.1 (daily-integral benchmark) | `results/daily/daily.json` | `docs/figs/fig_daily.pdf` |
+| Fig. 4, Table I, §4.2 (E1) | `results/e1/e1.json` | `docs/figs/fig_flip_film.pdf` |
+| Fig. 5, Table II, §4.3 (E2) | `results/e2/e2.json` | `docs/figs/fig_season.pdf` |
+| Fig. 6, §4.3 (E8, day-by-day season) | `results/e8/e8.json`, `results/e8/sens.json` | `docs/figs/fig_season_curve.pdf` |
+| Table III, §4.4 (E3 paired defoliation) | `results/e3/e3.json`, `results/paired/paired.json` | — |
+| Supplementary Fig. S4, §4.5 (real scan vs twin) | `results/scans/*.json`, `results/calib/width.json` | `docs/figs/fig_real_twin.pdf` |
+| Supplementary Fig. S5, §4.6 (PADA classes, E4) | `results/e4/e4.json`, `results/e4/spread.json` | `docs/figs/fig_pada.pdf` |
 | §4.1 (E5, ray-traced reference) | `results/e5/e5.json` | — |
 | §5 (E7, diffuse sky) | `results/e7/e7.json` | — |
 | §4.1 (E9, resolution and runtime) | `results/e9/e9.json` | — |
@@ -198,15 +233,16 @@ in Sec. 5 of the paper.
   summary statistics are in `results/scans/`, `results/e4/` and `results/calib/`.
 - **2024 weather record (He et al., 2026, Scientific Data, doi:10.1038/s41597-026-08656-4):** not
   included; source, checksum and license notes are in `docs/DATA_SOURCES.md`.
-- The day-arc video and figures are provided as rendered artifacts; the internal figure/video drivers
-  are not included.
+- The figures are provided as rendered artifacts and can be rebuilt with `tools/make_figs.py`. The
+  day-arc video is provided as a rendered artifact; its internal driver is not included.
 
 ## Supplementary document
 
 The supplementary material is a **single PDF** (no code archive): measurement definitions and protocol,
-experimental settings, supplementary tables S1–S13, the extended accuracy and sensitivity analyses,
-and data provenance. The core library, result files, figures and English experiment reports are in
-this repository; internal driver and figure scripts are not.
+experimental settings, supplementary tables S1–S15, the extended accuracy and sensitivity analyses,
+and data provenance. The core library, result files, figures, English experiment reports and the
+minimal public drivers under `tools/` are in this repository; the remaining internal workflow drivers
+are not.
 
 ## Anonymity
 
@@ -217,7 +253,7 @@ files. Citation information will be added after acceptance.
 ## Quick review path
 
 1. Fig. 1 (top of this page) and Fig. 2 to see what is measured and how.
-2. Table II in the paper with `results/e1/e1.json`, and the E5 summary in `results/e5/e5.json`.
+2. Table I in the paper with `results/e1/e1.json`, and the E5 summary in `results/e5/e5.json`.
 3. `pip install -e ".[dev]"`, then `python -m clb selftest` and `python -m pytest -q`.
 4. `docs/RESULTS_GUIDE.md` to jump from any paper figure or table to its source result file and
    fields.

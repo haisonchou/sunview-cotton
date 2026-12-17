@@ -1,6 +1,6 @@
 # Experiment report — E1: The beam-visible peak band moves with solar elevation
 
-*Paper:* §4.2, Fig. 3, Table II.  
+*Paper:* §4.2, Fig. 4, Table I.  
 *Data:* [`results/e1/e1.json`](../e1/e1.json).
 
 > Review-copy report. Tables are rounded from the JSON file above; the JSON is
@@ -58,4 +58,4 @@ python -m clb e1 --config configs/e1_snapshot.yaml --out results/e1/e1.json
 ```
 
 - [`results/e1/e1.json`](../e1/e1.json)
-- [`docs/figs/fig_flip_film.pdf`](../../docs/figs/fig_flip_film.pdf) (paper Fig. 3)
+- [`docs/figs/fig_flip_film.pdf`](../../docs/figs/fig_flip_film.pdf) (paper Fig. 4)

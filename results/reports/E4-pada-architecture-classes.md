@@ -1,6 +1,6 @@
 # Experiment report — E4: PADA architecture classes and boll exposure
 
-*Paper:* §4.6, Fig. 8.  
+*Paper:* §4.6, Supplementary Fig. S5.  
 *Data:* [`results/e4/e4.json`](../e4/e4.json), [`results/e4/spread.json`](../e4/spread.json).
 
 > Review-copy report. Tables are rounded from the JSON files above; the JSON is
@@ -99,5 +99,5 @@ included.
 
 - [`results/e4/e4.json`](../e4/e4.json)
 - [`results/e4/spread.json`](../e4/spread.json)
-- [`docs/figs/fig_pada.pdf`](../../docs/figs/fig_pada.pdf) (paper Fig. 8)
+- [`docs/figs/fig_pada.pdf`](../../docs/figs/fig_pada.pdf) (Supplementary Fig. S5)
 - Data sources and licenses: [`docs/DATA_SOURCES.md`](../../docs/DATA_SOURCES.md)
