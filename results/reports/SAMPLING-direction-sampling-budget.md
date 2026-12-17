@@ -18,11 +18,14 @@ a direction-count curve.
 - Dates: 30 July 2024 (55 sun positions) and 30 September 2024 (45 sun positions),
   15-minute sun path, clear-sky weights, 288-px directional rasters.
 - Fixed direction rule: N=1 uses the direction nearest solar noon; N=3 is the
-  first/noon/last triple; other N use N evenly spaced path indices including the
-  first and last; paths are above 3° solar elevation.
+  first/noon/last triple; N=2 uses first and last; other N use evenly spaced path
+  indices, rounded to the nearest position with duplicates removed, including
+  the first and last; paths are above 3° solar elevation.
 - N set: 1, 2, 3, 5, 7, 9, 11, 15, 21, 31 and full day.
-- Ranking: accumulation of ΔD over the selected directions, top 21, ties by
-  ascending boll index. Score: same-day full-day 1024- and 2048-px references.
+- Each selected direction contributes ΔD_t = ΔA_t·I_t·Δt (m²·h, Δt=0.25 h).
+  Ranking: per-boll added interception ΔD, descending; top 21; ties by ascending
+  boll index. Coverage: selected positive reference gain divided by all positive
+  reference gain. Score: same-day full-day 1024- and 2048-px references.
 - Metrics: hits among the reference top 21 and coverage of the reference positive
   gain.
 

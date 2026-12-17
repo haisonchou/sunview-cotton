@@ -408,7 +408,7 @@ def fig_example_boll(example: dict):
         ax.axvline(example["noon_hour"], color=ps.GREY, ls=":", lw=0.8)
         third_hour = hours[len(hours) // 3 - 1]
         ax.axvspan(hours[0], third_hour, color=ps.GREY, alpha=0.10, lw=0)
-        ax.set_xlabel("local hour")
+        ax.set_xlabel("local hour (UTC+8)")
         ps.strip(ax)
         ps.ygrid(ax)
     axes[0].set_ylabel("visible-area difference $\\Delta A$ (m$^2$)")

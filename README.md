@@ -44,14 +44,15 @@ solar positions of the day (leaves shown at 35% opacity). Brighter means more di
   comparable resolved fraction (52.4%) persist (`results/robustness/paired_2024-09-30.json`).
 - **A noon snapshot is not a universal substitute for the full trajectory.** Selecting the 21
   highest-gain bolls, the full-day 288 px solution recovers 21/21 (42.2% coverage) on 30 July, while a
-  noon 288 px snapshot recovers 8/21 (31.9%); on 30 September the two are close (21/21 vs 20/21;
-  59.1% vs 61.4%). The 1024 and 2048 px references give the same hits and coverage within 0.02
+  noon 288 px snapshot recovers 8/21 (31.9%); on 30 September the two are close (noon 20/21,
+  59.1%; full day 21/21, 61.4%). The 1024 and 2048 px references give the same hits and coverage within 0.02
   percentage points (`results/snapshot/snapshot.json`, `results/snapshot/snapshot_table.csv`). The
-  value of the full trajectory therefore depends on solar elevation.
-- **A sampling budget gives the practical direction requirement.** With the fixed even-spacing rule,
-  3 directions recover 10/21 (33.1%) on 30 July, 5 recover 18/21 (41.0%), and 15 reach 21/21 (42.2%);
-  on 30 September 3 directions already match the full-day selection (`results/snapshot/sampling_budget.json`;
-  supplementary Fig. S6, Table S17).
+  benefit of full-trajectory sampling differed between the two tested solar paths.
+- **A sampling budget quantifies the direction-sampling trade-off.** With the fixed even-spacing
+  rule, 3 directions recover 10/21 (33.1%) on 30 July, 5 recover 18/21 (41.0%), and 15 reach 21/21
+  (42.2%); on 30 September 3 directions already match the full-day selection. These are fixed-scheme
+  results, not a universal minimum (`results/snapshot/sampling_budget.json`; supplementary Fig. S6,
+  Table S17).
 - **One missed boll shows where the noon snapshot loses.** The pre-specified missed-boll example (boll
   187, plant 12, height 0.51 m) has 69% of its weighted gain in the first third of the day and 0.15% at
   noon; 10 of the 13 top-21 bolls missed by the noon snapshot peak between 9 and 11.5 h
@@ -90,7 +91,7 @@ bottom band rises from 3.2% to 21.8%.*
 | | |
 |:--:|:--:|
 | ![Real cotton scan next to the calibrated twin](docs/figs/fig_real_twin.png) | ![Daily boll exposure through the season](docs/figs/fig_season_curve.png) |
-| **Supplementary Fig. S4 — Real scan vs twin.** (a) one of the Crops3D cotton scans; (b) the calibrated twin with the same camera, sun, sky and scale (bar: 0.5 m). | **Fig. 6 — Season, day by day.** Daily boll exposure as the canopy grows in thermal time. Removing 60% of leaves on 15 August or 1 September lifts the curve; the lift decays. |
+| **Supplementary Fig. S4 — Real scan vs twin.** (a) one of the Crops3D cotton scans; (b) the calibrated twin with the same camera, sun, sky and scale (bar: 0.5 m). | **Fig. 6 — Season at 3-day sampled dates.** Daily boll exposure as the canopy grows in thermal time. Removing 60% of leaves on 15 August or 1 September is associated with higher exposure, and the difference narrows. |
 | ![Defoliation and topping scenarios](docs/figs/fig_manage.png) | ![PADA architecture classes against boll exposure](docs/figs/fig_pada.png) |
 | **Additional visual — Management grid** (not a main-paper figure). Nine defoliation × topping cases plotted as exposure per unit leaf area against exposure per unit boll area. | **Supplementary Fig. S5 — Architecture vs light.** 27 canopies in the PADA plane, with the real Crops3D scans in gray; right: regional means and within-region ranges. The within-region spread can exceed the between-region spread. |
 

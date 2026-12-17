@@ -19,8 +19,8 @@ example is selected by a fixed rule, not by hand.
 - Selection rule: among the bolls in the full-day 1024-px reference top 21 that
   are absent from the noon 1024-px top 21, take the largest full-day reference
   gain.
-- Variables: ΔA(t) = A_defol(t) − A_intact(t) (visible-area difference) and
-  ΔD(t) = ΔA(t) × clear-sky weight (contribution to the daily gain).
+- Variables: ΔA_t = A_defol,t − A_intact,t (visible-area difference) and
+  ΔD_t = ΔA_t·I(el_t)·Δt (irradiance-weighted contribution; Δt=0.25 h, unit m²·h).
 
 ## Results
 
@@ -28,9 +28,10 @@ example is selected by a fixed rule, not by hand.
 - Full-day reference gain: 0.005915 m²·h. Noon contribution: 0.000009 m²·h
   (0.15% of the daily gain).
 - It is in the full-day 288-px top 21 and absent from the noon 288-px top 21.
-- Weighted gain peaks at 10:00 h (solar elevation 31.0°); the first third of
-  the day (~7:30–12:00) carries 69.2% of the weighted gain. The visible-area
-  difference peaks at the first morning sample (07:30 h).
+- Weighted gain peaks at 10:00 h local clock time (UTC+8; solar elevation
+  31.0°); the first third of the sampled daylight interval (~7:30–12:00) carries
+  69.2% of the weighted gain. The visible-area difference peaks at the first
+  morning sample (07:30 h).
 - Among the 13 top-21 bolls missed by the noon snapshot on 30 July, 10 peak
   between 9 and 11.5 h.
 
