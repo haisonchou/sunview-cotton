@@ -55,7 +55,7 @@ is included.
 ## Reproduction and artifacts
 
 The E7 batch driver is internal and is not included in this review copy. The sky profiles are shown
-in the supplementary PDF, Fig. S3.
+in the supplementary PDF, Fig. S5.
 
 - [`results/e7/e7.json`](../e7/e7.json)
-- [`supplement/ICME2027_supplement.pdf`](../../supplement/ICME2027_supplement.pdf) (Fig. S3)
+- [`supplement/ICME2027_supplement.pdf`](../../supplement/ICME2027_supplement.pdf) (Fig. S5)

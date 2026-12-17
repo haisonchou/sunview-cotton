@@ -132,9 +132,9 @@ bottom band rises from 3.2% to 21.8%.*
 | | |
 |:--:|:--:|
 | ![Real cotton scan next to the calibrated twin](docs/figs/fig_real_twin.png) | ![Daily boll exposure through the season](docs/figs/fig_season_curve.png) |
-| **Supplementary Fig. S4 — Real scan vs twin.** (a) one of the Crops3D cotton scans; (b) the calibrated twin with the same camera, sun, sky and scale (bar: 0.5 m). | **Fig. 6 — Season at 3-day sampled dates.** Daily boll exposure as the canopy grows in thermal time. Removing 60% of leaves on 15 August or 1 September is associated with higher exposure, and the difference narrows. |
+| **Supplementary Fig. S3 — Real scan vs twin.** (a) one of the Crops3D cotton scans; (b) the calibrated twin with the same camera, sun, sky and scale (bar: 0.5 m). | **Fig. 6 — Season at 3-day sampled dates.** Daily boll exposure as the canopy grows in thermal time. Removing 60% of leaves on 15 August or 1 September is associated with higher exposure, and the difference narrows. |
 | ![Defoliation and topping scenarios](docs/figs/fig_manage.png) | ![PADA architecture classes against boll exposure](docs/figs/fig_pada.png) |
-| **Additional visual — Management grid** (not a main-paper figure). Nine defoliation × topping cases plotted as exposure per unit leaf area against exposure per unit boll area. | **Supplementary Fig. S5 — Architecture vs light.** 27 canopies in the PADA plane, with the real Crops3D scans in gray; right: regional means and within-region ranges. The within-region spread can exceed the between-region spread. |
+| **Additional visual — Management grid** (not a main-paper figure). Nine defoliation × topping cases plotted as exposure per unit leaf area against exposure per unit boll area. | **Supplementary Fig. S4 — Architecture vs light.** 27 canopies in the PADA plane, with the real Crops3D scans in gray; right: regional means and within-region ranges. The within-region spread can exceed the between-region spread. |
 | ![Direction-sampling budget](docs/figs/fig_sampling_budget.png) | ![Missed-boll example](docs/figs/fig_example_boll.png) |
 | **Supplementary Fig. S6 — Direction-sampling budget.** Hits (a) and coverage (b) against the full-day 1024-px reference for fixed-scheme candidates; 2048 px agrees, and the curve is non-monotone. | **Supplementary Fig. S7 — Missed-boll example.** Boll 187: 69.2% of weighted gain in the first third of the sampled daylight interval, 0.15% at noon; 10/13 missed top-21 bolls peak 9:00–11:30 (UTC+8). |
 
@@ -273,8 +273,8 @@ write to the canonical `results/` paths; copy the files first if you want to com
 | Table III, §4.4 (E3 paired defoliation and top-21 selection) | `results/e3/e3.json`, `results/paired/paired.json`, `results/snapshot/snapshot.json` | — |
 | Table S16, Fig. S6, Table S17, §4.4 (288-px comparison and sampling budget) | `results/snapshot/snapshot.json`, `results/snapshot/snapshot_table.csv`, `results/snapshot/sampling_budget.json` | `docs/figs/fig_sampling_budget.pdf` |
 | Fig. S7, §4.4 (single-boll missed example) | `results/snapshot/example_boll.json` | `docs/figs/fig_example_boll.pdf` |
-| Supplementary Fig. S4, §4.5 (real scan vs twin) | `results/scans/*.json`, `results/calib/width.json` | `docs/figs/fig_real_twin.pdf` |
-| Supplementary Fig. S5, §4.6 (PADA classes, E4) | `results/e4/e4.json`, `results/e4/spread.json` | `docs/figs/fig_pada.pdf` |
+| Supplementary Fig. S3, §4.5 (real scan vs twin) | `results/scans/*.json`, `results/calib/width.json` | `docs/figs/fig_real_twin.pdf` |
+| Supplementary Fig. S4, §4.6 (PADA classes, E4) | `results/e4/e4.json`, `results/e4/spread.json` | `docs/figs/fig_pada.pdf` |
 | §4.1 (E5, ray-traced reference) | `results/e5/e5.json` | — |
 | §5 (E7, diffuse sky) | `results/e7/e7.json` | — |
 | §4.1 (E9, resolution and runtime) | `results/e9/e9.json` | — |
