@@ -20,8 +20,8 @@ can be rerun with the `clb` package. The remaining results are provided as artif
 | [`DAILY-daily-integral-benchmark.md`](DAILY-daily-integral-benchmark.md) | Daily benchmark | Daily WAPE 0.68–0.71% at 288 px; no stable batch speed advantage |
 | [`PAIRED-paired-defoliation.md`](PAIRED-paired-defoliation.md) | Paired defoliation | Same 210 bolls; median absolute gain 0.0153 h; 108/210 resolved positive at both references; top decile 42.2% of gain |
 | [`ROBUSTNESS-0930-paired.md`](ROBUSTNESS-0930-paired.md) | 30 September paired robustness | 110/210 resolved positive at both references; top decile 61.4% of gain |
-| [`SNAPSHOT-snapshot-vs-full-day.md`](SNAPSHOT-snapshot-vs-full-day.md) | Noon snapshot vs full day | 30 July: 21/21 vs 8/21; 30 September: 21/21 vs 20/21 top-21 hits |
-| [`SAMPLING-direction-sampling-budget.md`](SAMPLING-direction-sampling-budget.md) | Direction-sampling budget | 30 July: N=3 10/21, N=5 18/21, N=15 21/21; 30 September: N=3 21/21 |
+| [`SNAPSHOT-snapshot-vs-full-day.md`](SNAPSHOT-snapshot-vs-full-day.md) | Noon snapshot vs full day | 30 July: full 21/21 vs noon 8/21; 30 September: full 21/21 vs noon 20/21, three-frame 21/21 (288 px) |
+| [`SAMPLING-direction-sampling-budget.md`](SAMPLING-direction-sampling-budget.md) | Direction-sampling budget | 30 July: N=3 10/21, N=5 18/21, N=15 21/21; 30 September: N=3 21/21, N=5 20/21 |
 | [`EXAMPLE-missed-boll.md`](EXAMPLE-missed-boll.md) | Single-boll miss mechanism | Boll 187: 69% of weighted gain in first third; 0.15% at noon |
 | [`VIEWPORT-viewport-margin.md`](VIEWPORT-viewport-margin.md) | Viewport audit | No clipping; minimum margin 0.061 m |
 | [`DAILY-SENS-time-step-low-sun.md`](DAILY-SENS-time-step-low-sun.md) | Time-step/low-sun | Daily WAPE 0.40–1.02% across steps and dates |
