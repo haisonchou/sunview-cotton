@@ -355,6 +355,76 @@ def fig_sky(e7: dict):
     return ps.save(fig, FIG / "fig_sky")
 
 
+def fig_sampling_budget(budget: dict):
+    """Supplementary Fig.: top-21 selection quality vs N sampled directions."""
+    labels = ["N1", "N2", "N3", "N5", "N7", "N9", "N11", "N15", "N21", "N31", "full"]
+    tick_labels = ["1", "2", "3", "5", "7", "9", "11", "15", "21", "31", "full"]
+    colors = {"2024-07-30": ps.BLUE, "2024-09-30": ps.RED}
+    fig, axes = plt.subplots(1, 2, figsize=ps.figsize("double", "wide"),
+                             gridspec_kw={"wspace": 0.28})
+    for date, item in budget["dates"].items():
+        xs, hits, coverage = [], [], []
+        for i, label in enumerate(labels):
+            cand = item["candidates"].get(label)
+            if cand is None:
+                continue
+            xs.append(i)
+            ev = cand["evaluations"]["1024"]
+            hits.append(ev["hits"])
+            coverage.append(100.0 * ev["coverage"])
+        axes[0].plot(xs, hits, marker="o", ms=3.2, lw=0.9,
+                     color=colors.get(date, ps.GREY), label=date)
+        axes[1].plot(xs, coverage, marker="o", ms=3.2, lw=0.9,
+                     color=colors.get(date, ps.GREY), label=date)
+    for ax, ylabel, title in (
+        (axes[0], "hits among reference top 21", "(a) Hits"),
+        (axes[1], "coverage of reference positive gain (%)", "(b) Coverage"),
+    ):
+        ax.set_xticks(np.arange(len(labels)))
+        ax.set_xticklabels(tick_labels, fontsize=6)
+        ax.set_xlabel("number of sampled directions N")
+        ax.set_ylabel(ylabel)
+        ax.set_title(title, fontsize=7)
+        ps.strip(ax)
+        ps.ygrid(ax)
+    axes[0].set_ylim(0, 22)
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.5, 1.00),
+               ncol=2, frameon=False, fontsize=6)
+    fig.subplots_adjust(top=0.80, bottom=0.22)
+    return ps.save(fig, FIG / "fig_sampling_budget")
+
+
+def fig_example_boll(example: dict):
+    """Supplementary Fig.: the missed boll's per-direction area/gain profile."""
+    b = example["boll"]
+    hours = np.asarray(b["hours"], float)
+    dA = np.asarray(b["deltaA_1024_m2"], float)
+    dD = np.asarray(b["deltaD_1024_m2h"], float)
+    fig, axes = plt.subplots(1, 2, figsize=ps.figsize("double", "line"),
+                             gridspec_kw={"wspace": 0.32})
+    for ax in axes:
+        ax.plot(hours, dA if ax is axes[0] else dD, color=ps.BLUE, lw=1.0)
+        ax.axvline(example["noon_hour"], color=ps.GREY, ls=":", lw=0.8)
+        third_hour = hours[len(hours) // 3 - 1]
+        ax.axvspan(hours[0], third_hour, color=ps.GREY, alpha=0.10, lw=0)
+        ax.set_xlabel("local hour")
+        ps.strip(ax)
+        ps.ygrid(ax)
+    axes[0].set_ylabel("visible-area difference $\\Delta A$ (m$^2$)")
+    axes[1].set_ylabel("weighted difference $\\Delta D$ (m$^2\\cdot$h)")
+    axes[0].set_title("(a) Visible-area difference", fontsize=7)
+    axes[1].set_title("(b) Weighted contribution", fontsize=7)
+    axes[0].text(0.02, 0.96,
+                 f"boll {b['boll_index']} · plant {b['plant']} · z = {b['z_m']:.2f} m",
+                 transform=axes[0].transAxes, va="top", ha="left", fontsize=5.5)
+    axes[1].annotate(f"peak {b['peak_hour_1024']:.2f} h",
+                     xy=(b["peak_hour_1024"], dD.max()),
+                     xytext=(4, 4), textcoords="offset points", fontsize=5.5)
+    fig.subplots_adjust(top=0.86, bottom=0.22)
+    return ps.save(fig, FIG / "fig_example_boll")
+
+
 def main() -> int:
     ps.apply()
     e1, e2, e3 = load("e1/e1.json"), load("e2/e2.json"), load("e3/e3.json")
@@ -365,6 +435,10 @@ def main() -> int:
         figs.append(fig_sky(load("e7/e7.json")))
     if (ROOT / "results" / "paired" / "paired.json").exists():
         figs.append(fig_daily(load("paired/paired.json")))
+    if (ROOT / "results" / "snapshot" / "sampling_budget.json").exists():
+        figs.append(fig_sampling_budget(load("snapshot/sampling_budget.json")))
+    if (ROOT / "results" / "snapshot" / "example_boll.json").exists():
+        figs.append(fig_example_boll(load("snapshot/example_boll.json")))
     figs.append(fig_style())
     for paths in figs:
         print("wrote", ", ".join(p.name for p in paths))

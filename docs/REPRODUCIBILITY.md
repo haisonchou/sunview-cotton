@@ -9,7 +9,7 @@
   video (`media/`).
 - English experiment reports (`results/reports/`), one per experiment, with an index.
 - The minimal public drivers under `tools/` for the E5/E9 checks, the 30 July daily benchmark,
-  paired and snapshot analysis, viewport audit and figure generation.
+  paired/snapshot/sampling/missed-boll analysis, viewport audit and figure generation.
 - The single supplementary PDF.
 
 Not included: the remaining internal workflow scripts, the paper sources, the internal Chinese
@@ -65,6 +65,9 @@ python tools/run_daily_benchmark.py --config configs/daily_robustness_0930.yaml 
 python tools/analyze_paired.py --daily results/robustness/daily_2024-09-30.json \
   --out results/robustness/paired_2024-09-30.json --experiment paired_0930
 python tools/analyze_snapshot.py   # needs the ID renders under out/daily/<date>/
+python tools/make_snapshot_table.py
+python tools/analyze_sampling_budget.py
+python tools/analyze_example_boll.py   # needs the 30 July 1024-px ID renders
 python tools/check_viewport.py
 python tools/make_figs.py
 ```
@@ -74,7 +77,10 @@ python tools/make_figs.py
 minutes. `analyze_paired.py` reads its output and computes absolute/relative paired differences,
 per-boll errors and gain concentration. `analyze_snapshot.py` compares noon and full-day top-21
 selection; it requires the date-scoped ID renders produced by `run_daily_benchmark.py` under
-`out/daily/<date>/`. `make_paired_table.py` writes the Table III CSV/LaTeX from
+`out/daily/<date>/`. `make_snapshot_table.py` writes the 1024/2048-verified 288-px comparison;
+`analyze_sampling_budget.py` recomputes the N-direction curve from the configurations without
+needing the ID renders; `analyze_example_boll.py` profiles the fixed-rule missed boll and needs the
+30 July 1024-px ID renders. `make_paired_table.py` writes the Table III CSV/LaTeX from
 `results/paired/paired.json`. `make_figs.py` rebuilds the main-paper and supplementary figures from
 `results/`.
 

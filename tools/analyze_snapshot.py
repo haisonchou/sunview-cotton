@@ -91,6 +91,8 @@ def main() -> int:
                             "ties by ascending boll index",
         "coverage_definition": "sum of positive reference gains of selected bolls / "
                                "sum of positive reference gains over all bolls",
+        "frame_rule": "first, solar-noon, last sampled direction on the 15-min sun "
+                      "path above 3 degrees; identical rule on both dates",
         "dates": {},
         "rows": [],
     })

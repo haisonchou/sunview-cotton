@@ -24,6 +24,8 @@ files, which remain authoritative and hold the per-row data.
 | Fig. 5, Table II, §4.3 | fixed-canopy season (E2) | `results/e2/e2.json:rows[]`: `leaf_dose_per_m2`, `boll_dose_per_m2`, `low_sun_share`, `top_bottom_ratio`, `max_elev` | `docs/figs/fig_season.pdf` |
 | Fig. 6, §4.3 | day-by-day season (E8), sensitivity | `results/e8/e8.json:scenarios[]` (`season_boll`, `boll_share_below30`, `boll_last30_share`, `rows`); `results/e8/sens.json:summary` | `docs/figs/fig_season_curve.pdf` |
 | Table III, §4.4 | paired defoliation analysis and noon-vs-full-day selection | `results/e3/e3.json:rows[]`; `results/paired/paired.json`: `absolute_gain`, `relative_gain`, `per_boll_error`, `concentration`; robustness in `results/robustness/paired_2024-09-30.json`; selection in `results/snapshot/snapshot.json` | — |
+| Table S16, Fig. S6, Table S17, §4.4 | 288-px comparison and direction-sampling budget | `results/snapshot/snapshot.json`; `results/snapshot/snapshot_table.csv`; `results/snapshot/sampling_budget.json` | `docs/figs/fig_sampling_budget.pdf` |
+| Fig. S7, §4.4 | single-boll missed example | `results/snapshot/example_boll.json` | `docs/figs/fig_example_boll.pdf` |
 | Supplementary Fig. S4, §4.5 | real scan vs twin (E6) | `results/scans/profiles.json`, `image_scale.json`, `blobs.json`, `pada.json`; `results/calib/width.json` | `docs/figs/fig_real_twin.pdf` |
 | Supplementary Fig. S5, §4.6 | PADA classes and boll exposure (E4) | `results/e4/e4.json:rows[]`, `summary`; `results/e4/spread.json` | `docs/figs/fig_pada.pdf` |
 | §4.1 | raster vs ray-traced reference (E5) | `results/e5/e5.json:summary` (`ratio_min`, `ratio_max`, `wape_max`, `spearman_min`), `rows[]` | — |
@@ -91,7 +93,11 @@ redistributed; source and checksum are in `DATA_SOURCES.md`.
 - Table II values are the three `rows[]` entries of `results/e2/e2.json` (date field `2024-06-30`,
   `2024-07-30`, `2024-09-30`).
 - Table III is the paired defoliation table in `results/paired/paired.json` together with the E3
-  canopy-total and per-unit-area fields in `results/e3/e3.json`.
-- Supplementary Fig. S4/S5 are the real-twin and PADA figures; the main-paper Figs. 1–6 and the
-  supplementary figures are generated artifacts under `docs/figs/`. `tools/make_figs.py` rebuilds
-  them; `tools/make_paired_table.py` writes the Table III values from `results/paired/paired.json`.
+  canopy-total and per-unit-area fields in `results/e3/e3.json`; its panel (b) uses
+  `results/snapshot/snapshot.json`. `results/snapshot/snapshot_table.csv` is the compact 1024/2048
+  verification table; `results/snapshot/sampling_budget.json` is the N-direction curve.
+- Supplementary Fig. S4/S5 are the real-twin and PADA figures; Supplementary Fig. S6/S7 are the
+  sampling budget and the missed-boll example. The main-paper Figs. 1–6 and the supplementary
+  figures are generated artifacts under `docs/figs/`. `tools/make_figs.py` rebuilds them;
+  `tools/make_paired_table.py` writes the Table III values from `results/paired/paired.json`;
+  `tools/make_snapshot_table.py` writes the compact 288-px reference-verification table.

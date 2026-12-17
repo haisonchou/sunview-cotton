@@ -2,8 +2,8 @@
  "schema": 1,
  "experiment": "snapshot",
  "package_version": "0.1.0",
- "created_utc": "2026-12-17T05:07:43Z",
- "git": "3b81b9b",
+ "created_utc": "2026-12-17T05:51:02Z",
+ "git": "4b0104d",
  "config": "configs/daily_benchmark.yaml",
  "config_sha": "f3afc2aa76e03979",
  "python": "3.12.7",
@@ -434,6 +434,7 @@
  "top_k": 21,
  "ranking_quantity": "DeltaD = D_defol - D_intact (m2*h), descending; ties by ascending boll index",
  "coverage_definition": "sum of positive reference gains of selected bolls / sum of positive reference gains over all bolls",
+ "frame_rule": "first, solar-noon, last sampled direction on the 15-min sun path above 3 degrees; identical rule on both dates",
  "dates": {
   "2024-07-30": {
    "date": "2024-07-30",

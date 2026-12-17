@@ -44,9 +44,18 @@ solar positions of the day (leaves shown at 35% opacity). Brighter means more di
   comparable resolved fraction (52.4%) persist (`results/robustness/paired_2024-09-30.json`).
 - **A noon snapshot is not a universal substitute for the full trajectory.** Selecting the 21
   highest-gain bolls, the full-day 288 px solution recovers 21/21 (42.2% coverage) on 30 July, while a
-  noon 1024 px snapshot recovers 8/21 (30.9%); on 30 September both recover 21/21 (61.4%)
-  (`results/snapshot/snapshot.json`). The value of the full trajectory therefore depends on solar
-  elevation.
+  noon 288 px snapshot recovers 8/21 (31.9%); on 30 September the two are close (21/21 vs 20/21;
+  59.1% vs 61.4%). The 1024 and 2048 px references give the same hits and coverage within 0.02
+  percentage points (`results/snapshot/snapshot.json`, `results/snapshot/snapshot_table.csv`). The
+  value of the full trajectory therefore depends on solar elevation.
+- **A sampling budget gives the practical direction requirement.** With the fixed even-spacing rule,
+  3 directions recover 10/21 (33.1%) on 30 July, 5 recover 18/21 (41.0%), and 15 reach 21/21 (42.2%);
+  on 30 September 3 directions already match the full-day selection (`results/snapshot/sampling_budget.json`;
+  supplementary Fig. S6, Table S17).
+- **One missed boll shows where the noon snapshot loses.** The pre-specified missed-boll example (boll
+  187, plant 12, height 0.51 m) has 69% of its weighted gain in the first third of the day and 0.15% at
+  noon; 10 of the 13 top-21 bolls missed by the noon snapshot peak between 9 and 11.5 h
+  (`results/snapshot/example_boll.json`; supplementary Fig. S7).
 - **Architecture class does not determine boll exposure.** The 27 modeled canopies occupy 8 of the 9
   PADA regions; the range of regional mean boll exposure is 0.20 h, while the largest range *within* a
   single region is 0.26 h (median 0.12 h) (`results/e4/e4.json`, Sec. 4.5).
@@ -123,7 +132,9 @@ statistics are provided as artifacts (see [`docs/REPRODUCIBILITY.md`](docs/REPRO
 | Daily | Full-day raster versus Cycles reference | All-organ WAPE 0.68–0.71% at 288 px; boll WAPE 0.56%/0.50%; no stable batch speed advantage | [report](results/reports/DAILY-daily-integral-benchmark.md) | [`daily.json`](results/daily/daily.json) |
 | Paired | Per-boll defoliation gain | 210 identical bolls; median absolute gain 0.0153 h; 108/210 resolved positive at both references; top decile 42.2% of gain | [report](results/reports/PAIRED-paired-defoliation.md) | [`paired.json`](results/paired/paired.json) |
 | Robustness | 30 September paired robustness | 110/210 resolved positive; top decile 61.4% of gain | [report](results/reports/ROBUSTNESS-0930-paired.md) | [`paired_2024-09-30.json`](results/robustness/paired_2024-09-30.json) |
-| Snapshot | Noon snapshot versus full-day selection | 30 July: 21/21 vs 8/21; 30 September: 21/21 vs 21/21 (top-21 bolls) | [report](results/reports/SNAPSHOT-snapshot-vs-full-day.md) | [`snapshot.json`](results/snapshot/snapshot.json) |
+| Snapshot | Noon snapshot versus full-day selection | 30 July: 21/21 vs 8/21; 30 September: 21/21 vs 20/21 (288 px top-21); 1024/2048 references agree | [report](results/reports/SNAPSHOT-snapshot-vs-full-day.md) | [`snapshot.json`](results/snapshot/snapshot.json), [`snapshot_table.csv`](results/snapshot/snapshot_table.csv) |
+| Sampling | Direction-sampling budget | 30 July: N=3 10/21, N=5 18/21, N=15 21/21; 30 September: N=3 21/21 | [report](results/reports/SAMPLING-direction-sampling-budget.md) | [`sampling_budget.json`](results/snapshot/sampling_budget.json) |
+| Missed boll | Single-boll miss mechanism | Boll 187: 69% of weighted gain in first third; 0.15% at noon; 10/13 missed peak 9–11.5 h | [report](results/reports/EXAMPLE-missed-boll.md) | [`example_boll.json`](results/snapshot/example_boll.json) |
 | Viewport | Full-day projection framing | No clipping; minimum margin 0.061 m | [report](results/reports/VIEWPORT-viewport-margin.md) | [`viewport.json`](results/viewport/viewport.json) |
 | Sens | Time-step and 30 September stress | Daily WAPE 0.40–1.02% across steps/dates | [report](results/reports/DAILY-SENS-time-step-low-sun.md) | [`sensitivity.json`](results/daily_sens/sensitivity.json) |
 | V2 | 512-px sensitivity check | Directions preserved; absolute E8 season total +6.3% | [report](results/reports/V2-resolution-sensitivity.md) | [`sensitivity.json`](results/v2/sensitivity.json) |
@@ -136,11 +147,11 @@ E6 is the scan-and-image geometry check; its two reports are R1 and R2.
 .
 ├── clb/                      core Python package: geometry, rasterizer, solar path, budget, weather
 ├── configs/                  YAML inputs for E1–E5, the daily benchmark and the sensitivity sweep
-├── tools/                    public drivers: E5/E9, daily benchmark, paired/snapshot analysis, viewport, figures
+├── tools/                    public drivers: E5/E9, daily benchmark, paired/snapshot/sampling analysis, viewport, figures
 ├── groimp/                   GroIMP RGG growth rules (Model.rgg, parameters.rgg)
 ├── blender/                  Blender 5.3 scenes: ID renders, dose renders, real-vs-twin
 ├── tests/                    pytest suite
-├── results/                  JSON results: E1–E9, daily, paired, viewport, daily_sens, calibration, scans
+├── results/                  JSON results: E1–E9, daily, paired, snapshot, viewport, daily_sens, calibration, scans
 │   └── reports/              English experiment reports and index
 ├── docs/
 │   ├── figs/                 paper figures (PDF + PNG)
@@ -189,6 +200,9 @@ python tools/run_daily_benchmark.py --config configs/daily_robustness_0930.yaml 
 python tools/analyze_paired.py --daily results/robustness/daily_2024-09-30.json \
   --out results/robustness/paired_2024-09-30.json --experiment paired_0930
 python tools/analyze_snapshot.py   # needs the ID renders under out/daily/<date>/
+python tools/make_snapshot_table.py
+python tools/analyze_sampling_budget.py
+python tools/analyze_example_boll.py   # needs the 30 July 1024-px ID renders
 python tools/check_viewport.py
 python tools/make_figs.py
 ```

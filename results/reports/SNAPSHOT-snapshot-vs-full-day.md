@@ -19,7 +19,7 @@ trajectory? The task is fixed in advance: hit count and reference-gain coverage 
 - References: 1024 and 2048 px first-hit Cycles. Ranking is by ΔD = D_defol − D_intact, descending;
   ties are broken by ascending boll index.
 - Candidates: full-day 288 px, noon 288/1024/2048 px, and a fixed early/noon/late three-frame
-  baseline at 1024 px.
+  baseline at 288 and 1024 px.
 - Hit count: overlap with the reference top 21. Coverage: selected bolls' reference positive gain
   divided by the reference positive gain of all bolls.
 
@@ -31,19 +31,25 @@ trajectory? The task is fixed in advance: hit count and reference-gain coverage 
 | 2024-07-30 | Noon 288 px | 8/21 | 31.9% | 8/21 | 31.9% |
 | 2024-07-30 | Noon 1024 px | 8/21 | 30.9% | 8/21 | 30.9% |
 | 2024-07-30 | Noon 2048 px | 7/21 | 30.7% | 7/21 | 30.6% |
+| 2024-07-30 | Three-frame 288 px | 10/21 | 33.1% | 10/21 | 33.1% |
+| 2024-07-30 | Three-frame 1024 px | 11/21 | 33.3% | 11/21 | 33.3% |
 | 2024-09-30 | Full-day 288 px | 21/21 | 61.4% | 21/21 | 61.4% |
 | 2024-09-30 | Noon 288 px | 20/21 | 59.1% | 20/21 | 59.1% |
 | 2024-09-30 | Noon 1024 px | 21/21 | 61.4% | 21/21 | 61.4% |
 | 2024-09-30 | Noon 2048 px | 21/21 | 61.4% | 21/21 | 61.4% |
+| 2024-09-30 | Three-frame 288 px | 21/21 | 61.4% | 21/21 | 61.4% |
+| 2024-09-30 | Three-frame 1024 px | 21/21 | 61.4% | 21/21 | 61.4% |
 
 - The reference top-21 sets at 1024 and 2048 px coincide completely on both dates (21/21).
 - Decoded per-direction reference doses reproduce the per-boll daily doses in the daily JSON.
-- Three-frame 1024 px: 11/21 (33.3%) on 30 July and 21/21 (61.4%) on 30 September.
+- For every 288-px candidate, hits are identical at 1024 and 2048 px and coverage differs by at most
+  0.02 percentage points; [`snapshot_table.csv`](../snapshot/snapshot_table.csv) is the compact
+  reproducible table.
 
 ## Conclusion
 
-- On 30 July the full day is clearly better than a noon snapshot (21/21 vs 8/21), and three frames
-  recover only part of the ranking.
+- On 30 July the full day is clearly better than a noon snapshot (21/21 vs 8/21), and the fixed
+  three-frame baseline recovers only part of the ranking (10/21 at 288 px, 11/21 at 1024 px).
 - On 30 September the noon 1024/2048 px snapshot is equivalent to the full day, and the 288 px noon
   snapshot is one boll short; the top-21 selection no longer needs the full trajectory.
 - The value of the full trajectory depends on solar elevation; this is not a universal advantage.
@@ -59,6 +65,7 @@ trajectory? The task is fixed in advance: hit count and reference-gain coverage 
 
 ```bash
 python tools/analyze_snapshot.py
+python tools/make_snapshot_table.py
 ```
 
 The script needs the ID renders under `out/daily/<date>/`; rerun the daily benchmark first if they
